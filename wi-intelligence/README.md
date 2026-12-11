@@ -55,6 +55,7 @@ Source ID = first 8 characters of the Claude artifact or doc ID.
 |---|---|
 | `posters/teaser-posters/project/` | ce3724a5 |
 | `posters/poster-right-people-right-task/project/` | a91c8292 |
+| `posters/pre-launch-week-1/w1d3.dc.html` | afe39a05 — Week 1 Day 3 poster ("Online, the loudest wins."). PNGs in `exports/w1d3-poster.png` (+ `@2x`); photo in `assets/w1d3-photo-*.png` |
 
 ### Ads and films
 
