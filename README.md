@@ -15,4 +15,4 @@ One folder per project. Each has the same layout:
 | [`imaginestudio/`](imaginestudio/) | ImagineStudio — AI product-ad reels |
 | [`linkedin-content/`](linkedin-content/) | LinkedIn posts, posters and carousels |
 | [`indian-house-plans/`](indian-house-plans/) | Indian house floor plans and layouts |
-| [`wi-intelligence/`](wi-intelligence/) | WI Intelligence project files |
+| [`wi-intelligence/`](wi-intelligence/) | WI Intelligence: brand, pitch, product, posters, ads, GTM (exported from Claude) |

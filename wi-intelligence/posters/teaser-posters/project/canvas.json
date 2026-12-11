@@ -1,0 +1,45 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "GridV1.dc.html": {"h": 1445, "w": 1061, "x": 0, "y": 0, "page": "grids", "title": "Version 1 — Flow"},
+    "GridV2.dc.html": {"h": 1480, "w": 1100, "x": 1200, "y": 0, "page": "grids", "title": "Version 2 — Bold blocks"},
+    "GridV3.dc.html": {"h": 1480, "w": 1100, "x": 2440, "y": 0, "page": "grids", "title": "Version 3 — Window"},
+
+    "Main.dc.html": {"h": 1350, "title": "A — Left on Seen (pain)", "w": 1080, "x": 0, "y": 0, "page": "posters"},
+    "Shadow.dc.html": {"h": 1350, "title": "B — The Shadow (mascot tease)", "w": 1080, "x": 1160, "y": 0, "page": "posters"},
+    "Prompt.dc.html": {"h": 1350, "title": "C — Who Would You Ask? (prompt)", "w": 1080, "x": 2320, "y": 0, "page": "posters"},
+    "Anyone.dc.html": {"h": 1350, "title": "D — Anyone? (group chat graveyard + peek)", "w": 1080, "x": 0, "y": 1820, "page": "posters"},
+    "Keyhole.dc.html": {"h": 1350, "title": "E — Keyhole (mascot eye tease)", "w": 1080, "x": 1160, "y": 1820, "page": "posters"},
+    "Contacts.dc.html": {"h": 1350, "title": "F — Your Contacts Know (insight)", "w": 1080, "x": 2320, "y": 1820, "page": "posters"},
+    "Tile1.dc.html": {"h": 1350, "title": "G — Ref 3 style (giant “ask.”)", "w": 1080, "x": 0, "y": 3640, "page": "posters"},
+    "Panel1.dc.html": {"h": 1350, "title": "H — Ref 2 style (window + panel)", "w": 1080, "x": 1160, "y": 3640, "page": "posters"},
+
+    "FlowL.dc.html": {"h": 1350, "title": "Flow row — left (Anyone?)", "w": 1080, "x": 0, "y": 0, "page": "samples"},
+    "FlowM.dc.html": {"h": 1350, "title": "Flow row — middle (Someone always knows)", "w": 1080, "x": 1160, "y": 0, "page": "samples"},
+    "FlowR.dc.html": {"h": 1350, "title": "Flow row — right (2am person)", "w": 1080, "x": 2320, "y": 0, "page": "samples"},
+    "Grid.dc.html": {"h": 900, "title": "Early grid preview (A–F)", "w": 1068, "x": 0, "y": 1820, "page": "samples"}
+  },
+  "createdOnFiles": {"at": "2026-11-03T18:35:00Z", "v": 1},
+  "designSystems": [],
+  "launch": {"view": "canvas", "page": "grids"},
+  "notes": {
+    "g1": {"kind": "title1", "maxW": 3540, "text": "Pick a grid version", "x": 0, "y": -300, "page": "grids"},
+    "t1": {"kind": "title1", "maxW": 3400, "text": "Single posters — v1", "w": 240, "x": 0, "y": -260, "page": "posters"},
+    "t2": {"kind": "title1", "maxW": 3400, "text": "Single posters — v2 bolder", "w": 240, "x": 0, "y": 1560, "page": "posters"},
+    "t5": {"kind": "title1", "maxW": 3400, "text": "Single posters — reference-style samples", "x": 0, "y": 3380, "page": "posters"},
+    "t4": {"kind": "title1", "maxW": 3400, "text": "Flow row sample (ref 1)", "w": 240, "x": 0, "y": -260, "page": "samples"},
+    "t3": {"kind": "title1", "maxW": 3400, "text": "Early grid preview", "w": 240, "x": 0, "y": 1560, "page": "samples"}
+  },
+  "order": [
+    "GridV1.dc.html", "GridV2.dc.html", "GridV3.dc.html",
+    "Main.dc.html", "Shadow.dc.html", "Prompt.dc.html", "Anyone.dc.html", "Keyhole.dc.html", "Contacts.dc.html", "Tile1.dc.html", "Panel1.dc.html",
+    "FlowL.dc.html", "FlowM.dc.html", "FlowR.dc.html", "Grid.dc.html"
+  ],
+  "pages": [
+    {"id": "grids", "name": "1 · Grid versions"},
+    {"id": "posters", "name": "2 · Single posters"},
+    {"id": "samples", "name": "3 · Samples"}
+  ],
+  "title": "Wi Teaser Posters"
+}

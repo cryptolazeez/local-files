@@ -1,0 +1,50 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "Wi Intelligence Pitch Video",
+  "entry": "Wi Pitch Cards.dc.html",
+  "pages": [
+    {
+      "path": "Wi Pitch Cards.dc.html",
+      "title": "Wi Pitch Cards",
+      "kind": "page"
+    },
+    {
+      "path": "Wi Pitch 60s.dc.html",
+      "title": "Wi Pitch 60s",
+      "kind": "page"
+    },
+    {
+      "path": "brandbook-src.html",
+      "title": "brandbook-src",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/Wi Brand Book- perfect.html",
+      "title": "Bundled Page",
+      "kind": "plain"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend e408867e4948)",
+  "createdAt": "2026-12-10T14:54:16.994Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/2371455a-ac64-402b-a100-460330513dce",
+    "projectId": "2371455a-ac64-402b-a100-460330513dce",
+    "exportedAt": "2026-12-10T14:54:16.994Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 4,
+      "ok": 4,
+      "partial": 0,
+      "notMigrated": 0
+    },
+    "items": [],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

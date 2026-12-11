@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instagram grid preview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1068px; height: 900px; box-sizing: border-box; padding: 41px 40px; background: #FFFFFF; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<div style="width: 324px; height: 405px; overflow: hidden; position: relative"><div style="width: 1080px; height: 1350px; transform: scale(0.3); transform-origin: 0 0"><dc-import name="Contacts" hint-size="1080px,1350px"></dc-import></div></div>
+<div style="width: 324px; height: 405px; overflow: hidden; position: relative"><div style="width: 1080px; height: 1350px; transform: scale(0.3); transform-origin: 0 0"><dc-import name="Keyhole" hint-size="1080px,1350px"></dc-import></div></div>
+<div style="width: 324px; height: 405px; overflow: hidden; position: relative"><div style="width: 1080px; height: 1350px; transform: scale(0.3); transform-origin: 0 0"><dc-import name="Anyone" hint-size="1080px,1350px"></dc-import></div></div>
+<div style="width: 324px; height: 405px; overflow: hidden; position: relative"><div style="width: 1080px; height: 1350px; transform: scale(0.3); transform-origin: 0 0"><dc-import name="Prompt" hint-size="1080px,1350px"></dc-import></div></div>
+<div style="width: 324px; height: 405px; overflow: hidden; position: relative"><div style="width: 1080px; height: 1350px; transform: scale(0.3); transform-origin: 0 0"><dc-import name="Shadow" hint-size="1080px,1350px"></dc-import></div></div>
+<div style="width: 324px; height: 405px; overflow: hidden; position: relative"><div style="width: 1080px; height: 1350px; transform: scale(0.3); transform-origin: 0 0"><dc-import name="Main" hint-size="1080px,1350px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1068,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

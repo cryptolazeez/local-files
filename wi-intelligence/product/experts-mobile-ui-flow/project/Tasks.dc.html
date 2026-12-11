@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wi expert desk: tasks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease}
+button:active,a:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible{outline:3px solid #8FB9EF;outline-offset:2px}
+a{color:#195CB3}a:hover{color:#134586}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F4EF; color: #0B1828; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 16px 20px; overflow: hidden">
+    <span style="font-size: 26px; font-weight: 800; letter-spacing: -0.01em; padding-top: 6px">Tasks</span>
+
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(11,24,40,0.04), 0 8px 22px rgba(11,24,40,0.06); padding: 4px">
+      <button role="tab" aria-selected="{{mineSel}}" onClick="{{showMine}}" style="{{mineTab}}">Mine · {{mineCount}}</button>
+      <button role="tab" aria-selected="{{clientSel}}" onClick="{{showClients}}" style="{{clientTab}}">Clients’ · 3</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{items}}" as="t" hint-placeholder-count="4">
+        <div style="{{t.card}}">
+          <button onClick="{{t.toggle}}" aria-label="{{t.aria}}" aria-pressed="{{t.pressed}}" style="{{t.box}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+          </button>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span style="{{t.titleStyle}}">{{t.title}}</span>
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5A6573">
+              <span style="width: 22px; height: 22px; border-radius: 8px; background: #EAF1FB; color: #195CB3; font-weight: 800; font-size: 11px; display: flex; align-items: center; justify-content: center">{{t.who}}</span>{{t.meta}}</span>
+          </span>
+          <span style="{{t.dueStyle}}">{{t.due}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #3A4656">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#195CB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg>
+      Wi sends the reminders for you
+    </div>
+  </div>
+
+  <nav aria-label="Desk" style="background: #FFFFFF; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 8px 14px; box-shadow: 0 -1px 0 rgba(11,24,40,0.08)">
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="4">
+      <a href="{{n.href}}" style="{{n.style}}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"/></svg>{{n.label}}</a>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { tab: 'mine', done: {} }; }
+renderVals() {
+const mine = [
+['m1','Send Kevin’s budget sheet','K','Kevin · Wi reminds you Thu','Fri', false],
+['m2','Reply to Priya','P','Priya · chat answer','Today', true],
+['m3','Check Daniel’s numbers','D','Daniel · before his call','Sat', false]];
+const clients = [
+['c1','Track spending for 2 weeks','K','Kevin · Wi nudges him','Dec 24', false],
+['c2','Cancel 2 subscriptions','A','Ana · Wi nudges her','Fri', false],
+['c3','Send last month’s bank export','M','Marcus · overdue','Late', true]];
+const tab = this.state.tab;
+const done = this.state.done;
+const list = tab === 'mine' ? mine : clients;
+const tabStyle = (on) => 'height: 44px; border-radius: 12px; border: none; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #2778E1; color: #FFFFFF' : 'background: transparent; color: #3A4656');
+const navItem = (label, href, d, cur) => ({ label, href, d, style: 'height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 12px; ' + (cur ? 'color: #195CB3; font-weight: 700' : 'color: #5A6573; font-weight: 600') });
+return {
+mineSel: tab === 'mine' ? 'true' : 'false',
+clientSel: tab === 'clients' ? 'true' : 'false',
+mineTab: tabStyle(tab === 'mine'),
+clientTab: tabStyle(tab === 'clients'),
+mineCount: String(mine.filter((m) => !done[m[0]]).length),
+showMine: () => this.setState({ tab: 'mine' }),
+showClients: () => this.setState({ tab: 'clients' }),
+items: list.map(([id, title, who, meta, due, urgent]) => {
+const v = !!done[id];
+return { title, who, meta, due, pressed: v ? 'true' : 'false', aria: 'Mark done: ' + title,
+card: 'display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-radius: 18px; box-shadow: 0 1px 2px rgba(11,24,40,0.04), 0 8px 22px rgba(11,24,40,0.06); padding: 12px 14px;' + (v ? ' opacity: 0.55;' : ''),
+box: 'flex: none; width: 28px; height: 28px; border-radius: 9px; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; ' + (v ? 'background: #2778E1; color: #FFFFFF; border: none' : 'background: #FFFFFF; color: #FFFFFF; border: 2px solid #A9B4C0'),
+titleStyle: 'font-size: 16px; font-weight: 700;' + (v ? ' text-decoration: line-through;' : ''),
+dueStyle: 'flex: none; height: 26px; padding: 0 9px; border-radius: 9px; font-size: 12px; font-weight: 700; display: flex; align-items: center; ' + (urgent ? 'background: #2778E1; color: #FFFFFF' : 'background: #EEF0F2; color: #3A4656'),
+toggle: () => this.setState({ done: { ...done, [id]: !v } }) };
+}),
+nav: [
+navItem('Desk', 'Desk.dc.html', 'M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-5H9v5H5a1 1 0 01-1-1z', false),
+navItem('Clients', 'Request.dc.html', 'M5 5h14v10H9l-4 4z', false),
+navItem('Tasks', 'Tasks.dc.html', 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', true),
+navItem('Earnings', 'Earnings.dc.html', 'M12 4v16M16 8h-6a2 2 0 000 4h4a2 2 0 010 4H8', false)]
+};
+}
+}
+</script>
+</body>
+</html>

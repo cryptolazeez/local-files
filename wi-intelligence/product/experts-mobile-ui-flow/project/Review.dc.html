@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wi expert desk: review and share after the call</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease}
+button:active,a:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible{outline:3px solid #8FB9EF;outline-offset:2px}
+a{color:#195CB3}a:hover{color:#134586}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F4EF; color: #0B1828; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="flex: none; width: 48px; height: 48px; border-radius: 16px; background: #7CD256; color: #0B1828; display: flex; align-items: center; justify-content: center">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+      </span>
+      <div style="display: flex; flex-direction: column">
+        <span style="font-size: 24px; font-weight: 800; letter-spacing: -0.01em">Call done</span>
+        <span style="font-size: 14px; color: #5A6573">Kevin · 30 min</span>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px; background: #EAF1FB; border-radius: 14px; padding: 10px 12px; font-size: 14px; font-weight: 600; color: #134586">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 018 0v3"/></svg>Nothing is shared until you approve
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 22px; box-shadow: 0 1px 2px rgba(11,24,40,0.04), 0 8px 22px rgba(11,24,40,0.06); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #195CB3">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Summary for Kevin</span>
+        <a href="#edit" style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; text-decoration: none; padding: 6px 0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Edit</a>
+      </div>
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+        <span style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600">
+          <span style="flex: none; width: 24px; height: 24px; border-radius: 8px; background: #EAF1FB; color: #195CB3; display: flex; align-items: center; justify-content: center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+          </span>{{s}}</span>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 18px; box-shadow: 0 1px 2px rgba(11,24,40,0.04), 0 8px 22px rgba(11,24,40,0.06); padding: 12px 14px; border: 1.5px dashed #CCD3DB">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6573" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M2 12s4-7 10-7c2 0 3.7.7 5 1.7M22 12s-4 7-10 7c-2 0-3.7-.7-5-1.7M4 4l16 16"/></svg>
+      <span style="display: flex; flex-direction: column">
+        <span style="font-size: 12px; font-weight: 700; color: #5A6573; text-transform: uppercase; letter-spacing: 0.04em">Only for you</span>
+        <span style="font-size: 15px; font-weight: 600">Ask about card debt next time</span>
+      </span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 16px; font-weight: 700">Tasks Wi will track</span>
+      <sc-for list="{{tasks}}" as="t" hint-placeholder-count="2">
+        <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 2px rgba(11,24,40,0.04), 0 8px 22px rgba(11,24,40,0.06); padding: 10px 12px">
+          <span style="flex: none; width: 32px; height: 32px; border-radius: 11px; background: #EAF1FB; color: #195CB3; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center">{{t.who}}</span>
+          <span style="flex: 1; font-size: 15px; font-weight: 600">{{t.what}}</span>
+          <span style="font-size: 13px; color: #5A6573">{{t.when}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="background: #FFFFFF; padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 -1px 0 rgba(11,24,40,0.08)">
+    <span style="display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; color: #3A4656">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M16 8h-6a2 2 0 000 4h4a2 2 0 010 4H8"/></svg>+$90 to you · Wi fee $0</span>
+    <sc-if value="{{notShared}}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{share}}" style="height: 54px; border-radius: 18px; border: none; background: #2778E1; color: #FFFFFF; box-shadow: 0 10px 24px rgba(39,120,225,0.30); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"/></svg>Approve and send</button>
+    </sc-if>
+    <sc-if value="{{shared}}" hint-placeholder-val="{{ false }}">
+      <a href="Tasks.dc.html" style="height: 54px; border-radius: 18px; background: #EAF1FB; color: #134586; font-size: 16px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sent to Kevin · see tasks ›</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { shared: false }; }
+renderVals() {
+return {
+shared: this.state.shared,
+notShared: !this.state.shared,
+share: () => this.setState({ shared: true }),
+steps: ['Cap delivery at $250', 'Cancel 3 subscriptions', 'Try a 50/30/20 split'],
+tasks: [
+{ who: 'S', what: 'Send budget sheet', when: 'Fri' },
+{ who: 'K', what: 'Track spending', when: '2 weeks' }]
+};
+}
+}
+</script>
+</body>
+</html>

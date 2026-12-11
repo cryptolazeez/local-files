@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi Teaser Approval</title>
+<meta name="claude:search" content="Approval page for a two-week pre-launch campaign of simple one-line pain hooks: a grid of fourteen poster mock-ups with statement, caption, poll story and photo direction. Reviewers mark each post Approve or Change, add notes, answer open decisions and copy their feedback as text. Looks like an Instagram grid contact sheet on warm paper with blue and green posters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a review pack sent to colleagues for sign-off
+   IDEA the printed contact sheet a studio pins up before posts go live
+   PICTURE the two-week Instagram grid of all 14 posters, drawn in brand colours
+   COLOUR Wi Brand Book v1.3: Paper ground, Ink text, Wi Blue + Wi Green posters (brand fixes one light palette)
+   TYPE Bricolage Grotesque throughout (brand font)
+   LAYOUT title + ask across the top, grid full width beneath; then per-week sections of day cards; phone stacks to one column */
+:root{color-scheme:light;--paper:#F6F4EF;--ink:#0B1828;--blue:#2778E1;--green:#7CD256;--line:#d9d5cb;--mute:#4b5563;--card:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:20px;margin:28px 0 8px;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:19px;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.ask b{display:block;font-size:17px;margin-bottom:6px}
+.ask ol{margin:0;padding-left:20px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--card);font-weight:600;font-size:15px}
+.nav a:hover{border-color:var(--ink)}
+.gridhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin:0 0 10px}
+.gridhead span{color:var(--mute);font-size:14px}
+.ig{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.wk{grid-column:1/-1;font-weight:700;font-size:15px;margin-top:6px}
+.post{aspect-ratio:4/5;border-radius:18px;position:relative;overflow:hidden;padding:10px;display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
+.post.green{background:var(--green)}.post.blue{background:var(--blue);color:#fff}.post.paper{background:var(--card);border:1px solid var(--line)}
+.post .tag{position:absolute;top:0;right:0;background:#fff;color:var(--ink);font-weight:800;font-size:11px;padding:3px 8px;border-bottom-left-radius:10px}
+.post.paper .tag{display:none}
+.post .hk{font-size:clamp(10px,1.25vw,17px);line-height:1.1;font-weight:800;letter-spacing:-.01em;padding-right:22px}
+.post .ph{flex:1;margin:8px 0;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(11,24,40,.10) 0 6px,transparent 6px 12px)}
+.post.blue .ph{background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 6px,transparent 6px 12px)}
+.post .bw{font-weight:800;font-size:clamp(9px,1vw,14px);line-height:1;white-space:nowrap}
+.post .ft{display:flex;justify-content:space-between;align-items:center;font-size:clamp(8px,.8vw,10px);margin-top:4px;gap:4px}
+.post .ft svg{width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:.3em}
+.post .st{position:absolute;left:8px;top:8px;width:10px;height:10px;border-radius:50%;display:none}
+.post[data-s=ok] .st{display:block;background:#fff;box-shadow:0 0 0 2px var(--ink)}
+.post[data-s=chg] .st{display:block;background:var(--ink)}
+.legend{font-size:14px;color:var(--mute);margin-top:10px}
+.sec{border-top:1px solid var(--line)}
+.idea{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;margin-bottom:8px}
+.reveal{background:var(--ink);color:var(--paper);border-radius:22px;padding:22px}
+.reveal small{display:block;color:#c9cdd3;font-size:14px;margin-bottom:6px}
+.reveal strong{font-size:clamp(22px,2.6vw,30px);line-height:1.15;display:block}
+ul.rules{padding-left:20px;margin:0}
+ul.rules li{margin-bottom:6px}
+.days{display:grid;gap:16px;margin-top:12px}
+.day{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.day .post{width:100%}
+.day .post .hk{font-size:17px}.day .post .bw{font-size:13px}.day .post .ft{font-size:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.day h4{font-size:21px;line-height:1.2;margin:0 0 10px;font-weight:700;text-wrap:balance}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px;margin:0 0 12px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.vote{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.vote button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.vote button[aria-pressed=true].ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.vote button[aria-pressed=true].chg{background:var(--ink);color:var(--paper)}
+.vote button:focus-visible,textarea:focus-visible,input:focus-visible,.nav a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+textarea,input[type=text]{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:44px;resize:vertical;flex:1 1 240px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.box h3{margin-top:0}
+.box ol,.box ul{margin:0;padding-left:20px}
+.dec{display:grid;gap:14px}
+.dec .q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.dec .q b{display:block;margin-bottom:4px}
+.dec .q p{color:var(--mute);font-size:15px}
+.dec .opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.dec label.o{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:15px}
+.dec label.o:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.send{background:var(--blue);color:#fff}
+.send .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.send input{max-width:320px;border:0}
+.send button{font:inherit;font-weight:700;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#fff;color:var(--ink);cursor:pointer}
+.send button.ghost{background:transparent;color:#fff;border:1px solid #fff}
+.send pre{white-space:pre-wrap;background:rgba(255,255,255,.12);border-radius:14px;padding:14px;font:14px/1.5 "Bricolage Grotesque",sans-serif;max-height:280px;overflow:auto;margin:14px 0 0}
+.note{font-size:14px;color:var(--mute)}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.ig{grid-template-columns:repeat(4,minmax(0,1fr))}.post .hk{font-size:11px}}
+@media(max-width:760px){.top,.idea,.cols{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}.day .post{max-width:260px}}
+@media(max-width:600px){.ig{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.post{border-radius:12px;padding:7px}.post .hk{font-size:10px;padding-right:14px}.post .bw{font-size:8px}.post .ft{display:none}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}}
+@media(prefers-reduced-motion:no-preference){.post{transition:transform .15s}.ig .post:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Wi pre-launch: two weeks of simple pain hooks, for sign-off</h1>
+    <p class="lead">One short line a day, about a moment people recognize in two seconds. Week 1 speaks to experts and Week 2 to everyone else. No feature is shown until Day 7 answers the week.</p>
+    <nav class="nav" aria-label="Sections"><a href="#week-1">Week 1 · Experts</a><a href="#week-2">Week 2 · Everyone</a><a href="#rules">Rules</a><a href="#decisions">Decisions</a><a href="#feedback">Send feedback</a></nav>
+   </div>
+   <div class="ask">
+    <b>What we need from you</b>
+    <ol>
+     <li>Mark each post <strong>Approve</strong> or <strong>Change</strong>. Add a note if it needs a change.</li>
+     <li>Answer the five open decisions. The first one is whether every hook is clear.</li>
+     <li>Press <strong>Copy my feedback</strong> and paste it into the team chat.</li>
+    </ol>
+   </div>
+  </div>
+  <div class="gridhead"><h2 style="font-size:22px;margin:0">The grid as it will look</h2><span>Green → Blue → Paper rotation. Tap a post to jump to it.</span></div>
+  <div class="ig" id="ig"></div>
+  <p class="legend"><b>Format:</b> the statement is the headline. Bottom-left: "Join the waitlist" (plain text, no button) with the Instagram icon + getwi; bottom-right: getwi.app. Each post has one plain line and one expressive cut-out person (a reaction, not a pose). Each caption ends with an easy question such as "Happened to you?", and the stories are quick polls. The hatched area marks where each photo goes. White dot = approved, dark dot = change requested.</p>
+ </div>
+</header>
+
+<section class="band sec" id="week-1">
+ <div class="wrap">
+  <div class="idea">
+   <div>
+    <h2>Week 1 · Experts: "Everyone asks you for advice. For free."</h2>
+    <p>Simple pains every coach, tutor and teacher knows: people ask them for help for free, nobody can find them, and the loudest voices win. We never mention pricing, calls or verification.</p>
+    <p><b>Audience:</b> experts in fitness, education, parenting, career coaching and yoga.</p>
+   </div>
+   <div class="reveal"><small>Day 7 reveal line · needs Sayed's approval</small><strong>"Stop shouting to be found. Wi knows who needs you."</strong></div>
+  </div>
+  <div class="days" id="days1"></div>
+  <div class="cols" style="margin-top:16px">
+   <div class="box"><h3>Film · Day 7, 20 s, 9:16</h3><p style="margin:0">Five experts, one per category, each look into the lens in silence while their line appears on screen. The last frame shows all five faces, then "Stop shouting to be found.", then "Wi knows who needs you." and the logo. Calm and warm.</p></div>
+   <div class="box"><h3>Day 7 carousel</h3><ol>
+    <li><b>Green:</b> "Stop shouting to be found." Big <b>Wi</b>.</li>
+    <li><b>Paper:</b> a recap of the week's six lines.</li>
+    <li><b>Blue:</b> "Apply early." QR code + getwi.app. This is the only QR code of the week.</li></ol></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="week-2">
+ <div class="wrap">
+  <div class="idea">
+   <div>
+    <h2>Week 2 · Everyone: "Some decisions shouldn't be made alone."</h2>
+    <p>Simple moments everyone has lived through: the big decision made alone, the group chat that never replies, reviews by strangers, 40 open tabs, and knowing someone has the answer but not who.</p>
+    <p><b>Audience:</b> everyone, US and UK first.</p>
+   </div>
+   <div class="reveal"><small>Day 7 reveal line · US ad line, needs Sayed's approval</small><strong>"Ask the people who actually know. Wi knows who knows."</strong></div>
+  </div>
+  <div class="days" id="days2"></div>
+  <div class="cols" style="margin-top:16px">
+   <div class="box"><h3>Film · Day 7, 20 s, 9:16</h3><p style="margin:0">Six faces, each in the middle of a decision, hold still while the week's six lines appear one by one. A beat of silence. One person picks up the phone and smiles. Then "Ask the people who actually know.", "Wi knows who knows." and the logo.</p></div>
+   <div class="box"><h3>Day 7 carousel</h3><ol>
+    <li><b>Green:</b> "Ask the people who actually know." Big <b>Wi</b>.</li>
+    <li><b>Paper:</b> a recap of the week's six lines.</li>
+    <li><b>Blue:</b> "Be first to ask." Waitlist QR code + getwi.app.</li></ol></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="rules">
+ <div class="wrap">
+  <h2>Rules: simple, true, never mean</h2>
+  <div class="cols">
+   <div class="box"><h3>Tone</h3><ul class="rules">
+    <li>Attack the situation, never people. No named platforms, brands, creators or professions.</li>
+    <li>Truths, not stats. No numbers dressed up as data, and no claims we can't stand behind.</li>
+    <li>Every hook must make sense in two seconds: everyday words, one idea, no wordplay to decode.</li>
+    <li>Never "best", "guaranteed" or "Wi recommends". English with US spelling.</li></ul></div>
+   <div class="box"><h3>Content</h3><ul class="rules">
+    <li>No features: no Vibes, Experts flow, WhatsApp, AI, app, chat screens, or QR codes before Day 7.</li>
+    <li>Experts week is about respect, not income, so no prices, splits or "earn".</li>
+    <li>No doctors, finance, therapy or legal in statements or photos.</li>
+    <li>Brand Book v1.3: Paper, Ink, Wi Blue and Wi Green, one green element per frame, Bricolage Grotesque, real faces.</li></ul></div>
+  </div>
+  <div class="box" style="margin-top:16px"><h3>What we measure</h3><p style="margin:0">Poll answers and replies per post (the two hooks people relate to most become paid tests later); saves and shares; expert applications by category in Week 1 (goal: 30+ each); waitlist sign-ups in Week 2, with one tracking link per post; and question-box answers, which give us leads in Week 1 and our next pains to write about in Week 2.</p></div>
+ </div>
+</section>
+
+<section class="band sec" id="decisions">
+ <div class="wrap">
+  <h2>Six decisions we need before production starts</h2>
+  <div class="dec" id="dec"></div>
+ </div>
+</section>
+
+<section class="band send" id="feedback">
+ <div class="wrap">
+  <h2>Send your feedback</h2>
+  <p>Your choices are saved in this browser only, so nobody else can see them yet. Copy them and paste them into the team chat.</p>
+  <div class="row">
+   <input type="text" id="who" placeholder="Your name" aria-label="Your name">
+   <button type="button" id="copy">Copy my feedback</button>
+   <button type="button" class="ghost" id="reset">Clear my choices</button>
+  </div>
+  <pre id="out" hidden></pre>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Draft for internal review. Not for publishing. Posts are layout mock-ups: the hatched areas are photo placeholders and final art is built from the Instagram v1.3 template. Working doc: Wi pre-launch: Uncomfortable truths (Claude Doc).</div></footer>
+
+<script>
+{
+const PS='Poll: "Happened to you?" Yes / Every time';
+const W1=[
+ {d:1,g:'green',hook:'Everyone asks you for advice. For free.',ph:'Fitness coach, arms folded, unimpressed side-eye at her phone',c:'Soon',who:'All experts',cap:'People ask you for advice every day. In DMs, at parties, in the family group. For free. Sound familiar?',st:PS},
+ {d:2,g:'blue',hook:"You're an expert. But no one can find you.",ph:'Tutor sitting alone at a desk with marked papers, looking around, waiting',c:'Soon',who:'All experts',cap:"You spent years getting good at this. But the people who need you can't find you. Ever felt that?",st:PS},
+ {d:3,g:'paper',hook:'Online, the loudest wins. Not the one who knows.',ph:'Vintage B&W: man shouting into a megaphone, calm woman covering one ear',c:'Soon',who:'All experts',cap:'Online, the loudest voice gets noticed. Not always the one who knows. Seen this happen?',st:PS},
+ {d:4,g:'green',hook:"Followers don't make someone an expert.",ph:'Career coach holding a framed certificate, skeptical half-smile',c:'Soon',who:'All experts',cap:"A big following doesn't make someone an expert. Real experience does. Agree?",st:'Poll: "Agree?" Yes / 100%'},
+ {d:5,g:'blue',hook:'Someone out there needs exactly what you know.',ph:'Parenting specialist waving to get noticed, comic hopeful look',c:'Almost here',who:'The turn',cap:"Right now, someone has a question only you can answer. They just don't know you exist.",st:'Question box: "What do people always ask you about?"'},
+ {d:6,g:'paper',hook:"You're good at what you do. Tomorrow, the right people find you.",ph:'Yoga teacher, 60s, rolled mat, hopeful upward look',c:'Tomorrow',who:'Countdown',cap:"You're good at what you do. Tomorrow, the right people find you.",st:'Countdown sticker: "Sunday."'},
+ {d:7,g:'green',hook:'Stop shouting to be found. Wi knows who needs you.',ph:'Expert leaning in mid-conversation, warm smile',c:'Today',who:'Reveal',cap:'Stop shouting to be found. Wi knows who needs you. Wi Experts opens soon for fitness, education, parenting, career coaching and yoga. Join the waitlist: getwi.app',st:'Link sticker to the waitlist + reshares of the best replies'}
+];
+const W2=[
+ {d:1,g:'green',hook:"Some decisions shouldn't be made alone.",ph:'Man, 40s, chin in hand, worried thinking face, pen in hand',c:'Soon',who:'Everyone',cap:"Career move? New city? Big purchase? Some decisions are too big to figure out alone. What's yours right now?",st:'Question box: "What big decision are you stuck on?"'},
+ {d:2,g:'blue',hook:'You asked the group chat. Nobody replied.',ph:"Vintage B&W: woman staring bored at a rotary phone that won't ring",c:'Soon',who:'Everyone',cap:'You asked the group chat. Everyone saw it. Nobody replied. Happened to you?',st:PS},
+ {d:3,g:'paper',hook:'Online reviews are written by strangers.',ph:'Woman, phone close to her face, suspicious narrow eyes',c:'Soon',who:'Everyone',cap:"Five stars from someone you'll never meet. Would you rather ask a friend who's been there?",st:'Poll: "Who do you trust more?" Reviews / A friend'},
+ {d:4,g:'green',hook:"40 tabs open. Still can't decide.",ph:'Man buried to the chin in printouts and folders, comic overwhelm',c:'Soon',who:'Everyone',cap:'More tabs. More reviews. More confused. Sound familiar?',st:PS},
+ {d:5,g:'blue',hook:'Someone you know has the answer. But who?',ph:'Woman, 60s, glasses down her nose, puzzled frown at her phone',c:'Almost here',who:'The turn',cap:"Someone you know has done this before. You just don't know who. Who would you ask?",st:'Question box: "Who\'s the friend you ask about everything?"'},
+ {d:6,g:'paper',hook:"Tomorrow, you won't have to ask everyone.",ph:'Man doing a huge shrug, palms up',c:'Tomorrow',who:'Countdown',cap:"Tomorrow, you won't have to ask everyone.",st:'Countdown sticker: "Sunday."'},
+ {d:7,g:'green',hook:'Ask the people who actually know. Wi knows who knows.',ph:'Two friends, one laughing with relief',c:'Today',who:'Reveal',cap:'Ask the people who actually know. Wi knows who knows. Join the waitlist: getwi.app',st:'Link sticker to the waitlist + reshares of the best replies'}
+];
+const DEC=[
+ {id:'q1',t:'Are the hooks clear enough?',p:'Every hook should make sense in two seconds, with no explaining.',o:['Yes, all clear','Some need work (note which)']},
+ {id:'q2',t:'Reveal lines',p:'"Stop shouting to be found. Wi knows who needs you." and "Ask the people who actually know. Wi knows who knows." Sayed owns the tagline.',o:['Approve both','Approve Week 2 only','Rewrite both']},
+ {id:'q3',t:'Logo on Days 1–6',p:'The plan shows only the Instagram handle and getwi.app, and saves the logo for Day 7.',o:['Hide until Day 7','Corner tag on every post']},
+ {id:'q4',t:'Experts week market',p:'The pilot runs in India first, but marketing is US/UK first. Only the photos and casting change.',o:['US / UK','India pilot','Both, different casting']},
+ {id:'q5',t:'Photos',p:'Generated images of expressive people (no real or famous faces), cut out on the poster.',o:['Generate (as planned)','Shoot our own','Licensed stock']}
+];
+const KEY='wi-teaser-approval-v3';
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const big=p=>'Join the waitlist';
+const poster=(p,w,link)=>{const id='w'+w+'d'+p.d;const tag=link?'a href="#'+id+'"':'div';const end=link?'a':'div';
+ return '<'+tag+' class="post '+p.g+'" data-k="'+id+'" data-s="'+(S[id]?.s||'')+'" aria-label="Week '+w+' day '+p.d+'"><span class="st"></span><span class="tag">'+(p.d===7?'Wi':'')+'</span><div class="hk">'+esc(p.hook)+'</div><div class="ph"></div><div class="bw">'+big(p)+'</div><div class="ft"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Instagram"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>getwi</span><span>getwi.app</span></div></'+end+'>'};
+document.getElementById('ig').innerHTML='<div class="wk">Week 1 · Experts</div>'+W1.map(p=>poster(p,1,true)).join('')+'<div class="wk">Week 2 · Everyone</div>'+W2.map(p=>poster(p,2,true)).join('');
+const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const card=(p,w)=>{const id='w'+w+'d'+p.d;const s=S[id]||{};
+ return '<article class="day" id="'+id+'">'+poster(p,w,false)+'<div><div class="meta"><span><b>Day '+p.d+' · '+DN[p.d-1]+'</b></span><span>'+esc(p.g[0].toUpperCase()+p.g.slice(1))+' ground</span><span>'+esc(p.who)+'</span></div><h4>'+esc(p.hook)+'</h4><dl><dt>Caption</dt><dd>'+esc(p.cap)+'</dd><dt>Story</dt><dd>'+esc(p.st)+'</dd><dt>Photo</dt><dd>'+esc(p.ph)+'</dd></dl><div class="vote"><button type="button" class="ok" data-id="'+id+'" data-v="ok" aria-pressed="'+(s.s==='ok')+'">Approve</button><button type="button" class="chg" data-id="'+id+'" data-v="chg" aria-pressed="'+(s.s==='chg')+'">Change</button><textarea id="n-'+id+'" data-id="'+id+'" rows="1" placeholder="Note (optional)" aria-label="Note for week '+w+' day '+p.d+'"></textarea></div></div></article>'};
+document.getElementById('days1').innerHTML=W1.map(p=>card(p,1)).join('');
+document.getElementById('days2').innerHTML=W2.map(p=>card(p,2)).join('');
+document.querySelectorAll('.day textarea').forEach(t=>{t.value=S[t.dataset.id]?.n||''});
+document.getElementById('dec').innerHTML=DEC.map(q=>'<div class="q"><b>'+esc(q.t)+'</b><p>'+esc(q.p)+'</p><div class="opts" role="radiogroup" aria-label="'+esc(q.t)+'">'+q.o.map((o,i)=>'<label class="o"><input type="radio" name="'+q.id+'" value="'+esc(o)+'" id="'+q.id+'-'+i+'"'+(S[q.id]?.s===o?' checked':'')+'>'+esc(o)+'</label>').join('')+'</div><textarea id="n-'+q.id+'" data-id="'+q.id+'" rows="1" placeholder="Note (optional)" aria-label="Note on '+esc(q.t)+'"></textarea></div>').join('');
+document.querySelectorAll('#dec textarea').forEach(t=>{t.value=S[t.dataset.id]?.n||''});
+const who=document.getElementById('who');who.value=S._who||'';
+const mark=id=>{const v=S[id]?.s||'';document.querySelectorAll('[data-k="'+id+'"]').forEach(e=>e.dataset.s=v);document.querySelectorAll('button[data-id="'+id+'"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))};
+document.addEventListener('click',e=>{const b=e.target.closest('.vote button');if(!b)return;const id=b.dataset.id;S[id]=S[id]||{};S[id].s=S[id].s===b.dataset.v?'':b.dataset.v;save();mark(id)});
+document.addEventListener('input',e=>{const t=e.target;if(t===who){S._who=t.value;save();return}
+ if(t.matches('textarea[data-id]')){const id=t.dataset.id;S[id]=S[id]||{};S[id].n=t.value;save()}
+ if(t.matches('input[type=radio]')){S[t.name]=S[t.name]||{};S[t.name].s=t.value;save()}});
+const text=()=>{const L=['Wi teaser feedback'+(who.value.trim()?' from '+who.value.trim():''),''];
+ [[1,W1,'Week 1 · Experts'],[2,W2,'Week 2 · Everyone']].forEach(([w,A,n])=>{L.push(n);A.forEach(p=>{const s=S['w'+w+'d'+p.d]||{};L.push('Day '+p.d+' "'+p.hook+'": '+(s.s==='ok'?'Approve':s.s==='chg'?'Change':'No answer')+(s.n?' · '+s.n.trim():''))});L.push('')});
+ L.push('Decisions');DEC.forEach(q=>{const s=S[q.id]||{};L.push(q.t+': '+(s.s||'No answer')+(s.n?' · '+s.n.trim():''))});return L.join('\n')};
+const out=document.getElementById('out');
+document.getElementById('copy').addEventListener('click',async()=>{const t=text();out.hidden=false;out.textContent=t;const b=document.getElementById('copy');try{await navigator.clipboard.writeText(t);b.textContent='Copied. Paste it in the team chat.'}catch(e){b.textContent='Copy blocked. Select the text below.'}setTimeout(()=>b.textContent='Copy my feedback',3000)});
+document.getElementById('reset').addEventListener('click',()=>{S={};save();location.hash='';location.reload()});
+}
+</script>
+</body>
+</html>

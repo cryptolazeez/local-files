@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instagram grid colour rotation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1600px; box-sizing: border-box; padding: 64px 80px; background: #FFFFFF; color: #0B1828; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <h1 style="margin: 0; font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">Grid rotation: Green, Blue, Paper</h1>
+    <div style="font-size: 24px; line-height: 1.4; color: #4A5562">Every three posts use all three grounds, always in the same order. Set each hero slide's ground in Tweaks. Newest post is top-left.</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+      <div style="position: relative; height: 400px; overflow: hidden; background: #F6F4EF; color: #0B1828; box-shadow: inset 0 0 0 1px #E2DED4">
+        <div style="position: absolute; left: 20px; top: 20px; right: 20px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1">[Hook title]</div>
+        <div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.85">WORD?</div>
+        <div style="position: absolute; left: 66px; bottom: 0; width: 168px; height: 240px; box-sizing: border-box; border: 2px dashed rgba(11,24,40,0.3); border-bottom: none; border-radius: 84px 84px 0 0"></div>
+        <div style="position: absolute; left: 14px; bottom: 14px; font-size: 16px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #0B1828">Post 9 · Paper</div>
+      </div>
+      <div style="position: relative; height: 400px; overflow: hidden; background: #2778E1; color: #FFFFFF">
+        <div style="position: absolute; left: 20px; top: 20px; right: 20px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1">[Hook title]</div>
+        <div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.85">WORD?</div>
+        <div style="position: absolute; left: 66px; bottom: 0; width: 168px; height: 240px; box-sizing: border-box; border: 2px dashed rgba(255,255,255,0.55); border-bottom: none; border-radius: 84px 84px 0 0"></div>
+        <div style="position: absolute; left: 14px; bottom: 14px; font-size: 16px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #0B1828">Post 8 · Blue</div>
+      </div>
+      <div style="position: relative; height: 400px; overflow: hidden; background: #7CD256; color: #0B1828">
+        <div style="position: absolute; left: 20px; top: 20px; right: 20px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1">[Hook title]</div>
+        <div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.85">WORD?</div>
+        <div style="position: absolute; left: 66px; bottom: 0; width: 168px; height: 240px; box-sizing: border-box; border: 2px dashed rgba(11,24,40,0.35); border-bottom: none; border-radius: 84px 84px 0 0"></div>
+        <div style="position: absolute; left: 14px; bottom: 14px; font-size: 16px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #0B1828">Post 7 · Green</div>
+      </div>
+      <div style="position: relative; height: 400px; overflow: hidden; background: #F6F4EF; color: #0B1828; box-shadow: inset 0 0 0 1px #E2DED4">
+        <div style="position: absolute; left: 20px; top: 20px; right: 20px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1">[Hook title]</div>
+        <div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.85">WORD?</div>
+        <div style="position: absolute; left: 66px; bottom: 0; width: 168px; height: 240px; box-sizing: border-box; border: 2px dashed rgba(11,24,40,0.3); border-bottom: none; border-radius: 84px 84px 0 0"></div>
+        <div style="position: absolute; left: 14px; bottom: 14px; font-size: 16px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #0B1828">Post 6 · Paper</div>
+      </div>
+      <div style="position: relative; height: 400px; overflow: hidden; background: #2778E1; color: #FFFFFF">
+        <div style="position: absolute; left: 20px; top: 20px; right: 20px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1">[Hook title]</div>
+        <div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.85">WORD?</div>
+        <div style="position: absolute; left: 66px; bottom: 0; width: 168px; height: 240px; box-sizing: border-box; border: 2px dashed rgba(255,255,255,0.55); border-bottom: none; border-radius: 84px 84px 0 0"></div>
+        <div style="position: absolute; left: 14px; bottom: 14px; font-size: 16px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #0B1828">Post 5 · Blue</div>
+      </div>
+      <div style="position: relative; height: 400px; overflow: hidden; background: #7CD256; color: #0B1828">
+        <div style="position: absolute; left: 20px; top: 20px; right: 20px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1">[Hook title]</div>
+        <div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.85">WORD?</div>
+        <div style="position: absolute; left: 66px; bottom: 0; width: 168px; height: 240px; box-sizing: border-box; border: 2px dashed rgba(11,24,40,0.35); border-bottom: none; border-radius: 84px 84px 0 0"></div>
+        <div style="position: absolute; left: 14px; bottom: 14px; font-size: 16px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #0B1828">Post 4 · Green</div>
+      </div>
+      <div style="position: relative; height: 400px; overflow: hidden; background: #F6F4EF; color: #0B1828; box-shadow: inset 0 0 0 1px #E2DED4">
+        <div style="position: absolute; left: 20px; top: 20px; right: 20px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1">[Hook title]</div>
+        <div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.85">WORD?</div>
+        <div style="position: absolute; left: 66px; bottom: 0; width: 168px; height: 240px; box-sizing: border-box; border: 2px dashed rgba(11,24,40,0.3); border-bottom: none; border-radius: 84px 84px 0 0"></div>
+        <div style="position: absolute; left: 14px; bottom: 14px; font-size: 16px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #0B1828">Post 3 · Paper</div>
+      </div>
+      <div style="position: relative; height: 400px; overflow: hidden; background: #2778E1; color: #FFFFFF">
+        <div style="position: absolute; left: 20px; top: 20px; right: 20px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1">[Hook title]</div>
+        <div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.85">WORD?</div>
+        <div style="position: absolute; left: 66px; bottom: 0; width: 168px; height: 240px; box-sizing: border-box; border: 2px dashed rgba(255,255,255,0.55); border-bottom: none; border-radius: 84px 84px 0 0"></div>
+        <div style="position: absolute; left: 14px; bottom: 14px; font-size: 16px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #0B1828">Post 2 · Blue</div>
+      </div>
+      <div style="position: relative; height: 400px; overflow: hidden; background: #7CD256; color: #0B1828">
+        <div style="position: absolute; left: 20px; top: 20px; right: 20px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1">[Hook title]</div>
+        <div style="position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.85">WORD?</div>
+        <div style="position: absolute; left: 66px; bottom: 0; width: 168px; height: 240px; box-sizing: border-box; border: 2px dashed rgba(11,24,40,0.35); border-bottom: none; border-radius: 84px 84px 0 0"></div>
+        <div style="position: absolute; left: 14px; bottom: 14px; font-size: 16px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; color: #0B1828">Post 1 · Green</div>
+      </div>
+  </div>
+  <div style="display: flex; gap: 28px; font-size: 22px; font-weight: 600">
+    <div style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 9px; background: #7CD256"></span>Post 1, 4, 7 · Green</div>
+    <div style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 9px; background: #2778E1"></span>Post 2, 5, 8 · Blue</div>
+    <div style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 9px; background: #F6F4EF; box-shadow: inset 0 0 0 1px #D9D5CB"></span>Post 3, 6, 9 · Paper</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

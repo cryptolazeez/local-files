@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wi for experts: price and hours</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease}
+button:active,a:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible{outline:3px solid #8FB9EF;outline-offset:2px}
+a{color:#195CB3}a:hover{color:#134586}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F4EF; color: #0B1828; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; padding: 16px 24px 24px; gap: 20px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="Verify.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #0B1828">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+      <div style="height: 6px; border-radius: 3px; background: #2778E1"></div>
+      <div style="height: 6px; border-radius: 3px; background: #2778E1"></div>
+      <div style="height: 6px; border-radius: 3px; background: #2778E1"></div>
+    </div>
+    <span style="font-size: 13px; font-weight: 600; color: #5A6573">3 of 3</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Set your price</h1>
+    <span style="display: flex; align-items: center; gap: 6px; font-size: 15px; color: #3A4656">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Tap a price to type your own</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{offers}}" as="o" hint-placeholder-count="4">
+      <div style="{{o.rowStyle}}">
+        <span style="flex: none; width: 44px; height: 44px; border-radius: 15px; background: #EAF1FB; color: #195CB3; display: flex; align-items: center; justify-content: center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.d}}"/></svg>
+        </span>
+        <span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.2">{{o.name}}</span>
+        <label style="{{o.boxStyle}}">
+          <span style="font-size: 17px; font-weight: 700; color: #5A6573">$</span>
+          <input type="text" inputmode="decimal" aria-label="{{o.priceLabel}}" value="{{o.value}}" onChange="{{o.change}}" disabled="{{o.off}}" style="width: 100%; min-width: 0; border: none; padding: 0; background: transparent; font: inherit; font-size: 18px; font-weight: 800; color: #0B1828; outline: none">
+        </label>
+        <button onClick="{{o.toggle}}" aria-label="{{o.aria}}" aria-pressed="{{o.pressed}}" style="{{o.trackStyle}}"><span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF; display: block"></span></button>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 10px; background: #EAF1FB; border-radius: 16px; padding: 12px 14px; font-size: 15px; font-weight: 600; color: #134586">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M16 8h-6a2 2 0 000 4h4a2 2 0 010 4H8"/></svg>
+    <span>{{keepLine}}</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 110 18 9 9 0 010-18zM12 7v5l3 2"/></svg>Your hours</span>
+      <a href="#hours" style="font-size: 15px; font-weight: 700; text-decoration: none; padding: 8px 0">6–9 PM ›</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <button onClick="{{d.toggle}}" aria-pressed="{{d.pressed}}" aria-label="{{d.full}}" style="{{d.style}}">{{d.short}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <a href="ExpertPage.dc.html" style="margin-top: auto; height: 56px; border-radius: 18px; background: #2778E1; color: #FFFFFF; box-shadow: 0 10px 24px rgba(39,120,225,0.30); font-size: 17px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center">Preview my page</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { on: { chat: true, c15: false, c30: true, month: true }, price: { chat: '25', c15: '45', c30: '90', month: '300' }, days: [true, true, false, true, true, false, false] }; }
+renderVals() {
+const offers = [
+['chat','Chat answer','$25','M5 5h14v10H9l-4 4z'],
+['c15','15-min call','$45','M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z'],
+['c30','30-min video','$90','M3 8a2 2 0 012-2h9a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2zM16 11l5-3v8l-5-3'],
+['month','Monthly coaching','$300','M4 5h16v15H4zM4 10h16M9 3v4M15 3v4']];
+const on = this.state.on;
+const pr = this.state.price;
+const call = parseFloat(pr.c30) || 0;
+const fmt = (n) => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+return {
+keepLine: '30-min call: you get ' + fmt(call) + ' now, ' + fmt(call * 0.85) + ' after 90 days',
+offers: offers.map(([id, name, price, d]) => {
+const v = on[id];
+return { name, d, value: pr[id], off: !v, priceLabel: name + ' price in dollars',
+boxStyle: 'flex: none; width: 84px; height: 44px; box-sizing: border-box; padding: 0 10px; border-radius: 13px; border: 1.5px solid #8FB9EF; background: #F6F4EF; display: flex; align-items: center; gap: 4px; cursor: text',
+change: (e) => { const val = e.target.value.replace(/[^0-9.]/g, ''); this.setState({ price: { ...this.state.price, [id]: val } }); },
+pressed: v ? 'true' : 'false', aria: 'Offer ' + name,
+rowStyle: 'display: flex; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 20px; box-shadow: 0 1px 2px rgba(11,24,40,0.04), 0 8px 22px rgba(11,24,40,0.06); padding: 10px 12px;' + (v ? '' : ' opacity: 0.5;'),
+trackStyle: 'flex: none; width: 48px; height: 30px; border-radius: 15px; border: none; padding: 3px; cursor: pointer; display: flex; background: ' + (v ? '#2778E1; justify-content: flex-end' : '#CCD3DB; justify-content: flex-start'),
+toggle: () => this.setState({ on: { ...on, [id]: !v } }) };
+}),
+days: days.map((d, i) => {
+const v = this.state.days[i];
+return { short: d[0], full: d, pressed: v ? 'true' : 'false',
+style: 'height: 44px; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; ' + (v ? 'background: #2778E1; color: #FFFFFF; border: 1.5px solid #2778E1' : 'background: #FFFFFF; color: #0B1828; border: 1.5px solid #CCDEF5'),
+toggle: () => { const a = this.state.days.slice(); a[i] = !a[i]; this.setState({ days: a }); } };
+})
+};
+}
+}
+</script>
+</body>
+</html>

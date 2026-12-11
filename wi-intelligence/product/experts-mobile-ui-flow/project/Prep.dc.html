@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wi expert desk: prep brief for Kevin</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease}
+button:active,a:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible{outline:3px solid #8FB9EF;outline-offset:2px}
+a{color:#195CB3}a:hover{color:#134586}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F4EF; color: #0B1828; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; padding: 16px 20px 24px; gap: 16px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="Booked.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #0B1828">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div style="flex: 1; display: flex; flex-direction: column">
+      <span style="font-size: 22px; font-weight: 800">Prep for Kevin</span>
+      <span style="font-size: 13px; color: #5A6573">30-min video · $90 paid</span>
+    </div>
+  </div>
+
+  <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 12px; background: #FFFFFF; font-size: 15px; font-weight: 700">
+    <span style="width: 8px; height: 8px; border-radius: 50%; background: #7CD256"></span>Starts in 10 min · 7:30 PM</span>
+
+  <div style="background: #FFFFFF; border-radius: 22px; box-shadow: 0 1px 2px rgba(11,24,40,0.04), 0 8px 22px rgba(11,24,40,0.06); padding: 14px 16px; display: flex; flex-direction: column; gap: 14px">
+    <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #195CB3">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Wi brief · 1-min read</span>
+    <sc-for list="{{sections}}" as="s" hint-placeholder-count="3">
+      <div style="display: flex; gap: 12px">
+        <span style="flex: none; width: 36px; height: 36px; border-radius: 12px; background: #EAF1FB; color: #195CB3; display: flex; align-items: center; justify-content: center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.d}}"/></svg>
+        </span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; font-weight: 700; color: #5A6573; text-transform: uppercase; letter-spacing: 0.04em">{{s.title}}</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{s.items}}" as="it" hint-placeholder-count="2">
+              <span style="padding: 6px 10px; border-radius: 10px; background: #F6F4EF; font-size: 14px; font-weight: 600">{{it}}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <a href="#file" style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-radius: 18px; box-shadow: 0 1px 2px rgba(11,24,40,0.04), 0 8px 22px rgba(11,24,40,0.06); padding: 12px 14px; text-decoration: none; color: #0B1828">
+    <span style="flex: none; width: 40px; height: 40px; border-radius: 13px; background: #EAF1FB; color: #195CB3; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></svg>
+    </span>
+    <span style="flex: 1; display: flex; flex-direction: column">
+      <span style="font-size: 15px; font-weight: 700">October spending</span>
+      <span style="font-size: 13px; color: #5A6573">Shared by Kevin</span>
+    </span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#195CB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+
+  <a href="Call.dc.html" style="margin-top: auto; height: 56px; border-radius: 18px; background: #2778E1; color: #FFFFFF; box-shadow: 0 10px 24px rgba(39,120,225,0.30); font-size: 17px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 012-2h9a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2zM16 11l5-3v8l-5-3"/></svg>Start call</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+sections: [
+{ title: 'Goal', d: 'M12 3a9 9 0 110 18 9 9 0 010-18zM12 8a4 4 0 110 8 4 4 0 010-8zM12 11.5v1', items: ['A budget that lasts the month'] },
+{ title: 'Known', d: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', items: ['Rent 40% of pay', 'Delivery ~$600/mo', 'No budget yet'] },
+{ title: 'Ask', d: 'M12 3a9 9 0 110 18 9 9 0 010-18zM9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01', items: ['Any card debt?', 'Paid monthly or biweekly?'] }]
+};
+}
+}
+</script>
+</body>
+</html>

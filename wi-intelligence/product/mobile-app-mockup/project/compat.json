@@ -1,0 +1,81 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "Wi mobile app mockup",
+  "entry": "Wi App v6.dc.html",
+  "pages": [
+    {
+      "path": "Wi App v6 (standalone).html",
+      "title": "Bundled Page",
+      "kind": "plain"
+    },
+    {
+      "path": "Wi App v6 export-src.dc.html",
+      "title": "Wi App v6 export-src",
+      "kind": "page"
+    },
+    {
+      "path": "Wi App v6.dc.html",
+      "title": "Wi App v6",
+      "kind": "page"
+    },
+    {
+      "path": "Wi App Mockup (standalone).html",
+      "title": "Bundled Page",
+      "kind": "plain"
+    },
+    {
+      "path": "Wi App v5 export.dc.html",
+      "title": "Wi App v5 export",
+      "kind": "page"
+    },
+    {
+      "path": "Wi App v5.dc.html",
+      "title": "Wi App v5",
+      "kind": "page"
+    },
+    {
+      "path": "Wi App v4.dc.html",
+      "title": "Wi App v4",
+      "kind": "page"
+    },
+    {
+      "path": "Wi App v3.dc.html",
+      "title": "Wi App v3",
+      "kind": "page"
+    },
+    {
+      "path": "Wi App Mockup.dc.html",
+      "title": "Wi App Mockup",
+      "kind": "page"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend e408867e4948)",
+  "createdAt": "2026-12-10T14:54:43.774Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/a6a72fe3-3733-4760-9bc5-402e4bb57bee",
+    "projectId": "a6a72fe3-3733-4760-9bc5-402e4bb57bee",
+    "exportedAt": "2026-12-10T14:54:43.774Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 9,
+      "ok": 8,
+      "partial": 1,
+      "notMigrated": 0
+    },
+    "items": [
+      {
+        "kind": "external_blocked",
+        "path": "Wi App v6.dc.html",
+        "text": "https://i.pravatar.cc/96?img=12\nhttps://i.pravatar.cc/96?img=32\nhttps://i.pravatar.cc/96?img=5\nhttps://i.pravatar.cc/96?img=47\nhttps://i.pravatar.cc/96?img=9\nand 9 more addresses"
+      }
+    ],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

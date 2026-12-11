@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wi expert page: Sophia, money coach</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,a{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease}
+button:active,a:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible{outline:3px solid #8FB9EF;outline-offset:2px}
+a{color:#195CB3}a:hover{color:#134586}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F4EF; color: #0B1828; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="position: relative; height: 150px; flex: none; background: #2778E1; overflow: hidden">
+    <div aria-hidden="true" style="position: absolute; right: -40px; top: -70px; width: 200px; height: 200px; border-radius: 66px; background: #195CB3; transform: rotate(22deg)"></div>
+    <div aria-hidden="true" style="position: absolute; left: 30px; top: 70px; width: 120px; height: 120px; border-radius: 40px; background: #3D88E6; transform: rotate(-14deg)"></div>
+    <div style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px">
+      <span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 11px; background: rgba(11,24,40,0.35); color: #FFFFFF; font-size: 13px; font-weight: 600">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 110 6 3 3 0 010-6z"/></svg>Client view</span>
+      <a href="Pricing.dc.html" style="height: 32px; padding: 0 12px; border-radius: 11px; background: #FFFFFF; color: #195CB3; font-size: 13px; font-weight: 700; text-decoration: none; display: flex; align-items: center">Edit</a>
+    </div>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 0 20px 14px; margin-top: -56px; position: relative; overflow: hidden">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+      <div data-picture-slot style="width: 104px; height: 104px; border-radius: 36px; background: #CCDEF5; color: #134586; font-size: 12px; display: flex; align-items: center; justify-content: center; border: 4px solid #F6F4EF; box-shadow: 0 10px 24px rgba(11,24,40,0.15)">Photo</div>
+      <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Sophia Reyes</div>
+      <div style="font-size: 15px; color: #3A4656">Money coach · Chicago</div>
+      <span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 10px; background: #EAF1FB; color: #134586; font-size: 14px; font-weight: 700">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2778E1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>Verified by Wi</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFFFF; border-radius: 22px; padding: 12px 4px; box-shadow: 0 1px 2px rgba(11,24,40,0.04), 0 8px 22px rgba(11,24,40,0.06)">
+      <sc-for list="{{facts}}" as="f" hint-placeholder-count="3">
+        <div style="{{f.cell}}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{f.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.d}}"/></svg>
+          <span style="font-size: 13px; font-weight: 700; line-height: 1.2">{{f.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center">
+      <span style="height: 30px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center">Budgets</span>
+      <span style="height: 30px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center">Debt payoff</span>
+      <span style="height: 30px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center">Money habits</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{offers}}" as="o" hint-placeholder-count="3">
+        <button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="{{o.style}}">
+          <span style="{{o.tile}}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.d}}"/></svg>
+          </span>
+          <span style="flex: 1; text-align: left; display: flex; flex-direction: column">
+            <span style="font-size: 16px; font-weight: 700">{{o.name}}</span>
+            <span style="font-size: 12px; color: #5A6573">{{o.sub}}</span>
+          </span>
+          <span style="font-size: 18px; font-weight: 800">{{o.price}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="background: #FFFFFF; padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -8px 24px rgba(11,24,40,0.06)">
+    <a href="Desk.dc.html" style="height: 56px; border-radius: 18px; background: #2778E1; color: #FFFFFF; box-shadow: 0 10px 24px rgba(39,120,225,0.30); font-size: 17px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center">{{cta}}</a>
+    <div style="font-size: 13px; color: #5A6573; text-align: center">Not investment or tax advice</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { picked: 1 }; }
+renderVals() {
+const tile = (bg, fg) => 'flex: none; width: 40px; height: 40px; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: ' + bg + '; color: ' + fg;
+const offers = [
+['Chat answer','Text or voice note','$25','Ask · $25','M5 5h14v10H9l-4 4z'],
+['30-min video','Most booked','$90','Book call · $90','M3 8a2 2 0 012-2h9a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2zM16 11l5-3v8l-5-3'],
+['Monthly coaching','4 calls + chat','$300','Start coaching · $300','M4 5h16v15H4zM4 10h16M9 3v4M15 3v4']];
+const p = this.state.picked;
+const cell = (last) => 'display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 0 6px;' + (last ? '' : ' border-right: 1px solid #EEF0F2;');
+return {
+cta: offers[p][3],
+facts: [
+{ label: 'ID checked', d: 'M3 6h18v12H3zM7 10h4M7 14h6M15 10h2v4h-2z', color: '#2778E1', cell: cell(false) },
+{ label: 'Certified coach', d: 'M12 3a5 5 0 110 10 5 5 0 010-10zM9 12l-2 9 5-3 5 3-2-9', color: '#2778E1', cell: cell(false) },
+{ label: 'Free tonight', d: 'M12 3a9 9 0 110 18 9 9 0 010-18zM12 7v5l3 2', color: '#4FA12B', cell: cell(true) }],
+offers: offers.map(([name, sub, price, cta, d], i) => {
+const on = i === p;
+return { name, sub, price, d, pressed: on ? 'true' : 'false',
+style: 'display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 18px; background: #FFFFFF; font: inherit; color: #0B1828; cursor: pointer; width: 100%; ' + (on ? 'border: 2px solid #2778E1; box-shadow: 0 8px 20px rgba(39,120,225,0.18)' : 'border: 2px solid #FFFFFF; box-shadow: 0 1px 2px rgba(11,24,40,0.04)'),
+tile: tile(on ? '#2778E1' : '#EAF1FB', on ? '#FFFFFF' : '#195CB3'),
+pick: () => this.setState({ picked: i }) };
+})
+};
+}
+}
+</script>
+</body>
+</html>

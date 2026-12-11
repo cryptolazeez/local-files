@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Template, slide 1: hook</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; background: {{panelBg}}; color: #0B1828; font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+  <div style="position: absolute; left: 0px; top: 0px; width: 1080px; height: 1350px; overflow: hidden; background: {{panelBg}}">
+    <div style="position: absolute; left: 72px; top: 72px; right: 64px; display: flex; align-items: flex-start; justify-content: space-between; gap: 32px">
+      <h1 style="margin: 0; max-width: 820px; font-size: 100px; font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; color: {{onPanel}}">[Hook title, up to eight words]</h1>
+      <img src="/_blob/79c99d13a2aab2df93302562c2fabc9f" alt="Wi" style="position: absolute; top: -72px; right: -64px; width: 156px; height: 136px; box-sizing: border-box; padding: 24px 32px 24px 36px; object-fit: contain; border-radius: 0 0 0 44px; background: {{logoBg}}">
+    </div>
+    <div style="position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 330px; font-weight: 800; letter-spacing: -0.06em; line-height: 0.85; color: {{onPanel}}">WORD?</div>
+    <div style="position: absolute; left: 220px; bottom: 0; width: 640px; height: 860px; box-sizing: border-box; border: 4px dashed {{dashColor}}; border-bottom: none; border-radius: 320px 320px 0 0; background: {{photoTint}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: {{onPanel}}">
+      <div style="font-size: 30px; font-weight: 700">[Photo]</div>
+      <div style="font-size: 22px; font-weight: 500; max-width: 380px; line-height: 1.35">One real person, waist up, cut out. Head overlaps the big word.</div>
+    </div>
+  </div>
+
+  
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ground":{"editor":"enum","options":["Green","Blue","Paper"],"default":"Green"},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const g = this.props.ground ?? 'Green';
+    const look = {
+      Green: { bg: '#7CD256', fg: '#0B1828', dash: 'rgba(11,24,40,0.35)', tint: 'rgba(255,255,255,0.22)' },
+      Blue:  { bg: '#2778E1', fg: '#FFFFFF', dash: 'rgba(255,255,255,0.55)', tint: 'rgba(255,255,255,0.12)' },
+      Paper: { bg: '#F6F4EF', fg: '#0B1828', dash: 'rgba(11,24,40,0.3)', tint: 'rgba(11,24,40,0.04)' }
+    }[g] || { bg: '#7CD256', fg: '#0B1828', dash: 'rgba(11,24,40,0.35)', tint: 'rgba(255,255,255,0.22)' };
+    const chip = g !== 'Paper';
+    return { panelBg: look.bg, onPanel: look.fg, dashColor: look.dash, photoTint: look.tint, logoBg: chip ? '#FFFFFF' : 'transparent', logoPad: chip ? '16px' : '0px' };
+  }
+}
+</script>
+</body>
+</html>

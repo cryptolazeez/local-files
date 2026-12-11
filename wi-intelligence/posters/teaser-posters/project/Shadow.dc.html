@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Shadow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2778E1}a:hover{color:#1d5fb4}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 96px 96px 88px; background: #2778E1; color: #F6F4EF; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; isolation: isolate">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none"><dc-import name="Doodles" tone="#F6F4EF" fade="0.14" variant="b" hint-size="1080px,1350px"></dc-import></div>
+
+
+<div style="display: flex; flex-direction: column; gap: 28px; position: relative; max-width: 700px">
+<h1 style="margin: 0; font-size: 148px; line-height: 0.92; font-weight: 800; letter-spacing: -0.03em">Someone always knows.</h1>
+<p style="margin: 0; font-size: 40px; line-height: 1.3; color: #F6F4EF">You just don’t know who. Yet.</p>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; position: relative">
+<div style="display: flex; align-items: center; gap: 20px">
+<div aria-hidden="true" style="width: 28px; height: 28px; border-radius: 999px; background: #7CD256"></div>
+<span style="font-size: 64px; font-weight: 800; letter-spacing: -0.02em">18 days</span>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"shadow":{"editor":"range","default":0.85,"min":0.1,"max":1,"step":0.05,"section":"Mascot reveal"},"blur":{"editor":"range","default":6,"min":0,"max":30,"step":1,"unit":"px","section":"Mascot reveal"},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+renderVals() {
+return { shadow: this.props.shadow ?? 0.85, blur: this.props.blur ?? 6 };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Who Would You Ask?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2778E1}a:hover{color:#1d5fb4}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 96px 96px 88px; background: #F6F4EF; color: #0B1828; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; isolation: isolate">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none"><dc-import name="Doodles" tone="#0B1828" fade="0.1" variant="b" hint-size="1080px,1350px"></dc-import></div>
+
+<div aria-hidden="true" style="position: relative; width: 520px; height: 520px; align-self: center">
+<div style="position: absolute; inset: 40px; border: 3px dashed #b9b4a8; border-radius: 999px"></div>
+<div style="position: absolute; left: 200px; top: 200px; width: 120px; height: 120px; border-radius: 40px; background: #2778E1; color: #F6F4EF; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700">You</div>
+<div style="position: absolute; left: 220px; top: 0px; width: 80px; height: 80px; border-radius: 28px; border: 4px solid #0B1828; box-sizing: border-box; background: #F6F4EF"></div>
+<div style="position: absolute; left: 412px; top: 110px; width: 80px; height: 80px; border-radius: 28px; border: 4px solid #0B1828; box-sizing: border-box; background: #F6F4EF"></div>
+<div style="position: absolute; left: 412px; top: 330px; width: 80px; height: 80px; border-radius: 28px; background: #7CD256"></div>
+<div style="position: absolute; left: 220px; top: 440px; width: 80px; height: 80px; border-radius: 28px; border: 4px solid #0B1828; box-sizing: border-box; background: #F6F4EF"></div>
+<div style="position: absolute; left: 28px; top: 330px; width: 80px; height: 80px; border-radius: 28px; border: 4px solid #0B1828; box-sizing: border-box; background: #F6F4EF"></div>
+<div style="position: absolute; left: 28px; top: 110px; width: 80px; height: 80px; border-radius: 28px; border: 4px solid #0B1828; box-sizing: border-box; background: #F6F4EF"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-size: 128px; line-height: 0.95; font-weight: 800; letter-spacing: -0.03em">Who’s your 2am person?</h1>
+<p style="margin: 0; font-size: 40px; line-height: 1.3; color: #2f3a48">Every group has one friend who always knows. Drop their first name below.</p>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

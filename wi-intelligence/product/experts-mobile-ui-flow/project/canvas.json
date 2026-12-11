@@ -1,0 +1,28 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-10T15:10:00Z"},"title":"Wi Experts mobile UI and flow","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"01 Join","is_interactive":true},
+"Expertise.dc.html":{"x":470,"y":0,"w":390,"h":844,"title":"02 What you know","is_interactive":true},
+"Verify.dc.html":{"x":940,"y":0,"w":390,"h":844,"title":"03 Get verified","is_interactive":true},
+"Pricing.dc.html":{"x":1410,"y":0,"w":390,"h":844,"title":"04 Price and hours","is_interactive":true},
+"ExpertPage.dc.html":{"x":1880,"y":0,"w":390,"h":844,"title":"05 Your expert page (what clients see)","is_interactive":true},
+"Desk.dc.html":{"x":0,"y":1224,"w":390,"h":844,"title":"06 Desk home","is_interactive":true},
+"Request.dc.html":{"x":470,"y":1224,"w":390,"h":844,"title":"07 New question","is_interactive":true},
+"Offer.dc.html":{"x":940,"y":1224,"w":390,"h":844,"title":"08 Offer a call","is_interactive":true},
+"Booked.dc.html":{"x":1410,"y":1224,"w":390,"h":844,"title":"09 Booked and paid","is_interactive":true},
+"Prep.dc.html":{"x":1880,"y":1224,"w":390,"h":844,"title":"10 Prep brief","is_interactive":true},
+"Call.dc.html":{"x":0,"y":2448,"w":390,"h":844,"title":"11 Live call with Wi notes","is_interactive":true},
+"Review.dc.html":{"x":470,"y":2448,"w":390,"h":844,"title":"12 Review and send","is_interactive":true},
+"Tasks.dc.html":{"x":940,"y":2448,"w":390,"h":844,"title":"13 Tasks","is_interactive":true},
+"Earnings.dc.html":{"x":1410,"y":2448,"w":390,"h":844,"title":"14 Earnings","is_interactive":true},
+"Grow.dc.html":{"x":1880,"y":2448,"w":390,"h":844,"title":"15 Grow with Wi","is_interactive":true}
+},
+"order":["Main.dc.html","Expertise.dc.html","Verify.dc.html","Pricing.dc.html","ExpertPage.dc.html","Desk.dc.html","Request.dc.html","Offer.dc.html","Booked.dc.html","Prep.dc.html","Call.dc.html","Review.dc.html","Tasks.dc.html","Earnings.dc.html","Grow.dc.html"],
+"notes":{
+"t1":{"x":0,"y":-280,"text":"Join and get verified (once)","kind":"title1","maxW":2270},
+"t2":{"x":0,"y":944,"text":"A new client, question to booked call","kind":"title1","maxW":2270},
+"t3":{"x":0,"y":2168,"text":"The call and after","kind":"title1","maxW":2270},
+"s1":{"x":-420,"y":0,"w":340,"text":"Expert side of Wi. Lives at my.getwi.app as a mobile web desk, no app to download. Clients ask from WhatsApp, iMessage, ChatGPT, Claude, Alexa or Google Home; experts answer here.\n\nFlow: Join → say what you know → verify (ID + credentials at source, human review) → set price and hours → expert page goes live → Wi sends matched questions → reply (Wi drafts) → offer a call → client pays → call → Wi sends follow-up → paid out.\n\nPress Play on any screen to click through.","fill":"blue","size":"s"},
+"s2":{"x":-420,"y":1224,"w":340,"text":"Rules kept: only the verified scope is shown on the expert page; IDs are never asked for in chat; expert sets the price and keeps 85% (0% Wi fee for first 90 days); no \"best\" or \"guaranteed\". Prices are $ samples, switchable to ₹ for the India pilot.","fill":"orange","size":"s"},
+"s3":{"x":-420,"y":2448,"w":340,"text":"Merged from the Skin Specialist partner review: offer sheet with times, prep brief, Wi notes only with the client's yes, nothing shared until the expert approves, tasks for both sides, growth funnel.\n\nNot taken: 10% per-call fee (we keep 85/15 + 0% for 90 days), star ratings and \"Strong match\" tags, doctor/clinical scope, extra green buttons.","fill":"green","size":"s"}
+},
+"designSystems":[]}

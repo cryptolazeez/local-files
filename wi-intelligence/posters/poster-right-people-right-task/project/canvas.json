@@ -1,0 +1,137 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "BY1-Slide1.dc.html": {
+      "h": 1350,
+      "title": "Better You 1 · Slide 1 · Hook",
+      "w": 1080,
+      "x": 0,
+      "y": 1900
+    },
+    "BY1-Slide2.dc.html": {
+      "h": 1350,
+      "title": "Better You 1 · Slide 2 · How it works",
+      "w": 1080,
+      "x": 1160,
+      "y": 1900
+    },
+    "BY1-Slide3.dc.html": {
+      "h": 1350,
+      "title": "Better You 1 · Slide 3 · Waitlist",
+      "w": 1080,
+      "x": 2320,
+      "y": 1900
+    },
+    "Main.dc.html": {
+      "h": 1350,
+      "title": "Instagram 4:5 — Right people",
+      "w": 1080,
+      "x": 0,
+      "y": 0
+    },
+    "Template-Slide1.dc.html": {
+      "h": 1350,
+      "title": "Template · Slide 1 · Hook",
+      "w": 1080,
+      "x": 0,
+      "y": 3800
+    },
+    "Template-Slide2.dc.html": {
+      "h": 1350,
+      "title": "Template · Slide 2 · Just ask Wi",
+      "w": 1080,
+      "x": 1160,
+      "y": 3800
+    },
+    "Template-Slide3.dc.html": {
+      "h": 1350,
+      "title": "Template · Slide 3 · Waitlist",
+      "w": 1080,
+      "x": 2320,
+      "y": 3800
+    },
+    "Template-Grid.dc.html": {
+      "h": 1600,
+      "title": "Template · Instagram grid rotation",
+      "w": 1080,
+      "x": 3480,
+      "y": 3800
+    },
+    "Template-Single.dc.html": {
+      "h": 1350,
+      "title": "Poster template · Big word",
+      "w": 1080,
+      "x": 0,
+      "y": 6000
+    },
+    "Template-Strike.dc.html": {
+      "h": 1350,
+      "title": "Poster template · Strike line",
+      "w": 1080,
+      "x": 1160,
+      "y": 6000
+    },
+    "Template-Notes.dc.html": {
+      "h": 1350,
+      "title": "Poster template · Sticky notes",
+      "w": 1080,
+      "x": 2320,
+      "y": 6000
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-08T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "by1title": {
+      "kind": "title1",
+      "maxW": 3400,
+      "text": "Better You 1 — Mom's 60th · Brand Book v1.3",
+      "w": 240,
+      "x": 0,
+      "y": 1620
+    },
+    "tpltitle": {
+      "kind": "title1",
+      "maxW": 4560,
+      "text": "Instagram carousel template · v1.3",
+      "w": 240,
+      "x": 0,
+      "y": 3520
+    },
+    "singletitle": {
+      "kind": "title1",
+      "maxW": 3400,
+      "text": "Single poster templates · v1.3",
+      "w": 240,
+      "x": 0,
+      "y": 5720
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "BY1-Slide1.dc.html",
+    "BY1-Slide2.dc.html",
+    "BY1-Slide3.dc.html",
+    "Template-Slide1.dc.html",
+    "Template-Slide2.dc.html",
+    "Template-Slide3.dc.html",
+    "Template-Grid.dc.html",
+    "Template-Single.dc.html",
+    "Template-Strike.dc.html",
+    "Template-Notes.dc.html"
+  ],
+  "pages": [],
+  "title": "Wi Poster — The right people, for the right task",
+  "noteOrder": [
+    "by1title",
+    "tpltitle",
+    "singletitle"
+  ]
+}

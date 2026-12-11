@@ -1,0 +1,86 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "Wi investor pitch page",
+  "entry": "Wi Investor Pitch v2.dc.html",
+  "pages": [
+    {
+      "path": "Wi Investor Pitch v2.dc.html",
+      "title": "Wi Investor Pitch v2",
+      "kind": "page"
+    },
+    {
+      "path": "Wi Investor Pitch v2 (standalone).html",
+      "title": "Wi — Investor Preview",
+      "kind": "plain"
+    },
+    {
+      "path": "Wi Investor Pitch (standalone).html",
+      "title": "Wi Investor Pitch",
+      "kind": "plain"
+    },
+    {
+      "path": "Wi Investor Pitch.dc.html",
+      "title": "Wi Investor Pitch",
+      "kind": "page"
+    },
+    {
+      "path": "uploads/Wi Investor Pitch (standalone).html",
+      "title": "Wi Investor Pitch",
+      "kind": "plain"
+    },
+    {
+      "path": "uploads/Wi Investor Pitch v2 (standalone) (2).html",
+      "title": "Wi — Investor Preview",
+      "kind": "plain"
+    },
+    {
+      "path": "uploads/Wi_Investor_Pitch_refined.html",
+      "title": "Wi — Investor Preview",
+      "kind": "plain"
+    },
+    {
+      "path": "uploads/wi-pitch.html",
+      "title": "wi-pitch",
+      "kind": "plain"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend e408867e4948)",
+  "createdAt": "2026-12-10T14:54:28.188Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/fc948a34-d0c3-4583-ab3e-c3a064c7191f",
+    "projectId": "fc948a34-d0c3-4583-ab3e-c3a064c7191f",
+    "exportedAt": "2026-12-10T14:54:28.188Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 8,
+      "ok": 5,
+      "partial": 3,
+      "notMigrated": 0
+    },
+    "items": [
+      {
+        "kind": "external_blocked",
+        "path": "uploads/Wi Investor Pitch v2 (standalone) (2).html",
+        "text": "https://www.youtube-nocookie.com/embed/mJqLn-YqGUY?rel=0&amp;modestbranding=1&amp;playsinline=1\nhttps://www.youtube-nocookie.com/embed/2ZDdH1tOXA0?rel=0&amp;modestbranding=1&amp;playsinline=1"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Wi Investor Pitch v2 (standalone).html",
+        "text": "https://www.youtube-nocookie.com/embed/mJqLn-YqGUY?autoplay=1&amp;mute=1&amp;enablejsapi=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1\nhttps://www.youtube-nocookie.com/embed/2ZDdH1tOXA0?autoplay=1&amp;mute=1&amp;enablejsapi=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1\nhttps://www.youtube.com/watch?v="
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Wi Investor Pitch v2.dc.html",
+        "text": "https://www.youtube-nocookie.com/embed/mJqLn-YqGUY?autoplay=1&amp;mute=1&amp;enablejsapi=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1\nhttps://www.youtube-nocookie.com/embed/2ZDdH1tOXA0?autoplay=1&amp;mute=1&amp;enablejsapi=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1\nhttps://i.ytimg.com/vi/2ZDdH1tOXA0/maxresdefault.jpg\nhttps://www.youtube.com/watch?v="
+      }
+    ],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

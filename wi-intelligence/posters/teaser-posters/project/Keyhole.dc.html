@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keyhole</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2778E1}a:hover{color:#1d5fb4}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 88px 72px; background: #F6F4EF; color: #0B1828; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; justify-content: space-between; align-items: center; position: relative; overflow: hidden; isolation: isolate">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none"><dc-import name="Doodles" tone="#0B1828" fade="0.1" variant="c" hint-size="1080px,1350px"></dc-import></div>
+<div style="font-size: 236px; line-height: 0.85; font-weight: 800; letter-spacing: -0.05em; text-align: center">Someone</div>
+<div style="display: flex; align-items: center; gap: 36px">
+<span style="font-size: 236px; line-height: 0.85; font-weight: 800; letter-spacing: -0.05em">y</span>
+<div aria-hidden="true" style="position: relative; width: {{win}}px; height: {{win}}px; border-radius: 34%; overflow: hidden; border: 10px solid #0B1828; background: #E6E2D9">
+<img src="/_blob/86e0db49dd48d52a7e278c8349d6a414" alt="" style="position: absolute; width: {{imgW}}px; height: auto; left: {{imgX}}px; top: {{imgY}}px; filter: blur({{blur}}px)">
+</div>
+<span style="font-size: 236px; line-height: 0.85; font-weight: 800; letter-spacing: -0.05em">u</span>
+</div>
+<div style="font-size: 160px; line-height: 0.9; font-weight: 800; letter-spacing: -0.04em; text-align: center">know <span style="color: #2778E1">knows.</span></div>
+<div style="display: flex; justify-content: space-between; width: 100%; font-size: 28px; font-weight: 500">
+<span>Something’s coming to your group chat.</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"win":{"editor":"range","default":300,"min":160,"max":420,"step":10,"unit":"px","section":"Reveal"},"blur":{"editor":"range","default":0,"min":0,"max":20,"step":1,"unit":"px","section":"Reveal"},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+renderVals() {
+const win = this.props.win ?? 300;
+const imgW = win * 4.2;
+const s = imgW / 500;
+return { win, blur: this.props.blur ?? 0, imgW, imgX: Math.round(win / 2 - 200 * s), imgY: Math.round(win / 2 - 118 * s) };
+}
+}
+</script>
+</body>
+</html>

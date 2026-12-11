@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+  <style>
+    body{margin:0;background:#E4E3DD;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+    * { box-sizing: border-box; }
+    a{color:#1A6BA8;text-decoration:none}
+    a:hover{color:#13548a}
+    ::-webkit-scrollbar{display:none}
+    @keyframes wiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    @keyframes toastUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+    input::placeholder{color:rgba(19,49,79,0.35)}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 24px">
+  <div style="width:412px;height:892px;flex-shrink:0">
+  <x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" width="412" height="892" background="#F1F1EC" hint-size="412,892">
+
+    <div style="position:relative;height:100%;overflow:hidden;background:#F1F1EC">
+
+      <!-- PROOF -->
+      <sc-if value="{{isProof}}" hint-placeholder-val="{{true}}">
+        <div data-screen-label="Proof" style="height:100%;display:flex;flex-direction:column;padding:26px 24px;background:#F1F1EC;position:relative;overflow:hidden">
+          <svg width="380" height="320" viewBox="0 0 380 320" style="position:absolute;top:90px;left:-20px;pointer-events:none" fill="none"><path d="M-10 250 Q 80 120, 190 210 T 400 130" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/><path d="M240 300 Q 300 230, 390 265" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/></svg>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;position:relative">
+            <div style="display:flex;align-items:center;gap:6px">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:16px;color:#13314F;letter-spacing:-0.02em">Wi</span>
+              <span style="width:7px;height:7px;border-radius:50%;background:#8FC31F;display:inline-block"></span>
+            </div>
+            <button onClick="{{openWaitlist}}" style="width:34px;height:34px;border:none;border-radius:50%;background:#fff;color:rgba(19,49,79,0.55);font-size:18px;cursor:pointer;line-height:1;box-shadow:0 3px 10px rgba(19,49,79,0.08)">×</button>
+          </div>
+
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:42px;line-height:1.04;letter-spacing:-0.02em;color:#13314F;margin:0;position:relative">Your last 20 notifications, <span style="background-image:linear-gradient(transparent 62%, rgba(143,195,31,0.6) 62%);padding:0 2px">sorted</span>.</h1>
+
+          <div style="position:relative;height:250px;margin:36px 0 10px">
+            <div style="position:absolute;width:240px;height:126px;left:16px;top:44px;transform:rotate(-9deg);background:#EFEAD9;border-radius:26px;padding:18px;color:#13314F;opacity:0.9;box-shadow:0 10px 24px rgba(19,49,79,0.08)">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-weight:700;font-size:14px">Promotions</div>
+                <span style="background:#fff;font-weight:700;font-size:12px;padding:4px 11px;border-radius:100px">12</span>
+              </div>
+              <div style="font-size:13px;margin-top:16px;opacity:0.65">Swiggy, Jio + 10 quiet</div>
+            </div>
+            <div style="position:absolute;width:240px;height:126px;left:38px;top:24px;transform:rotate(-4deg);background:#79C3EA;border-radius:26px;padding:18px;color:#13314F;box-shadow:0 12px 26px rgba(19,49,79,0.12)">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-weight:700;font-size:14px">Work/Study</div>
+                <span style="background:#fff;font-weight:700;font-size:12px;padding:4px 11px;border-radius:100px">1</span>
+              </div>
+              <div style="font-size:13px;margin-top:16px;opacity:0.75">Rohit Sir · assignment</div>
+            </div>
+            <div style="position:absolute;width:240px;height:126px;left:60px;top:4px;transform:rotate(3deg);background:#F5A9B8;border-radius:26px;padding:18px;color:#13314F;box-shadow:0 14px 30px rgba(19,49,79,0.14)">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-weight:700;font-size:14px">Family</div>
+                <span style="background:#fff;font-weight:700;font-size:12px;padding:4px 11px;border-radius:100px">2</span>
+              </div>
+              <div style="font-size:13px;margin-top:16px;opacity:0.75">Mummy · Sunday lunch?</div>
+            </div>
+            <div style="position:absolute;width:240px;height:126px;left:84px;top:-14px;transform:rotate(8deg);background:#8FC31F;border-radius:26px;padding:18px;color:#13314F;box-shadow:0 18px 36px rgba(19,49,79,0.2)">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-weight:700;font-size:14px">Money</div>
+                <span style="background:#fff;font-weight:700;font-size:12px;padding:4px 11px;border-radius:100px">4</span>
+              </div>
+              <div style="font-size:13px;margin-top:16px;opacity:0.8">HDFC · EMI due tomorrow</div>
+            </div>
+          </div>
+
+          <p style="font-size:14px;line-height:1.5;color:rgba(19,49,79,0.55);margin:8px 0 0;max-width:270px;position:relative">Wi just did this in front of you. No account. No upload.</p>
+
+          <div style="flex:1"></div>
+
+          <button onClick="{{goToPermission}}" style="height:58px;border:none;border-radius:29px;background:#13314F;color:#fff;font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:16px;cursor:pointer;position:relative" style-hover="background:#0e2740">Nice — do this always</button>
+        </div>
+      </sc-if>
+
+      <!-- PERMISSION -->
+      <sc-if value="{{isPermission}}" hint-placeholder-val="{{false}}">
+        <div data-screen-label="Permission" style="height:100%;display:flex;flex-direction:column;padding:20px 24px 26px;background:#F1F1EC;position:relative;overflow:hidden">
+          <svg width="300" height="200" viewBox="0 0 300 200" style="position:absolute;bottom:130px;right:-40px;pointer-events:none" fill="none"><path d="M20 160 Q 110 60, 200 130 T 340 80" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/></svg>
+          <div style="display:flex;justify-content:flex-end;position:relative">
+            <button onClick="{{openWaitlist}}" style="width:34px;height:34px;border:none;border-radius:50%;background:#fff;color:rgba(19,49,79,0.55);font-size:18px;cursor:pointer;line-height:1;box-shadow:0 3px 10px rgba(19,49,79,0.08)">×</button>
+          </div>
+          <div style="width:64px;height:64px;border-radius:20px;background:#8FC31F;display:flex;align-items:center;justify-content:center;margin-bottom:22px;position:relative">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="#13314F" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#13314F" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:33px;line-height:1.1;letter-spacing:-0.02em;color:#13314F;margin:0 0 14px;position:relative">Wi reads on your phone. Only on your <span style="background-image:linear-gradient(transparent 62%, rgba(143,195,31,0.6) 62%);padding:0 2px">phone</span>.</h1>
+
+          <p style="font-size:14.5px;line-height:1.55;color:rgba(19,49,79,0.6);margin:0 0 22px;position:relative">To catch OTPs, bills and family messages, Wi needs notification access. Nothing leaves your device — no servers, no uploads, nobody reading. Read-only, revoke anytime, never sold.</p>
+
+          <div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:15px 16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(19,49,79,0.06);position:relative">
+            <div style="width:30px;height:30px;border-radius:50%;background:#8FC31F;flex-shrink:0;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#13314F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span style="font-size:14.5px;color:#13314F;font-weight:600">OTPs auto-found</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:15px 16px;box-shadow:0 4px 14px rgba(19,49,79,0.06);position:relative">
+            <div style="width:30px;height:30px;border-radius:50%;background:#F5A9B8;flex-shrink:0;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#13314F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span style="font-size:14.5px;color:#13314F;font-weight:600">Bills never missed</span>
+          </div>
+
+          <div style="flex:1"></div>
+
+          <button onClick="{{goToHome}}" style="height:58px;border:none;border-radius:29px;background:#13314F;color:#fff;font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:16px;cursor:pointer;margin-bottom:10px;position:relative" style-hover="background:#0e2740">Allow access</button>
+          <button onClick="{{goToHome}}" style="height:52px;border:1.5px solid rgba(19,49,79,0.2);border-radius:26px;background:transparent;color:#13314F;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14.5px;cursor:pointer;position:relative" style-hover="background:rgba(19,49,79,0.05)">Try with a sample inbox first</button>
+        </div>
+      </sc-if>
+
+      <!-- HOME -->
+      <sc-if value="{{isHomeList}}" hint-placeholder-val="{{false}}">
+        <div data-screen-label="Home" style="height:100%;display:flex;flex-direction:column;padding:20px 20px 0;background:#F1F1EC;overflow:auto;position:relative">
+          <svg width="240" height="150" viewBox="0 0 240 150" style="position:absolute;top:10px;right:-30px;pointer-events:none" fill="none"><path d="M10 110 Q 80 20, 150 80 T 270 40" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/></svg>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative">
+            <div style="display:flex;align-items:center;gap:6px">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:16px;color:#13314F;letter-spacing:-0.02em">Wi</span>
+              <span style="width:7px;height:7px;border-radius:50%;background:#8FC31F;display:inline-block"></span>
+            </div>
+            <button onClick="{{openNudges}}" style="width:38px;height:38px;border:none;border-radius:50%;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(19,49,79,0.08)" style-hover="background:#f6f6f2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3a5.5 5.5 0 0 0-5.5 5.5v3.2L5 15h14l-1.5-3.3V8.5A5.5 5.5 0 0 0 12 3z" stroke="#13314F" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" stroke="#13314F" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:36px;line-height:1.06;letter-spacing:-0.02em;color:#13314F;margin:0;position:relative">{{needsYouLabel}} need <span style="background-image:linear-gradient(transparent 62%, rgba(143,195,31,0.6) 62%);padding:0 2px">you</span> today</h1>
+
+          <p style="font-size:14px;color:rgba(19,49,79,0.55);margin:12px 0 18px;position:relative">{{sortedTotal}} sorted away quietly · <a onClick="{{openSortedAway}}" style="font-weight:700;cursor:pointer">see them</a></p>
+
+          <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;flex-shrink:0;position:relative">
+            <sc-for list="{{pills}}" as="pill" hint-placeholder-count="4">
+              <button onClick="{{pill.onClick}}" style="{{pill.style}}">{{pill.label}}</button>
+            </sc-for>
+          </div>
+
+          <div style="position:relative">
+            <sc-if value="{{nudgeVisible}}" hint-placeholder-val="{{false}}">
+              <div style="background:#fff;border-radius:26px;padding:18px;margin-bottom:12px;box-shadow:0 6px 18px rgba(19,49,79,0.07)">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="width:7px;height:7px;border-radius:50%;background:#8FC31F"></span>
+                  <span style="font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#13314F;opacity:0.6">Nudge · today</span>
+                </div>
+                <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;color:#13314F;margin-top:8px">Electricity bill · ₹1,340</div>
+                <div style="font-size:13.5px;color:rgba(19,49,79,0.55);margin-top:3px">Due 14-07 · BSES Rajdhani</div>
+                <div style="display:flex;gap:8px;margin-top:14px">
+                  <button onClick="{{nudgeDone}}" style="border:none;background:#8FC31F;color:#13314F;font-weight:700;font-size:13px;padding:10px 20px;border-radius:100px;cursor:pointer" style-hover="background:#9dd12b">Done ✓</button>
+                  <button onClick="{{nudgeSnooze}}" style="border:1.5px solid rgba(19,49,79,0.18);background:transparent;color:#13314F;font-weight:600;font-size:13px;padding:10px 20px;border-radius:100px;cursor:pointer" style-hover="background:rgba(19,49,79,0.05)">Kal yaad dilana</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-for list="{{cards}}" as="card" hint-placeholder-count="3">
+              <div style="{{card.rowStyle}}" onClick="{{card.onClick}}" style-hover="filter:brightness(1.04)">
+                <div style="{{card.avatarStyle}}">{{card.initial}}</div>
+                <div style="min-width:0;flex:1">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                    <div style="font-weight:700;font-size:15.5px;color:#13314F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{card.sender}}</div>
+                    <div style="font-size:11.5px;font-weight:700;color:#13314F;background:rgba(255,255,255,0.7);padding:4px 10px;border-radius:100px;white-space:nowrap">{{card.time}}</div>
+                  </div>
+                  <div style="font-size:14px;margin-top:4px;color:rgba(19,49,79,0.75);font-weight:500;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{card.text}}</div>
+                </div>
+              </div>
+            </sc-for>
+
+            <sc-if value="{{showEmptyFilter}}" hint-placeholder-val="{{false}}">
+              <div style="background:#fff;border-radius:24px;padding:22px;text-align:center;color:rgba(19,49,79,0.5);font-size:14px;box-shadow:0 4px 14px rgba(19,49,79,0.05)">Nothing here needs you. {{promosCount}} sorted away quietly · <a onClick="{{openSortedAway}}" style="font-weight:700;cursor:pointer">see them</a></div>
+            </sc-if>
+          </div>
+
+          <div style="flex:1;min-height:16px"></div>
+
+          <div style="position:sticky;bottom:0;padding:14px 0 20px;background:linear-gradient(180deg, rgba(241,241,236,0) 0%, #F1F1EC 40%)">
+            <div onClick="{{openChat}}" style="height:56px;border-radius:28px;background:#fff;box-shadow:0 10px 26px rgba(19,49,79,0.13);display:flex;align-items:center;padding:0 9px 0 18px;gap:10px;cursor:pointer;color:rgba(19,49,79,0.5);font-size:14px" style-hover="box-shadow:0 12px 30px rgba(19,49,79,0.2)">
+              <span>💬</span><span style="flex:1">Ask Wi… "koi important message?"</span>
+              <span style="width:40px;height:40px;border-radius:50%;background:#13314F;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ALL CLEAR -->
+      <sc-if value="{{isAllClear}}" hint-placeholder-val="{{false}}">
+        <div data-screen-label="All clear" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;background:#F1F1EC;position:relative;overflow:hidden">
+          <svg width="340" height="240" viewBox="0 0 340 240" style="position:absolute;top:150px;left:-20px;pointer-events:none" fill="none"><path d="M0 180 Q 90 60, 180 140 T 370 80" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/></svg>
+          <div style="position:absolute;top:22px;left:20px;display:flex;align-items:center;gap:6px">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:16px;color:#13314F;letter-spacing:-0.02em">Wi</span>
+            <span style="width:7px;height:7px;border-radius:50%;background:#8FC31F;display:inline-block"></span>
+          </div>
+          <button onClick="{{openNudges}}" style="position:absolute;top:16px;right:16px;width:38px;height:38px;border:none;border-radius:50%;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(19,49,79,0.08)" style-hover="background:#f6f6f2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3a5.5 5.5 0 0 0-5.5 5.5v3.2L5 15h14l-1.5-3.3V8.5A5.5 5.5 0 0 0 12 3z" stroke="#13314F" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" stroke="#13314F" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+
+          <div style="animation:wiBob 3.2s ease-in-out infinite;position:relative">
+            <svg width="136" height="152" viewBox="0 0 160 180" fill="none">
+              <rect x="20" y="20" width="120" height="120" rx="38" fill="#8FC31F"/>
+              <circle cx="60" cy="72" r="7" fill="#13314F"/>
+              <path d="M92 68 Q100 60 108 68" stroke="#13314F" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M55 96 Q80 118 105 96" stroke="#13314F" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+              <rect x="6" y="98" width="18" height="46" rx="9" fill="#1A6BA8" transform="rotate(-18 15 121)"/>
+              <rect x="132" y="62" width="18" height="50" rx="9" fill="#1A6BA8" transform="rotate(18 141 87)"/>
+              <rect x="130" y="42" width="16" height="24" rx="8" fill="#1A6BA8" transform="rotate(18 138 54)"/>
+              <rect x="55" y="146" width="17" height="27" rx="8.5" fill="#1A6BA8"/>
+              <rect x="88" y="146" width="17" height="27" rx="8.5" fill="#1A6BA8"/>
+            </svg>
+          </div>
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:38px;letter-spacing:-0.02em;color:#13314F;margin:22px 0 0;position:relative"><span style="background-image:linear-gradient(transparent 62%, rgba(143,195,31,0.6) 62%);padding:0 2px">All quiet</span>.</h1>
+          <p style="font-size:14.5px;line-height:1.55;color:rgba(19,49,79,0.55);text-align:center;margin:12px 0 0;max-width:260px;position:relative">Nothing needs you. 23 messages handled today. Go live a little.</p>
+
+          <div style="flex:1"></div>
+
+          <div onClick="{{openChat}}" style="width:100%;height:56px;border-radius:28px;background:#fff;box-shadow:0 10px 26px rgba(19,49,79,0.13);display:flex;align-items:center;padding:0 9px 0 18px;gap:10px;cursor:pointer;color:rgba(19,49,79,0.5);font-size:14px;margin-bottom:6px;position:relative" style-hover="box-shadow:0 12px 30px rgba(19,49,79,0.2)">
+            <span>💬</span><span style="flex:1">Ask Wi… "koi important message?"</span>
+            <span style="width:40px;height:40px;border-radius:50%;background:#13314F;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- SORTED AWAY -->
+      <sc-if value="{{isSortedAway}}" hint-placeholder-val="{{false}}">
+        <div data-screen-label="Sorted away" style="height:100%;display:flex;flex-direction:column;padding:20px 20px 24px;background:#F1F1EC;overflow:auto">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+            <button onClick="{{goHomeList}}" style="width:38px;height:38px;border:none;border-radius:50%;background:#fff;cursor:pointer;font-size:20px;color:#13314F;line-height:1;box-shadow:0 3px 10px rgba(19,49,79,0.08);flex-shrink:0" style-hover="background:#f6f6f2">‹</button>
+            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.02em;color:#13314F;margin:0;white-space:nowrap">Sorted away · {{sortedTotal}}</h2>
+          </div>
+          <p style="font-size:13.5px;color:rgba(19,49,79,0.55);margin:8px 0 20px">Everything Wi kept quiet. Tap rescue — it moves home and Wi learns.</p>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 style="font-size:15px;font-weight:700;color:#13314F;margin:0">Promotions · {{promosCount}}</h3>
+            <a onClick="{{clearAllPromos}}" style="font-size:13px;font-weight:700;cursor:pointer">Clear all</a>
+          </div>
+
+          <sc-for list="{{promoRows}}" as="row" hint-placeholder-count="3">
+            <div style="{{row.rowStyle}}">
+              <div style="width:40px;height:40px;border-radius:50%;background:#EFEAD9;color:#13314F;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{row.initial}}</div>
+              <div style="min-width:0;flex:1">
+                <div style="font-weight:700;font-size:14px;color:#13314F">{{row.sender}}</div>
+                <div style="font-size:13px;color:rgba(19,49,79,0.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{row.text}}</div>
+              </div>
+              <button onClick="{{row.onRescue}}" style="border:none;background:#13314F;color:#fff;font-weight:700;font-size:12.5px;padding:10px 16px;border-radius:100px;cursor:pointer;flex-shrink:0;margin-left:4px" style-hover="background:#0e2740">rescue</button>
+            </div>
+          </sc-for>
+          <sc-if value="{{promoRowsEmpty}}" hint-placeholder-val="{{false}}">
+            <div style="font-size:13px;color:rgba(19,49,79,0.4);padding:6px 0 4px">All clear here for now.</div>
+          </sc-if>
+
+          <h3 style="font-size:15px;font-weight:700;color:#13314F;margin:22px 0 10px">Transactions · 4 <span style="font-weight:500;color:rgba(19,49,79,0.45);font-size:12.5px">auto-filed</span></h3>
+          <div style="background:#fff;border-radius:20px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 12px rgba(19,49,79,0.05)">
+            <div style="width:40px;height:40px;border-radius:50%;background:#8FC31F;color:#13314F;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">P</div>
+            <div><div style="font-weight:700;font-size:14px;color:#13314F">Paytm</div><div style="font-size:13px;color:rgba(19,49,79,0.55);margin-top:2px">₹250 sent to Chintu ✓</div></div>
+          </div>
+          <div style="background:#fff;border-radius:20px;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 12px rgba(19,49,79,0.05)">
+            <div style="width:40px;height:40px;border-radius:50%;background:#8FC31F;color:#13314F;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">S</div>
+            <div><div style="font-weight:700;font-size:14px;color:#13314F">SBI</div><div style="font-size:13px;color:rgba(19,49,79,0.55);margin-top:2px">₹1,200 credited from Amit ✓</div></div>
+          </div>
+
+          <h3 style="font-size:15px;font-weight:700;color:#13314F;margin:22px 0 10px">OTPs · 2 <span style="font-weight:500;color:rgba(19,49,79,0.45);font-size:12.5px">expired, cleaned</span></h3>
+          <div style="background:#fff;border-radius:20px;padding:14px;opacity:0.6;display:flex;align-items:center;gap:12px;box-shadow:0 4px 12px rgba(19,49,79,0.05)">
+            <div style="width:40px;height:40px;border-radius:50%;background:#79C3EA;color:#13314F;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">F</div>
+            <div><div style="font-weight:700;font-size:14px;color:#13314F">Flipkart</div><div style="font-size:13px;color:rgba(19,49,79,0.55);margin-top:2px">554821 is your OTP for Flipkart login</div></div>
+          </div>
+
+          <p style="font-size:12.5px;color:rgba(19,49,79,0.4);text-align:center;margin:24px 0 6px">Wrong sort? One tap fixes it. Wi remembers.</p>
+        </div>
+      </sc-if>
+
+      <!-- ASK WI -->
+      <sc-if value="{{isChat}}" hint-placeholder-val="{{false}}">
+        <div data-screen-label="Ask Wi" style="height:100%;display:flex;flex-direction:column;padding:20px 20px 16px;background:#F1F1EC">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <button onClick="{{goHomeList}}" style="width:38px;height:38px;border:none;border-radius:50%;background:#fff;cursor:pointer;font-size:20px;color:#13314F;line-height:1;box-shadow:0 3px 10px rgba(19,49,79,0.08);flex-shrink:0" style-hover="background:#f6f6f2">‹</button>
+            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.02em;color:#13314F;margin:0;white-space:nowrap">Ask Wi</h2>
+          </div>
+
+          <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;padding-bottom:8px">
+            <sc-for list="{{chatBubbles}}" as="msg" hint-placeholder-count="1">
+              <div style="{{msg.style}}">{{msg.text}}</div>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:10px">
+            <sc-for list="{{chatChipItems}}" as="chip" hint-placeholder-count="3">
+              <button onClick="{{chip.onClick}}" style="border:none;background:#fff;color:#13314F;font-size:13.5px;font-weight:600;padding:11px 17px;border-radius:100px;cursor:pointer;box-shadow:0 3px 10px rgba(19,49,79,0.07)" style-hover="background:#f6f6f2">{{chip.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- THREAD -->
+      <sc-if value="{{isThread}}" hint-placeholder-val="{{false}}">
+        <div data-screen-label="Thread" style="height:100%;display:flex;flex-direction:column;padding:20px 20px 16px;background:#F1F1EC">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+            <button onClick="{{goHomeList}}" style="width:38px;height:38px;border:none;border-radius:50%;background:#fff;cursor:pointer;font-size:20px;color:#13314F;line-height:1;box-shadow:0 3px 10px rgba(19,49,79,0.08);flex-shrink:0" style-hover="background:#f6f6f2">‹</button>
+            <div style="{{threadAvatarStyle}}">{{threadInitial}}</div>
+            <div>
+              <div style="font-weight:700;font-size:16px;color:#13314F">{{threadSender}}</div>
+              <div style="font-size:11.5px;font-weight:700;color:rgba(19,49,79,0.5);text-transform:uppercase;letter-spacing:0.06em;margin-top:1px">{{threadTag}}</div>
+            </div>
+          </div>
+
+          <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column">
+            <div style="align-self:flex-start;background:#fff;color:#13314F;border-radius:20px;padding:13px 16px;max-width:82%;font-size:14.5px;line-height:1.45;flex-shrink:0;box-shadow:0 4px 14px rgba(19,49,79,0.06)">{{threadText}}</div>
+            <div style="align-self:flex-start;font-size:11.5px;color:rgba(19,49,79,0.4);margin:6px 0 0 6px">{{threadTime}}</div>
+
+            <sc-if value="{{threadReplied}}" hint-placeholder-val="{{false}}">
+              <div style="align-self:flex-end;background:#8FC31F;color:#13314F;border-radius:20px;padding:13px 16px;max-width:82%;font-size:14.5px;font-weight:600;line-height:1.45;margin-top:18px;flex-shrink:0">{{threadReplyText}}</div>
+              <div style="align-self:flex-end;font-size:11.5px;color:rgba(19,49,79,0.4);margin:6px 6px 0 0">Sent ✓</div>
+            </sc-if>
+          </div>
+
+          <sc-if value="{{threadChipsVisible}}" hint-placeholder-val="{{false}}">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:10px">
+              <sc-for list="{{threadChips}}" as="chip" hint-placeholder-count="2">
+                <button onClick="{{chip.onClick}}" style="border:none;background:#fff;color:#13314F;font-size:13.5px;font-weight:600;padding:11px 17px;border-radius:100px;cursor:pointer;box-shadow:0 3px 10px rgba(19,49,79,0.07)" style-hover="background:#f6f6f2">{{chip.label}}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{threadReplied}}" hint-placeholder-val="{{false}}">
+            <button onClick="{{goHomeList}}" style="border:none;background:#13314F;color:#fff;font-size:13.5px;font-weight:600;padding:13px 16px;border-radius:100px;cursor:pointer;margin-top:10px" style-hover="background:#0e2740">‹ Back to Home</button>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- NUDGES -->
+      <sc-if value="{{isNudges}}" hint-placeholder-val="{{false}}">
+        <div data-screen-label="Nudges" style="height:100%;display:flex;flex-direction:column;padding:20px 20px 24px;background:#F1F1EC;overflow:auto">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+            <button onClick="{{goHomeList}}" style="width:38px;height:38px;border:none;border-radius:50%;background:#fff;cursor:pointer;font-size:20px;color:#13314F;line-height:1;box-shadow:0 3px 10px rgba(19,49,79,0.08);flex-shrink:0" style-hover="background:#f6f6f2">‹</button>
+            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;letter-spacing:-0.02em;color:#13314F;margin:0;white-space:nowrap">Gentle reminders</h2>
+          </div>
+          <p style="font-size:13.5px;color:rgba(19,49,79,0.55);margin:8px 0 20px">Wi yaad dilayega — bas ek baar, sahi waqt pe.</p>
+
+          <sc-if value="{{nudgeVisible}}" hint-placeholder-val="{{false}}">
+            <h3 style="font-size:15px;font-weight:700;color:#13314F;margin:0 0 10px">Today</h3>
+            <div style="background:#8FC31F;border-radius:26px;padding:18px;margin-bottom:22px;box-shadow:0 10px 24px rgba(143,195,31,0.35)">
+              <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;color:#13314F">Electricity bill · ₹1,340</div>
+              <div style="font-size:13.5px;color:rgba(19,49,79,0.65);margin-top:3px">Due 14-07 · BSES Rajdhani</div>
+              <div style="display:flex;gap:8px;margin-top:14px">
+                <button onClick="{{nudgeDone}}" style="border:none;background:#13314F;color:#fff;font-weight:700;font-size:13px;padding:10px 20px;border-radius:100px;cursor:pointer" style-hover="background:#0e2740">Done ✓</button>
+                <button onClick="{{nudgeSnooze}}" style="border:1.5px solid rgba(19,49,79,0.3);background:transparent;color:#13314F;font-weight:600;font-size:13px;padding:10px 20px;border-radius:100px;cursor:pointer" style-hover="background:rgba(19,49,79,0.08)">Kal yaad dilana</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <h3 style="font-size:15px;font-weight:700;color:#13314F;margin:0 0 10px">Upcoming</h3>
+          <sc-for list="{{upcoming}}" as="n" hint-placeholder-count="2">
+            <div style="background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 4px 12px rgba(19,49,79,0.05)">
+              <div style="min-width:0"><div style="font-weight:700;font-size:14px;color:#13314F">{{n.t}}</div><div style="font-size:12.5px;color:rgba(19,49,79,0.5);margin-top:2px">{{n.d}}</div></div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;opacity:0.35"><path d="M12 3a5.5 5.5 0 0 0-5.5 5.5v3.2L5 15h14l-1.5-3.3V8.5A5.5 5.5 0 0 0 12 3z" stroke="#13314F" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 18a2 2 0 0 0 4 0" stroke="#13314F" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+          </sc-for>
+
+          <sc-if value="{{suggestedVisible}}" hint-placeholder-val="{{false}}">
+            <h3 style="font-size:15px;font-weight:700;color:#13314F;margin:18px 0 10px">Wi may nudge you later</h3>
+            <div style="background:#79C3EA;border-radius:26px;padding:18px">
+              <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px;color:#13314F">LPG cylinder booking</div>
+              <div style="font-size:13px;color:rgba(19,49,79,0.65);margin-top:3px">Last booking 28 din pehle. Kab yaad dilaun?</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+                <button onClick="{{setNudge9am}}" style="border:none;background:#fff;color:#13314F;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:100px;cursor:pointer" style-hover="background:#f0f0ea">Tomorrow 9 AM</button>
+                <button onClick="{{setNudge5pm}}" style="border:none;background:#fff;color:#13314F;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:100px;cursor:pointer" style-hover="background:#f0f0ea">Tomorrow 5 PM</button>
+                <button onClick="{{setNudge2d}}" style="border:none;background:#fff;color:#13314F;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:100px;cursor:pointer" style-hover="background:#f0f0ea">In 2 days</button>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- WAITLIST SHEET -->
+      <sc-if value="{{waitlistOpen}}" hint-placeholder-val="{{false}}">
+        <div style="position:absolute;inset:0;background:rgba(19,49,79,0.35);z-index:20" onClick="{{closeWaitlist}}"></div>
+        <div data-screen-label="Waitlist" style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:26px 24px 30px;z-index:21;animation:sheetUp .25s ease-out">
+          <div style="width:36px;height:4px;border-radius:2px;background:rgba(19,49,79,0.15);margin:0 auto 20px"></div>
+          <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;letter-spacing:-0.02em;color:#13314F;margin:0 0 8px">Leaving already?</h2>
+          <p style="font-size:14px;line-height:1.5;color:rgba(19,49,79,0.6);margin:0 0 18px">Koi baat nahi. Email chhod do — jab Wi aapke phone ke liye ready hoga, hum bata denge.</p>
+          <input type="email" value="{{waitlistEmail}}" onChange="{{onWaitlistEmail}}" placeholder="you@email.com" style="width:100%;height:54px;border-radius:27px;border:1.5px solid rgba(19,49,79,0.15);background:#F1F1EC;color:#13314F;font-family:'Hanken Grotesk',sans-serif;font-size:15px;padding:0 20px;outline:none;margin-bottom:12px">
+          <button onClick="{{saveWaitlist}}" style="width:100%;height:54px;border:none;border-radius:27px;background:#8FC31F;color:#13314F;font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:8px" style-hover="background:#9dd12b">Save my spot</button>
+          <button onClick="{{closeWaitlist}}" style="width:100%;height:44px;border:none;background:transparent;color:rgba(19,49,79,0.5);font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13.5px;cursor:pointer">No thanks</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{toastVisible}}" hint-placeholder-val="{{false}}">
+        <div style="position:absolute;left:20px;right:20px;bottom:24px;background:#13314F;color:#fff;font-size:13.5px;font-weight:600;padding:14px 18px;border-radius:100px;box-shadow:0 12px 28px rgba(19,49,79,0.35);animation:toastUp .2s ease-out;z-index:30;text-align:center">{{toastText}}</div>
+      </sc-if>
+
+    </div>
+  </x-import>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;startScreen&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;proof&quot;, &quot;home&quot;], &quot;default&quot;: &quot;proof&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Demo&quot;},
+  &quot;showNudge&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Demo&quot;}
+}">
+const CATS = {
+  family: { color: '#F5A9B8', label: 'Family' },
+  money: { color: '#8FC31F', label: 'Money' },
+  work: { color: '#79C3EA', label: 'Work/Study' },
+  promos: { color: '#EFEAD9', label: 'Promos' },
+};
+
+const CHAT_FLOWS = {
+  'bijli ka bill kitna tha?': { reply: "₹1,340 — due 14-07. It's in Money. Reminder chahiye?", chips: ['Remind me', 'Show bill', 'Paid already'] },
+  'Remind me': { reply: 'Theek hai — 13-07 ko yaad dila dunga.', chips: ['Koi aur sawal?', 'Home pe jaayein'] },
+  'Show bill': { reply: 'BSES Rajdhani · ₹1,340 · due 14-07.', chips: ['Remind me', 'Koi aur sawal?'] },
+  'Paid already': { reply: 'Nice — Money mein tick kar diya ✓.', chips: ['Koi aur sawal?', 'Home pe jaayein'] },
+  'koi important message?': { reply: 'Abhi 3 cheezein dekhni hain — Mummy, HDFC EMI, aur Rohit Sir ka assignment.', chips: ['Dikhao Home pe', 'Baad mein'] },
+  'aaj ka OTP?': { reply: 'Aaj koi naya OTP nahi aaya abhi tak. Aate hi bata dunga.', chips: ['Theek hai', 'Koi aur sawal?'] },
+  'Koi aur sawal?': { reply: 'Bolo, kya jaanna hai?', chips: ['bijli ka bill kitna tha?', 'koi important message?', 'aaj ka OTP?'] },
+  'Theek hai': { reply: 'Theek hai 👍', chips: ['Koi aur sawal?', 'Home pe jaayein'] },
+  'Baad mein': { reply: 'Theek hai, jab chaho pooch lena.', chips: ['Koi aur sawal?', 'Home pe jaayein'] },
+  'Dikhao Home pe': { navigate: true },
+  'Home pe jaayein': { navigate: true },
+};
+
+class Component extends DCLogic {
+  state = {
+    screen: this.props.startScreen ?? 'proof',
+    homeView: 'list',
+    activeFilter: 'needsYou',
+    nextId: 4,
+    needsYou: [
+      { id: 1, category: 'family', sender: 'Mummy', text: 'Sunday lunch aa rahe ho na?', time: '2m', chips: ['Haan, aunga', 'Iss week nahi ho payega'], removing: false },
+      { id: 2, category: 'money', sender: 'HDFC Bank', text: 'EMI due tomorrow · ₹8,240', time: '1h', chips: ['Remind me', 'Paid already'], removing: false },
+      { id: 3, category: 'work', sender: 'Rohit Sir', text: 'Assignment moved to Friday', time: '3h', chips: ['Theek hai sir', 'Friday tak ho jayega'], removing: false },
+    ],
+    promosCount: 12,
+    promoRows: [
+      { id: 'p1', sender: 'Azio Fashion', text: 'FLAT 70% OFF ends tonight!!', removing: false },
+      { id: 'p2', sender: 'Swiggy', text: 'Hungry? 60% off first order', removing: false },
+      { id: 'p3', sender: 'Jio', text: 'Recharge offer waiting', removing: false },
+    ],
+    nudgeActive: true,
+    suggestedSet: false,
+    upcoming: [
+      { t: 'Recharge Jio · ₹239', d: '19-07 · 9 AM' },
+      { t: 'Chintu ka birthday', d: '22-07' },
+    ],
+    toast: null,
+    chatMessages: [],
+    chatChips: [],
+    threadCard: null,
+    threadReply: null,
+    waitlistOpen: false,
+    waitlistEmail: '',
+  };
+
+  goToPermission = () => this.setState({ screen: 'permission' });
+  goToHome = () => this.setState({ screen: 'home', homeView: 'list' });
+  goHomeList = () => this.setState({ homeView: 'list', threadCard: null, threadReply: null });
+  openSortedAway = () => this.setState({ homeView: 'sorted' });
+  openNudges = () => this.setState({ homeView: 'nudges' });
+
+  openChat = () => this.setState({
+    homeView: 'chat',
+    chatMessages: [{ from: 'wi', text: 'Pooch lo — messages, bills, OTPs, kuch bhi.' }],
+    chatChips: ['bijli ka bill kitna tha?', 'koi important message?', 'aaj ka OTP?'],
+  });
+
+  showToast(text) {
+    clearTimeout(this._toastTimer);
+    this.setState({ toast: text });
+    this._toastTimer = setTimeout(() => this.setState({ toast: null }), 2200);
+  }
+
+  openThread(id) {
+    const card = this.state.needsYou.find(m => m.id === id);
+    if (card) this.setState({ homeView: 'thread', threadCard: card, threadReply: null });
+  }
+
+  replyInThread(label) {
+    const card = this.state.threadCard;
+    this.setState(s => ({
+      threadReply: label,
+      needsYou: s.needsYou.filter(m => m.id !== card.id),
+    }));
+    if (label === 'Remind me') {
+      this.setState(s => ({ upcoming: [{ t: 'HDFC EMI · ₹8,240', d: '13-07 · 9 AM' }, ...s.upcoming] }));
+      this.showToast('Reminder set · 13-07 9 AM ✓');
+    } else if (label === 'Mute sender') {
+      this.showToast('Muted · promos quiet rahenge');
+    } else {
+      this.showToast('Sent ✓ · handled');
+    }
+  }
+
+  nudgeDone = () => { this.setState({ nudgeActive: false }); this.showToast('Nudge done ✓'); };
+  nudgeSnooze = () => { this.setState({ nudgeActive: false }); this.showToast('Snoozed · kal 9 AM yaad dilaunga'); };
+
+  setSuggested(when) {
+    this.setState(s => ({ suggestedSet: true, upcoming: [...s.upcoming, { t: 'LPG cylinder booking', d: when }] }));
+    this.showToast('Nudge set · ' + when + ' ✓');
+  }
+
+  setFilter = (f) => this.setState({ activeFilter: f });
+
+  rescue(rowId) {
+    const row = this.state.promoRows.find(r => r.id === rowId);
+    if (!row) return;
+    this.setState(s => ({ promoRows: s.promoRows.map(r => r.id === rowId ? { ...r, removing: true } : r) }));
+    setTimeout(() => {
+      this.setState(s => {
+        const rest = s.promoRows.filter(r => r.id !== rowId);
+        const newCard = { id: s.nextId, category: 'promos', sender: row.sender, text: row.text, time: 'now', chips: ['Offer kholo', 'Mute sender'], removing: false };
+        return {
+          promoRows: rest,
+          promosCount: Math.max(0, s.promosCount - 1),
+          needsYou: [newCard, ...s.needsYou],
+          nextId: s.nextId + 1,
+        };
+      });
+      this.showToast(row.sender + ' rescued · Wi learned');
+    }, 260);
+  }
+
+  clearAllPromos = () => {
+    this.setState(s => ({ promoRows: s.promoRows.map(r => ({ ...r, removing: true })) }));
+    setTimeout(() => {
+      this.setState({ promoRows: [], promosCount: 0 });
+      this.showToast('Promotions cleared ✓');
+    }, 260);
+  };
+
+  handleChip(label) {
+    const flow = CHAT_FLOWS[label];
+    if (!flow) return;
+    if (flow.navigate) { this.setState({ homeView: 'list' }); return; }
+    this.setState(s => ({ chatMessages: [...s.chatMessages, { from: 'user', text: label }] }));
+    setTimeout(() => {
+      this.setState(s => ({ chatMessages: [...s.chatMessages, { from: 'wi', text: flow.reply }], chatChips: flow.chips }));
+    }, 450);
+  }
+
+  openWaitlist = () => this.setState({ waitlistOpen: true });
+  closeWaitlist = () => this.setState({ waitlistOpen: false });
+  saveWaitlist = () => { this.setState({ waitlistOpen: false, waitlistEmail: '' }); this.showToast('Spot saved ✓ hum bata denge'); };
+  onWaitlistEmail = (e) => this.setState({ waitlistEmail: e.target.value });
+
+  avatarStyle(bg) {
+    return {
+      width: 44, height: 44, borderRadius: '50%', background: '#fff', color: '#13314F',
+      fontWeight: 800, fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center',
+      flexShrink: 0, boxShadow: '0 2px 8px rgba(19,49,79,0.1)',
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const showNudge = (this.props.showNudge ?? true) && s.nudgeActive && s.screen === 'home';
+    const filtered = s.activeFilter === 'needsYou' ? s.needsYou : s.needsYou.filter(m => m.category === s.activeFilter);
+
+    const cards = filtered.map(item => {
+      const cat = CATS[item.category];
+      return {
+        id: item.id, sender: item.sender, text: item.text, time: item.time,
+        initial: item.sender[0],
+        onClick: () => this.openThread(item.id),
+        avatarStyle: this.avatarStyle(cat.color),
+        rowStyle: {
+          background: cat.color, borderRadius: 26, padding: '17px 16px', marginBottom: 12,
+          display: 'flex', alignItems: 'center', gap: 13, cursor: 'pointer',
+          boxShadow: '0 8px 20px rgba(19,49,79,0.08)',
+          opacity: item.removing ? 0 : 1,
+          transform: item.removing ? 'translateX(30px) scale(.96)' : 'translateX(0) scale(1)',
+          transition: 'opacity .25s ease, transform .25s ease, filter .15s ease',
+        },
+      };
+    });
+
+    const counts = { family: 0, money: 0, work: 0 };
+    s.needsYou.forEach(m => { if (counts[m.category] !== undefined) counts[m.category]++; });
+    const pillDefs = [
+      { key: 'needsYou', label: 'Needs you ' + s.needsYou.length },
+      { key: 'family', label: counts.family ? 'Family ' + counts.family : 'Family' },
+      { key: 'money', label: counts.money ? 'Money ' + counts.money : 'Money' },
+      { key: 'work', label: counts.work ? 'Work ' + counts.work : 'Work' },
+      { key: 'promos', label: 'Promos ' + s.promosCount },
+    ];
+    const pills = pillDefs.map(p => {
+      const active = s.activeFilter === p.key;
+      return {
+        label: p.label,
+        onClick: () => this.setFilter(p.key),
+        style: {
+          border: 'none', borderRadius: 100, padding: '11px 18px',
+          fontSize: 13.5, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap',
+          fontFamily: "'Hanken Grotesk',sans-serif", flexShrink: 0,
+          background: active ? '#13314F' : '#fff',
+          color: active ? '#fff' : '#13314F',
+          boxShadow: active ? '0 6px 16px rgba(19,49,79,0.25)' : '0 3px 10px rgba(19,49,79,0.06)',
+        },
+      };
+    });
+
+    const promoRows = s.promoRows.map(row => ({
+      id: row.id, sender: row.sender, text: row.text, initial: row.sender[0], onRescue: () => this.rescue(row.id),
+      rowStyle: {
+        background: '#fff', borderRadius: 20, padding: '13px 14px', marginBottom: 10,
+        display: 'flex', alignItems: 'center', gap: 12,
+        boxShadow: '0 4px 12px rgba(19,49,79,0.05)',
+        opacity: row.removing ? 0 : 1, transform: row.removing ? 'translateX(30px)' : 'translateX(0)',
+        transition: 'opacity .25s ease, transform .25s ease',
+      },
+    }));
+
+    const chatBubbles = s.chatMessages.map(m => ({
+      text: m.text,
+      style: m.from === 'user'
+        ? { alignSelf: 'flex-end', background: '#13314F', color: '#fff', borderRadius: 20, padding: '11px 15px', maxWidth: '78%', marginBottom: 10, fontSize: 14.5, fontWeight: 500, lineHeight: 1.45, flexShrink: 0 }
+        : { alignSelf: 'flex-start', background: '#fff', color: '#13314F', borderRadius: 20, padding: '11px 15px', maxWidth: '78%', marginBottom: 10, fontSize: 14.5, lineHeight: 1.45, flexShrink: 0, boxShadow: '0 4px 14px rgba(19,49,79,0.06)' },
+    }));
+
+    const tc = s.threadCard;
+    const tcat = tc ? CATS[tc.category] : CATS.family;
+    const threadChips = (tc && !s.threadReply) ? tc.chips.map(label => ({ label, onClick: () => this.replyInThread(label) })) : [];
+
+    const needsYouLabel = s.needsYou.length === 1 ? '1 thing' : s.needsYou.length + ' things';
+    const sortedTotal = s.promosCount + 4 + 2;
+    const allClear = s.needsYou.length === 0 && !showNudge;
+
+    return {
+      isProof: s.screen === 'proof',
+      isPermission: s.screen === 'permission',
+      isHomeList: s.screen === 'home' && s.homeView === 'list' && !allClear,
+      isAllClear: s.screen === 'home' && s.homeView === 'list' && allClear,
+      isSortedAway: s.screen === 'home' && s.homeView === 'sorted',
+      isChat: s.screen === 'home' && s.homeView === 'chat',
+      isThread: s.screen === 'home' && s.homeView === 'thread' && !!tc,
+      isNudges: s.screen === 'home' && s.homeView === 'nudges',
+      goToPermission: this.goToPermission,
+      goToHome: this.goToHome,
+      goHomeList: this.goHomeList,
+      openSortedAway: this.openSortedAway,
+      openNudges: this.openNudges,
+      openChat: this.openChat,
+      clearAllPromos: this.clearAllPromos,
+      nudgeDone: this.nudgeDone,
+      nudgeSnooze: this.nudgeSnooze,
+      setNudge9am: () => this.setSuggested('Tomorrow 9 AM'),
+      setNudge5pm: () => this.setSuggested('Tomorrow 5 PM'),
+      setNudge2d: () => this.setSuggested('In 2 days'),
+      nudgeVisible: showNudge,
+      suggestedVisible: !s.suggestedSet,
+      upcoming: s.upcoming,
+      pills, cards,
+      showEmptyFilter: filtered.length === 0,
+      needsYouLabel,
+      promosCount: s.promosCount,
+      sortedTotal,
+      promoRows,
+      promoRowsEmpty: s.promoRows.length === 0,
+      chatBubbles,
+      chatChipItems: s.chatChips.map(label => ({ label, onClick: () => this.handleChip(label) })),
+      threadSender: tc ? tc.sender : '',
+      threadInitial: tc ? tc.sender[0] : '',
+      threadText: tc ? tc.text : '',
+      threadTime: tc ? tc.time : '',
+      threadTag: tcat.label,
+      threadAvatarStyle: { width: 40, height: 40, borderRadius: '50%', background: tcat.color, color: '#13314F', fontWeight: 800, fontSize: 15, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+      threadChips,
+      threadChipsVisible: threadChips.length > 0,
+      threadReplied: !!s.threadReply,
+      threadReplyText: s.threadReply || '',
+      waitlistOpen: s.waitlistOpen,
+      waitlistEmail: s.waitlistEmail,
+      onWaitlistEmail: this.onWaitlistEmail,
+      openWaitlist: this.openWaitlist,
+      closeWaitlist: this.closeWaitlist,
+      saveWaitlist: this.saveWaitlist,
+      toastVisible: !!s.toast,
+      toastText: s.toast || '',
+      true: true,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

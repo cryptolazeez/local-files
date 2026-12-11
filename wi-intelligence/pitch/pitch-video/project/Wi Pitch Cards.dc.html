@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #0B1D2E; }
+  a { color: #8FC31F; text-decoration: none; }
+  a:hover { color: #A7D211; }
+</style>
+<script>window.OM_SCENES = '[{"name":"Moment","dur":7,"desc":"PAIN 1 — a question card lands on an empty navy table amid ghost cards of other peoples questions: nobody actually knows"},{"name":"Today","dur":12,"desc":"PAIN 2 — Google, ChatGPT and WhatsApp deal in as three cards, each animating its own failure and taking a rubber stamp"},{"name":"Cost","dur":6,"desc":"PAIN 3 — the three cards tumble into a discard pile while the cost of a blind decision reads over them"},{"name":"Turn","dur":5,"desc":"Bare table. The pivot: you do not need more answers, you need the right person"},{"name":"Meet","dur":8,"desc":"WI — a face-down card flies in and flips over to reveal the brand, then: it searches your circle"},{"name":"Mechanic","dur":10,"desc":"SOLUTION — the circle deals out as a fanned hand, a scan sweeps it, and Imrans card lifts out and opens"},{"name":"Trust","dur":7,"desc":"Trusted, local, accountable land one on top of the other on a single stack"},{"name":"Subtract","dur":5,"desc":"Four cards get flicked off the table, leaving the one answer card"},{"name":"End","dur":6,"desc":"That card settles left, mascot rises right, brand line lands"}]';</script>
+<script>window.OM_PLAYBACK = '{"mode":"times","count":1}';</script>
+<script>/*EDITMODE-BEGIN*/window.TWEAK_DEFAULTS = {"motionEditor": true};/*EDITMODE-END*/</script>
+</helmet>
+<x-import component-from-global-scope="WiPitchCards" from="./animations-v3.jsx ./wi-pitch-cards.jsx" show-mascot="{{ showMascot }}" hint-size="100%,100%"></x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showMascot&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Video&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      showMascot: this.props.showMascot ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>

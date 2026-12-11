@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Template, slide 3: waitlist</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; padding: 72px 80px; overflow: hidden; background: #F6F4EF; color: #0B1828; font-family: 'Bricolage Grotesque', system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; text-align: center">
+  <div style="align-self: stretch; display: flex; align-items: center; justify-content: space-between">
+    <div style="font-size: 22px; font-weight: 700; letter-spacing: 0.14em; color: #4A5562"><br></div>
+    <img src="/_blob/79c99d13a2aab2df93302562c2fabc9f" alt="Wi" style="width: 72px; height: 72px; object-fit: contain">
+  </div>
+
+  <h1 style="margin: 48px 0 0; font-size: 96px; font-weight: 800; letter-spacing: -0.04em; line-height: 1">
+    <span style="display: block">Be one of the first</span>
+    <span style="display: block; margin-top: 4px">to try <span style="color: #2778E1">W</span><span style="color: #7CD256">i</span>.</span>
+  </h1>
+
+  <div style="margin-top: 52px; width: 400px; height: 400px; box-sizing: border-box; padding: 48px; background: #FFFFFF; border-radius: 56px; box-shadow: 0 30px 60px -30px rgba(11,24,40,0.3)">
+    <img src="/_blob/656513481a06c944bdc5f28145b9353e" alt="QR code to getwi.app" style="width: 304px; height: 304px; display: block">
+  </div>
+
+  <div style="margin-top: 40px; font-size: 54px; font-weight: 800; letter-spacing: -0.03em">{{cta}}</div>
+
+  <div style="margin-top: 22px; background: #7CD256; color: #0B1828; border-radius: 999px; padding: 14px 34px; font-size: 30px; font-weight: 700">Coming soon. Stay tuned.</div>
+
+  <div style="margin-top: 22px; font-size: 26px; color: #4A5562">Scan, or tap the link in bio · getwi.app</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"series":{"editor":"enum","options":["Better You","Share &amp; Earn"],"default":"Better You"},"post":{"editor":"int","min":1,"max":9,"default":1},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.series ?? 'Better You';
+    const n = this.props.post ?? 1;
+    return {
+      eyebrow: s.toUpperCase() + ' · ' + String(n).padStart(2, '0'),
+      cta: s === 'Better You' ? 'Join the waitlist' : 'Join as an expert'
+    };
+  }
+}
+</script>
+</body>
+</html>

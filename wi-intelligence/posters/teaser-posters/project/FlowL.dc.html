@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flow left — Anyone?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1350px; position: relative; overflow: hidden; isolation: isolate; background: #F6F4EF; color: #0B1828; font-family: 'Bricolage Grotesque', system-ui, sans-serif">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none"><dc-import name="Doodles" tone="#0B1828" fade="0.08" variant="a" hint-size="1080px,1350px"></dc-import></div>
+<svg aria-hidden="true" width="1080" height="1350" viewBox="0 0 1080 1350" style="position: absolute; inset: 0"><path d="M360 1350 V880 Q360 760 480 760 H1080 V1350 Z" fill="#2778E1"></path></svg>
+<div style="position: absolute; right: 80px; top: 96px; transform: rotate(2deg); background: #FFFFFF; border-radius: 36px 36px 10px 36px; padding: 26px 34px; box-shadow: 0 10px 30px rgba(11,24,40,0.08); max-width: 560px">
+<div style="font-size: 36px; line-height: 1.25">Does anyone know someone at Stripe?</div>
+<div style="font-size: 22px; color: #4a5462; margin-top: 10px">Seen by 31 · 0 replies</div>
+</div>
+<h1 style="position: absolute; left: 72px; top: 400px; margin: 0; font-size: 240px; line-height: 0.85; font-weight: 800; letter-spacing: -0.05em">Anyone?</h1>
+<div style="position: absolute; left: 480px; top: 880px; width: 520px; color: #F6F4EF">
+<p style="margin: 0; font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">31 saw it.<br>0 replied.<br>One of them knew.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

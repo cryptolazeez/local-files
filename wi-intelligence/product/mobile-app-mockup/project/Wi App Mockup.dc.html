@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <style>
+    body{margin:0;background:#EDECE5;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+    * { box-sizing: border-box; }
+    ::-webkit-scrollbar{display:none}
+    @keyframes wiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    @keyframes toastUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</helmet>
+
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 24px; position: absolute; left: 13px; top: 12px">
+  <div style="width:412px;height:892px;flex-shrink:0">
+  <x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" width="412" height="892" hint-size="412,892">
+
+    <div style="position:relative;height:100%;overflow:hidden">
+
+      <!-- SCREEN 1 — FIRST OPEN / PROOF -->
+      <sc-if value="{{isProof}}" hint-placeholder-val="{{true}}">
+        <div style="height:100%;display:flex;flex-direction:column;padding:30px 24px 26px;background:#F7F8F3;position:relative;overflow:hidden">
+          <svg width="70" height="40" viewBox="0 0 70 40" style="position:absolute;top:14px;right:10px;opacity:0.6" fill="none"><path d="M2 30 Q 15 5, 28 22 T 55 15 T 68 25" stroke="#E6F1FB" stroke-width="5" stroke-linecap="round"></path></svg>
+
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:22px">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;color:#13314F;letter-spacing:-0.02em">Wi</span>
+            <span style="width:6px;height:6px;border-radius:50%;background:#8FC31F;display:inline-block"></span>
+          </div>
+
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:32px;line-height:1.16;color:#13314F;margin:0;max-width:280px">Your last 20 notifications, <span style="background-image:linear-gradient(transparent 58%, rgba(143,195,31,0.55) 58%);padding:0 2px">sorted</span>.</h1>
+
+          <div style="position:relative;height:216px;margin:34px 0 14px">
+            <div style="position:absolute;width:224px;height:114px;left:22px;top:34px;transform:rotate(-9deg);background:#F1EFE8;border-radius:22px;box-shadow:0 10px 24px rgba(19,49,79,0.10);padding:16px;color:#6B6A64">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-weight:700;font-size:13px">Promotions</div>
+                <span style="background:rgba(255,255,255,0.75);font-weight:700;font-size:11px;padding:3px 9px;border-radius:100px">12</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+                <span style="width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px">S</span>
+                <span style="font-size:12px;opacity:0.85">Swiggy, Jio + 10 quiet</span>
+              </div>
+            </div>
+            <div style="position:absolute;width:224px;height:114px;left:42px;top:18px;transform:rotate(-4deg);background:#E6F1FB;border-radius:22px;box-shadow:0 10px 24px rgba(19,49,79,0.10);padding:16px;color:#185FA5">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-weight:700;font-size:13px">Work/Study</div>
+                <span style="background:rgba(255,255,255,0.75);font-weight:700;font-size:11px;padding:3px 9px;border-radius:100px">1</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+                <span style="width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px">R</span>
+                <span style="font-size:12px;opacity:0.85">Rohit Sir · assignment</span>
+              </div>
+            </div>
+            <div style="position:absolute;width:224px;height:114px;left:62px;top:2px;transform:rotate(3deg);background:#FDEEDC;border-radius:22px;box-shadow:0 12px 26px rgba(19,49,79,0.12);padding:16px;color:#8A5410">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-weight:700;font-size:13px">Family</div>
+                <span style="background:rgba(255,255,255,0.75);font-weight:700;font-size:11px;padding:3px 9px;border-radius:100px">2</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+                <span style="width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px">M</span>
+                <span style="font-size:12px;opacity:0.85">Mummy · Sunday lunch?</span>
+              </div>
+            </div>
+            <div style="position:absolute;width:224px;height:114px;left:82px;top:-12px;transform:rotate(8deg);background:#EDF6DA;border-radius:22px;box-shadow:0 16px 32px rgba(19,49,79,0.16);padding:16px;color:#4B6B0D">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-weight:700;font-size:13px">Money</div>
+                <span style="background:rgba(255,255,255,0.75);font-weight:700;font-size:11px;padding:3px 9px;border-radius:100px">4</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+                <span style="width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px">H</span>
+                <span style="font-size:12px;opacity:0.85">HDFC · EMI due tomorrow</span>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-size:14px;line-height:1.5;color:rgba(19,49,79,0.6);margin:8px 0 0;max-width:260px">Wi just did this in front of you. No account. No upload.</p>
+
+          <div style="flex:1"></div>
+
+          <button onClick="{{goToPermission}}" style="height:56px;border:none;border-radius:18px;background:#8FC31F;color:#13314F;font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:16px;cursor:pointer" style-hover="background:#7fae1b">Nice — do this always</button>
+        </div>
+      </sc-if>
+
+      <!-- SCREEN 2 — PERMISSION -->
+      <sc-if value="{{isPermission}}" hint-placeholder-val="{{false}}">
+        <div style="height:100%;display:flex;flex-direction:column;padding:36px 24px 26px;background:#F7F8F3">
+          <div style="width:60px;height:60px;border-radius:18px;background:#EAF5D6;display:flex;align-items:center;justify-content:center;margin-bottom:22px">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="#13314F" stroke-width="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#13314F" stroke-width="2" stroke-linecap="round"></path></svg>
+          </div>
+
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:27px;line-height:1.22;color:#13314F;margin:0 0 14px">Wi reads on your phone. Only on your <span style="background-image:linear-gradient(transparent 58%, rgba(143,195,31,0.55) 58%);padding:0 2px">phone</span>.</h1>
+
+          <p style="font-size:14.5px;line-height:1.55;color:rgba(19,49,79,0.65);margin:0 0 22px">To catch OTPs, bills and family messages, Wi needs notification access. Nothing leaves your device — no servers, no uploads, nobody reading.</p>
+
+          <div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(19,49,79,0.06);margin-bottom:10px">
+            <div style="width:28px;height:28px;border-radius:50%;background:#EDF6DA;flex-shrink:0;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#4B6B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+            <span style="font-size:14px;color:#13314F;font-weight:500">OTPs auto-found</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 4px 14px rgba(19,49,79,0.06)">
+            <div style="width:28px;height:28px;border-radius:50%;background:#FDEEDC;flex-shrink:0;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5L12 3" stroke="#8A5410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+            <span style="font-size:14px;color:#13314F;font-weight:500">Bills never missed</span>
+          </div>
+
+          <div style="flex:1"></div>
+
+          <button onClick="{{goToHome}}" style="height:56px;border:none;border-radius:18px;background:#13314F;color:#fff;font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:16px;cursor:pointer;margin-bottom:10px" style-hover="background:#0e2740">Allow access</button>
+          <button onClick="{{goToHome}}" style="height:50px;border:1px solid rgba(19,49,79,0.2);border-radius:18px;background:transparent;color:#13314F;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:14.5px;cursor:pointer" style-hover="background:rgba(19,49,79,0.05)">Try with a sample inbox first</button>
+        </div>
+      </sc-if>
+
+      <!-- SCREEN 3 — HOME LIST (normal) -->
+      <sc-if value="{{isHomeNormalList}}" hint-placeholder-val="{{false}}">
+        <div style="height:100%;display:flex;flex-direction:column;padding:22px 20px 0;background:#F7F8F3;overflow:auto;position:relative">
+          <svg width="60" height="34" viewBox="0 0 60 34" style="position:absolute;top:20px;right:16px;opacity:0.55" fill="none"><path d="M2 26 Q 13 4, 24 18 T 48 12 T 58 20" stroke="#FDEEDC" stroke-width="5" stroke-linecap="round"></path></svg>
+
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:18px">
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;color:#13314F;letter-spacing:-0.02em">Wi</span>
+            <span style="width:6px;height:6px;border-radius:50%;background:#8FC31F;display:inline-block"></span>
+          </div>
+
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px;line-height:1.2;color:#13314F;margin:0">{{needsYouLabel}} need <span style="background-image:linear-gradient(transparent 58%, rgba(143,195,31,0.55) 58%);padding:0 2px">you</span> today</h1>
+
+          <p style="font-size:14px;color:rgba(19,49,79,0.6);margin:10px 0 18px">{{sortedTotal}} messages sorted away quietly · <a onClick="{{openSortedAway}}" style="color:#1A6BA8;font-weight:600;cursor:pointer;text-decoration:none">see them</a></p>
+
+          <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px">
+            <button onClick="{{filterNeedsYou}}" style="{{pillNeedsYouStyle}}">Needs you {{needsYouCount}}</button>
+            <button onClick="{{filterFamily}}" style="{{pillFamilyStyle}}">Family 2</button>
+            <button onClick="{{filterMoney}}" style="{{pillMoneyStyle}}">Money 4</button>
+            <button onClick="{{filterPromos}}" style="{{pillPromosStyle}}">Promos {{promosCount}}</button>
+          </div>
+
+          <div>
+            <sc-for list="{{cards}}" as="card" hint-placeholder-count="3">
+              <div style="{{card.rowStyle}}" onClick="{{card.onClick}}" style-hover="filter:brightness(0.985)">
+                <div style="{{card.avatarStyle}}">{{card.initial}}</div>
+                <div style="min-width:0;flex:1">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+                    <div style="font-weight:700;font-size:15px;color:#13314F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{card.sender}}</div>
+                    <div style="font-size:12px;font-weight:600;color:rgba(19,49,79,0.4);white-space:nowrap">{{card.time}}</div>
+                  </div>
+                  <div style="font-size:14px;margin-top:3px;color:{{card.textColor}};font-weight:500;line-height:1.45">{{card.text}}</div>
+                  <div style="display:flex;align-items:center;gap:6px;margin-top:10px">
+                    <span style="width:5px;height:5px;border-radius:50%;background:{{card.textColor}};display:inline-block;opacity:0.7"></span>
+                    <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:{{card.textColor}};opacity:0.85">{{card.tagLabel}}</span>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+
+            <sc-if value="{{showEmptyFilter}}" hint-placeholder-val="{{false}}">
+              <div style="background:#fff;border-radius:20px;padding:22px;text-align:center;color:rgba(19,49,79,0.55);font-size:14px">Nothing here needs you. {{promosCount}} sorted away quietly · <a onClick="{{openSortedAway}}" style="color:#1A6BA8;font-weight:600;cursor:pointer;text-decoration:none">see them</a></div>
+            </sc-if>
+          </div>
+
+          <div style="flex:1;min-height:16px"></div>
+
+          <div style="position:sticky;bottom:0;padding:14px 0 20px;background:linear-gradient(180deg, rgba(247,248,243,0) 0%, #F7F8F3 40%)">
+            <div onClick="{{openChat}}" style="height:54px;border-radius:27px;background:#fff;border:1px solid rgba(19,49,79,0.08);box-shadow:0 10px 26px rgba(19,49,79,0.14);display:flex;align-items:center;padding:0 8px 0 16px;gap:10px;cursor:pointer;color:rgba(19,49,79,0.55);font-size:14px" style-hover="box-shadow:0 12px 30px rgba(19,49,79,0.2)">
+              <span>💬</span><span style="flex:1">Ask Wi… "koi important message?"</span>
+              <span style="width:38px;height:38px;border-radius:50%;background:#8FC31F;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="#13314F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- SCREEN 6 — ALL CLEAR -->
+      <sc-if value="{{isHomeAllClear}}" hint-placeholder-val="{{false}}">
+        <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;background:#F7F8F3;position:relative">
+          <div style="animation:wiBob 3.2s ease-in-out infinite">
+            <svg width="128" height="144" viewBox="0 0 160 180" fill="none">
+              <rect x="20" y="20" width="120" height="120" rx="38" fill="#8FC31F"></rect>
+              <circle cx="60" cy="72" r="7" fill="#13314F"></circle>
+              <path d="M92 68 Q100 60 108 68" stroke="#13314F" stroke-width="5" stroke-linecap="round" fill="none"></path>
+              <path d="M55 96 Q80 118 105 96" stroke="#13314F" stroke-width="5.5" stroke-linecap="round" fill="none"></path>
+              <rect x="6" y="98" width="18" height="46" rx="9" fill="#1A6BA8" transform="rotate(-18 15 121)"></rect>
+              <rect x="132" y="62" width="18" height="50" rx="9" fill="#1A6BA8" transform="rotate(18 141 87)"></rect>
+              <rect x="130" y="42" width="16" height="24" rx="8" fill="#1A6BA8" transform="rotate(18 138 54)"></rect>
+              <rect x="55" y="146" width="17" height="27" rx="8.5" fill="#1A6BA8"></rect>
+              <rect x="88" y="146" width="17" height="27" rx="8.5" fill="#1A6BA8"></rect>
+            </svg>
+          </div>
+          <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px;color:#13314F;margin:22px 0 0"><span style="background-image:linear-gradient(transparent 58%, rgba(143,195,31,0.55) 58%);padding:0 2px">All quiet</span>.</h1>
+          <p style="font-size:14.5px;line-height:1.55;color:rgba(19,49,79,0.6);text-align:center;margin:10px 0 0;max-width:260px">Nothing needs you. 23 messages handled today. Go live a little.</p>
+
+          <div style="flex:1"></div>
+
+          <div onClick="{{openChat}}" style="width:100%;height:54px;border-radius:27px;background:#fff;border:1px solid rgba(19,49,79,0.08);box-shadow:0 10px 26px rgba(19,49,79,0.14);display:flex;align-items:center;padding:0 8px 0 16px;gap:10px;cursor:pointer;color:rgba(19,49,79,0.55);font-size:14px;margin-bottom:6px" style-hover="box-shadow:0 12px 30px rgba(19,49,79,0.2)">
+            <span>💬</span><span style="flex:1">Ask Wi… "koi important message?"</span>
+            <span style="width:38px;height:38px;border-radius:50%;background:#8FC31F;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="#13314F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- SCREEN 4 — SORTED AWAY -->
+      <sc-if value="{{isHomeSortedAway}}" hint-placeholder-val="{{false}}">
+        <div style="height:100%;display:flex;flex-direction:column;padding:20px 20px 24px;background:#F7F8F3;overflow:auto">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+            <span onClick="{{goHomeList}}" style="font-size:22px;color:#13314F;cursor:pointer;line-height:1">‹</span>
+            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;color:#13314F;margin:0;white-space:nowrap">Sorted away · {{sortedTotal}}</h2>
+          </div>
+          <p style="font-size:13.5px;color:rgba(19,49,79,0.6);margin:6px 0 20px">Everything Wi kept quiet. Tap rescue — it moves home and Wi learns.</p>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 style="font-size:14.5px;font-weight:700;color:#13314F;margin:0">Promotions · {{promosCount}}</h3>
+            <a onClick="{{clearAllPromos}}" style="font-size:13px;color:#1A6BA8;font-weight:600;cursor:pointer;text-decoration:none">Clear all</a>
+          </div>
+
+          <sc-for list="{{promoRows}}" as="row" hint-placeholder-count="3">
+            <div style="{{row.rowStyle}}">
+              <div style="width:38px;height:38px;border-radius:50%;background:#F1EFE8;color:#6B6A64;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">{{row.initial}}</div>
+              <div style="min-width:0;flex:1">
+                <div style="font-weight:700;font-size:14px;color:#13314F">{{row.sender}}</div>
+                <div style="font-size:13px;color:rgba(19,49,79,0.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{row.text}}</div>
+              </div>
+              <button onClick="{{row.onRescue}}" style="border:none;background:#EAF5D6;color:#4B6B0D;font-weight:700;font-size:12.5px;padding:9px 15px;border-radius:100px;cursor:pointer;flex-shrink:0;margin-left:4px;box-shadow:0 2px 6px rgba(75,107,13,0.12)" style-hover="background:#DEEEC1">rescue</button>
+            </div>
+          </sc-for>
+          <sc-if value="{{promoRowsEmpty}}" hint-placeholder-val="{{false}}">
+            <div style="font-size:13px;color:rgba(19,49,79,0.45);padding:6px 0 4px">All clear here for now.</div>
+          </sc-if>
+
+          <h3 style="font-size:14.5px;font-weight:700;color:#13314F;margin:22px 0 10px">Transactions · 4 <span style="font-weight:500;color:rgba(19,49,79,0.5);font-size:12.5px">auto-filed</span></h3>
+          <div style="background:#fff;border-radius:18px;padding:13px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 12px rgba(19,49,79,0.05)">
+            <div style="width:38px;height:38px;border-radius:50%;background:#EDF6DA;color:#4B6B0D;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">P</div>
+            <div><div style="font-weight:700;font-size:14px;color:#13314F">Paytm</div><div style="font-size:13px;color:rgba(19,49,79,0.55);margin-top:2px">₹250 sent to Chintu ✓</div></div>
+          </div>
+          <div style="background:#fff;border-radius:18px;padding:13px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 12px rgba(19,49,79,0.05)">
+            <div style="width:38px;height:38px;border-radius:50%;background:#EDF6DA;color:#4B6B0D;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">P</div>
+            <div><div style="font-weight:700;font-size:14px;color:#13314F">PhonePe</div><div style="font-size:13px;color:rgba(19,49,79,0.55);margin-top:2px">₹1,200 received from Amit ✓</div></div>
+          </div>
+
+          <h3 style="font-size:14.5px;font-weight:700;color:#13314F;margin:22px 0 10px">OTPs · 2 <span style="font-weight:500;color:rgba(19,49,79,0.5);font-size:12.5px">expired, cleaned</span></h3>
+          <div style="background:#fff;border-radius:18px;padding:13px 14px;opacity:0.65;display:flex;align-items:center;gap:12px;box-shadow:0 4px 12px rgba(19,49,79,0.05)">
+            <div style="width:38px;height:38px;border-radius:50%;background:#E6F1FB;color:#185FA5;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">F</div>
+            <div><div style="font-weight:700;font-size:14px;color:#13314F">Flipkart</div><div style="font-size:13px;color:rgba(19,49,79,0.55);margin-top:2px">554821 is your OTP for Flipkart login</div></div>
+          </div>
+
+          <p style="font-size:12.5px;color:rgba(19,49,79,0.45);text-align:center;margin:24px 0 6px">Wrong sort? One tap fixes it. Wi remembers.</p>
+        </div>
+      </sc-if>
+
+      <!-- SCREEN 5 — ASK WI -->
+      <sc-if value="{{isHomeChat}}" hint-placeholder-val="{{false}}">
+        <div style="height:100%;display:flex;flex-direction:column;padding:20px 20px 16px;background:#F7F8F3">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span onClick="{{goHomeList}}" style="font-size:22px;color:#13314F;cursor:pointer;line-height:1">‹</span>
+            <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;color:#13314F;margin:0;white-space:nowrap">Ask Wi</h2>
+          </div>
+
+          <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;padding-bottom:8px">
+            <sc-for list="{{chatBubbles}}" as="msg" hint-placeholder-count="1">
+              <div style="{{msg.style}}">{{msg.text}}</div>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:10px">
+            <sc-for list="{{chatChipItems}}" as="chip" hint-placeholder-count="3">
+              <button onClick="{{chip.onClick}}" style="border:1px solid rgba(19,49,79,0.18);background:#fff;color:#13314F;font-size:13.5px;font-weight:600;padding:10px 16px;border-radius:100px;cursor:pointer" style-hover="background:rgba(19,49,79,0.05)">{{chip.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{toastVisible}}" hint-placeholder-val="{{false}}">
+        <div style="position:absolute;left:20px;right:20px;bottom:24px;background:#13314F;color:#fff;font-size:13.5px;font-weight:600;padding:13px 18px;border-radius:16px;box-shadow:0 12px 28px rgba(19,49,79,0.3);animation:toastUp .2s ease-out">{{toastText}}</div>
+      </sc-if>
+
+    </div>
+  </x-import>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const CATS = {
+  family: { bg: '#FDEEDC', text: '#8A5410' },
+  money: { bg: '#EDF6DA', text: '#4B6B0D' },
+  work: { bg: '#E6F1FB', text: '#185FA5' },
+  promos: { bg: '#F1EFE8', text: '#6B6A64' },
+};
+
+const CHAT_FLOWS = {
+  'bijli ka bill kitna tha?': { reply: "₹1,340 — due 14 July. It's in Money. Reminder chahiye?", chips: ['Remind me', 'Show bill', 'Paid already'] },
+  'Remind me': { reply: 'Theek hai — 13 July ko yaad dila dungi.', chips: ['Koi aur sawal?', 'Home pe jaayein'] },
+  'Show bill': { reply: 'BSES Rajdhani · ₹1,340 · due 14 July.', chips: ['Remind me', 'Koi aur sawal?'] },
+  'Paid already': { reply: 'Nice — Money mein tick kar diya ✓.', chips: ['Koi aur sawal?', 'Home pe jaayein'] },
+  'koi important message?': { reply: 'Abhi 3 cheezein dekhni hain — Mummy, HDFC EMI, aur Rohit Sir ka assignment.', chips: ['Dikhao Home pe', 'Baad mein'] },
+  'aaj ka OTP?': { reply: 'Aaj koi naya OTP nahi aaya abhi tak. Aate hi bata dungi.', chips: ['Theek hai', 'Koi aur sawal?'] },
+  'Koi aur sawal?': { reply: 'Bolo, kya jaanna hai?', chips: ['bijli ka bill kitna tha?', 'koi important message?', 'aaj ka OTP?'] },
+  'Theek hai': { reply: 'Theek hai 👍', chips: ['Koi aur sawal?', 'Home pe jaayein'] },
+  'Baad mein': { reply: 'Theek hai, jab chaho pooch lena.', chips: ['Koi aur sawal?', 'Home pe jaayein'] },
+  'Dikhao Home pe': { navigate: true },
+  'Home pe jaayein': { navigate: true },
+};
+
+class Component extends DCLogic {
+  state = {
+    screen: 'proof',
+    homeView: 'list',
+    activeFilter: 'needsYou',
+    nextId: 4,
+    needsYou: [
+      { id: 1, category: 'family', sender: 'Mummy', text: 'Sunday lunch aa rahe ho na?', time: '2m', removing: false },
+      { id: 2, category: 'money', sender: 'HDFC Bank', text: 'EMI due tomorrow · ₹8,240', time: '1h', removing: false },
+      { id: 3, category: 'work', sender: 'Rohit Sir', text: 'Assignment moved to Friday', time: '3h', removing: false },
+    ],
+    promosCount: 12,
+    promoRows: [
+      { id: 'p1', sender: 'Azio Fashion', text: 'FLAT 70% OFF ends tonight!!', removing: false },
+      { id: 'p2', sender: 'Swiggy', text: 'Hungry? 60% off first order', removing: false },
+      { id: 'p3', sender: 'Jio', text: 'Recharge offer waiting', removing: false },
+    ],
+    toast: null,
+    chatMessages: [],
+    chatChips: [],
+  };
+
+  goToPermission = () => this.setState({ screen: 'permission' });
+  goToHome = () => this.setState({ screen: 'home', homeView: 'list' });
+  goHomeList = () => this.setState({ homeView: 'list' });
+
+  openSortedAway = () => this.setState({ homeView: 'sortedAway' });
+
+  openChat = () => this.setState({
+    homeView: 'chat',
+    chatMessages: [{ from: 'wi', text: 'Pooch lo — messages, bills, OTPs, kuch bhi.' }],
+    chatChips: ['bijli ka bill kitna tha?', 'koi important message?', 'aaj ka OTP?'],
+  });
+
+  showToast(text) {
+    clearTimeout(this._toastTimer);
+    this.setState({ toast: text });
+    this._toastTimer = setTimeout(() => this.setState({ toast: null }), 2200);
+  }
+
+  setFilter = (f) => this.setState({ activeFilter: f });
+
+  handleCard(id) {
+    this.setState(s => ({ needsYou: s.needsYou.map(m => m.id === id ? { ...m, removing: true } : m) }));
+    setTimeout(() => {
+      this.setState(s => ({ needsYou: s.needsYou.filter(m => m.id !== id) }));
+    }, 260);
+  }
+
+  rescue(rowId) {
+    const row = this.state.promoRows.find(r => r.id === rowId);
+    if (!row) return;
+    this.setState(s => ({ promoRows: s.promoRows.map(r => r.id === rowId ? { ...r, removing: true } : r) }));
+    setTimeout(() => {
+      this.setState(s => {
+        const rest = s.promoRows.filter(r => r.id !== rowId);
+        const newCard = { id: s.nextId, category: 'promos', sender: row.sender, text: row.text, time: 'now', removing: false };
+        return {
+          promoRows: rest,
+          promosCount: Math.max(0, s.promosCount - 1),
+          needsYou: [newCard, ...s.needsYou],
+          nextId: s.nextId + 1,
+        };
+      });
+      this.showToast(row.sender + ' rescued · Wi learned ✓');
+    }, 260);
+  }
+
+  clearAllPromos = () => {
+    this.setState(s => ({ promoRows: s.promoRows.map(r => ({ ...r, removing: true })) }));
+    setTimeout(() => {
+      this.setState({ promoRows: [], promosCount: 0 });
+      this.showToast('Promotions cleared ✓');
+    }, 260);
+  };
+
+  handleChip(label) {
+    const flow = CHAT_FLOWS[label];
+    if (!flow) return;
+    if (flow.navigate) {
+      this.setState({ homeView: 'list' });
+      return;
+    }
+    this.setState(s => ({ chatMessages: [...s.chatMessages, { from: 'user', text: label }] }));
+    setTimeout(() => {
+      this.setState(s => ({ chatMessages: [...s.chatMessages, { from: 'wi', text: flow.reply }], chatChips: flow.chips }));
+    }, 450);
+  }
+
+  pillStyle(key, active) {
+    const base = {
+      border: 'none', borderRadius: 100, padding: '11px 18px', fontSize: 13.5, fontWeight: 700,
+      cursor: 'pointer', whiteSpace: 'nowrap', fontFamily: "'Hanken Grotesk',sans-serif",
+      transition: 'background .15s ease',
+    };
+    return active
+      ? { ...base, background: '#13314F', color: '#fff', boxShadow: '0 6px 16px rgba(19,49,79,0.22)' }
+      : { ...base, background: '#fff', color: '#13314F', border: '1px solid rgba(19,49,79,0.12)', boxShadow: '0 2px 8px rgba(19,49,79,0.05)' };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const filtered = s.activeFilter === 'needsYou' ? s.needsYou : s.needsYou.filter(m => m.category === s.activeFilter);
+
+    const CAT_LABELS = { family: 'Family', money: 'Money', work: 'Work/Study', promos: 'Promos' };
+    const cards = filtered.map(item => {
+      const tint = CATS[item.category];
+      return {
+        id: item.id,
+        sender: item.sender,
+        text: item.text,
+        time: item.time,
+        textColor: tint.text,
+        initial: item.sender[0],
+        tagLabel: CAT_LABELS[item.category],
+        onClick: () => this.handleCard(item.id),
+        avatarStyle: {
+          width: 42, height: 42, borderRadius: '50%', background: '#fff', color: tint.text,
+          fontWeight: 800, fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          flexShrink: 0, boxShadow: '0 2px 8px rgba(19,49,79,0.08)',
+        },
+        rowStyle: {
+          background: tint.bg, borderRadius: 22, padding: '16px', marginBottom: 12,
+          display: 'flex', alignItems: 'flex-start', gap: 12,
+          boxShadow: '0 6px 18px rgba(19,49,79,0.06)',
+          cursor: 'pointer', opacity: item.removing ? 0 : 1,
+          transform: item.removing ? 'translateX(30px) scale(.96)' : 'translateX(0) scale(1)',
+          transition: 'opacity .25s ease, transform .25s ease',
+        },
+      };
+    });
+
+    const promoRows = s.promoRows.map(row => ({
+      id: row.id, sender: row.sender, text: row.text, initial: row.sender[0], onRescue: () => this.rescue(row.id),
+      rowStyle: {
+        background: '#fff', borderRadius: 18, padding: '13px 14px', marginBottom: 10,
+        display: 'flex', alignItems: 'center', gap: 12,
+        boxShadow: '0 4px 12px rgba(19,49,79,0.05)',
+        opacity: row.removing ? 0 : 1, transform: row.removing ? 'translateX(30px)' : 'translateX(0)',
+        transition: 'opacity .25s ease, transform .25s ease',
+      },
+    }));
+
+    const needsYouLabel = s.needsYou.length === 1 ? '1 thing' : s.needsYou.length + ' things';
+    const sortedTotal = s.promosCount + 4 + 2;
+
+    const chatBubbles = s.chatMessages.map((m, i) => ({
+      text: m.text,
+      style: m.from === 'user'
+        ? { alignSelf: 'flex-end', background: '#13314F', color: '#fff', borderRadius: 18, padding: '10px 14px', maxWidth: '78%', marginBottom: 10, fontSize: 14.5, lineHeight: 1.45, flexShrink: 0 }
+        : { alignSelf: 'flex-start', background: '#fff', color: '#13314F', borderRadius: 18, padding: '10px 14px', maxWidth: '78%', marginBottom: 10, fontSize: 14.5, lineHeight: 1.45, flexShrink: 0, boxShadow: '0 4px 14px rgba(19,49,79,0.06)' },
+    }));
+
+    const chatChipItems = s.chatChips.map(label => ({ label, onClick: () => this.handleChip(label) }));
+
+    return {
+      isProof: s.screen === 'proof',
+      isPermission: s.screen === 'permission',
+      isHomeNormalList: s.screen === 'home' && s.homeView === 'list' && s.needsYou.length > 0,
+      isHomeAllClear: s.screen === 'home' && s.homeView === 'list' && s.needsYou.length === 0,
+      isHomeSortedAway: s.screen === 'home' && s.homeView === 'sortedAway',
+      isHomeChat: s.screen === 'home' && s.homeView === 'chat',
+      goToPermission: this.goToPermission,
+      goToHome: this.goToHome,
+      goHomeList: this.goHomeList,
+      openSortedAway: this.openSortedAway,
+      openChat: this.openChat,
+      clearAllPromos: this.clearAllPromos,
+      filterNeedsYou: () => this.setFilter('needsYou'),
+      filterFamily: () => this.setFilter('family'),
+      filterMoney: () => this.setFilter('money'),
+      filterPromos: () => this.setFilter('promos'),
+      pillNeedsYouStyle: this.pillStyle('needsYou', s.activeFilter === 'needsYou'),
+      pillFamilyStyle: this.pillStyle('family', s.activeFilter === 'family'),
+      pillMoneyStyle: this.pillStyle('money', s.activeFilter === 'money'),
+      pillPromosStyle: this.pillStyle('promos', s.activeFilter === 'promos'),
+      needsYouCount: s.needsYou.length,
+      needsYouLabel,
+      promosCount: s.promosCount,
+      sortedTotal,
+      cards,
+      showEmptyFilter: filtered.length === 0,
+      promoRows,
+      promoRowsEmpty: s.promoRows.length === 0,
+      chatBubbles,
+      chatChipItems,
+      toastVisible: !!s.toast,
+      toastText: s.toast || '',
+    };
+  }
+}
+
+</script>
+</body>
+</html>
