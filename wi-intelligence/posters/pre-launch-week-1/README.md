@@ -22,3 +22,7 @@ WhatsApp", which the pre-launch rules hold back until Day 7.
 Caption: Being loud gets you noticed. Knowing gets people helped. You shouldn't have to shout to be found. Ever felt that?
 Story poll: Ever had to shout just to be noticed? (Yes / Every time)
 Source `w1d3-strike-shouting.dc.html`, export `../../exports/wi-poster-share-and-earn-03-strike-shouting.png`.
+
+**Day 3, Experts / Verified:** ~~Self-proclaimed.~~ Verified. Band: "Real experience? Wi verifies you, so people trust you first."
+Photo: parenting specialist holding a card (user-supplied green-screen image, keyed out), blue check overlaid on the card.
+Source `w1d3-strike-verified.dc.html`, export `../../exports/wi-poster-share-and-earn-03-strike-verified.png`.
