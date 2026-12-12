@@ -227,12 +227,12 @@
         {
           "t": "closing",
           "th": "both",
-          "ctas": true,
-          "headline": "That's the connection *we're building.*"
+          "headline": "That's the connection *we're building.*",
+          "cta": "Scan and try Wi"
         }
       ],
       "caption": "Every day, people look for guidance.\n\nAnd every day, professionals have the knowledge and experience to help.\n\nThe challenge is bringing the right people together.\n\nWi is being built to connect people seeking expertise with professionals who provide it.",
-      "cta": "Consumers: Join the Waitlist. Professionals: Join as an Expert."
+      "cta": "Scan and try Wi."
     },
     {
       "day": 8,
@@ -311,12 +311,12 @@
         {
           "t": "closing",
           "th": "both",
-          "ctas": true,
-          "headline": "{Wi} is bringing *expertise and need* together."
+          "headline": "{Wi} is bringing *expertise and need* together.",
+          "cta": "Scan and try Wi"
         }
       ],
       "caption": "People have questions.\n\nProfessionals have knowledge.\n\nThe opportunity is to connect them in a meaningful way.\n\nWi is designed to help people discover professionals and book consultations, while giving experts a way to make their knowledge accessible.",
-      "cta": "Consumers: Join the Waitlist. Professionals: Join as an Expert."
+      "cta": "Scan and try Wi."
     },
     {
       "day": 11,
@@ -489,12 +489,12 @@
         {
           "t": "closing",
           "th": "both",
-          "ctas": true,
-          "headline": "{Wi} — connecting *expertise with need.*"
+          "headline": "{Wi} — connecting *expertise with need.*",
+          "cta": "Scan and try Wi"
         }
       ],
       "caption": "Wi brings two sides together.\n\nFor people: discover professionals and book consultations when you need expertise.\n\nFor professionals: create your profile, set your consultation fees, and receive paid consultation bookings.\n\nOne platform. A shared purpose.",
-      "cta": "Consumers: Join the Waitlist. Professionals: Join as an Expert."
+      "cta": "Scan and try Wi."
     },
     {
       "day": 14,
@@ -508,11 +508,12 @@
           "headline": "The right people.\n*For the right task.*",
           "word": "TASK?",
           "photo": "A seeker and an expert side by side, both smiling. Waist up, cut out.",
-          "support": "Meet Wi — connecting people with professional expertise."
+          "support": "Meet Wi — connecting people with professional expertise.",
+          "cta": "Scan and try Wi"
         }
       ],
-      "caption": "The questions are real.\n\nThe need for professional guidance is real.\n\nAnd the expertise already exists.\n\nWi is bringing these two sides together.\n\nA platform where people can discover professionals and book consultations — and where experts can showcase their knowledge and receive paid consultation bookings.\n\nWhether you're looking for expertise or ready to share yours, there's a place for you on Wi.\n\nFor consumers: Join the Waitlist.\nFor professionals: Join as an Expert.\n\nWI\nThe right people. For the right task.",
-      "cta": "Consumers: Join the Waitlist. Professionals: Join as an Expert."
+      "caption": "The questions are real.\n\nThe need for professional guidance is real.\n\nAnd the expertise already exists.\n\nWi is bringing these two sides together.\n\nA platform where people can discover professionals and book consultations — and where experts can showcase their knowledge and receive paid consultation bookings.\n\nWhether you're looking for expertise or ready to share yours, there's a place for you on Wi.\n\nScan and try Wi.\n\nWI\nThe right people. For the right task.",
+      "cta": "Scan and try Wi."
     }
   ]
 }

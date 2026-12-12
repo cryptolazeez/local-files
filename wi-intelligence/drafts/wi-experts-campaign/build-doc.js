@@ -16,9 +16,9 @@ const GROUNDS = ['Green', 'Blue', 'Paper'];
 const groundOf = (d) => GROUNDS[(d - 1) % 3];
 const HEX = { Green: '#7CD256', Blue: '#2778E1', Paper: '#F6F4EF' };
 const AUD = { consumer: 'Seeker', expert: 'Expert', both: 'Both sides' };
-const CTA = { consumer: 'Join the waitlist', expert: 'Join as an expert', both: 'Both CTAs' };
-const TPL = { poster: 'Poster', cover: 'Cover', statement: 'Statement', step: 'Step', closing: 'Closing (QR)', closingc: 'Closing + both CTAs' };
-const tplName = (s) => (s.t === 'closing' && s.ctas ? TPL.closingc : TPL[s.t]);
+const CTA = { consumer: 'Join the waitlist', expert: 'Join as an expert', both: 'Scan and try Wi' };
+const TPL = { poster: 'Poster', cover: 'Cover', statement: 'Statement', step: 'Step', closing: 'Closing (QR)' };
+const tplName = (s) => TPL[s.t];
 const daysOf = (fn) => c.days.filter((d) => d.slides.some(fn)).map((d) => d.day).join(', ');
 const HASH = {
   consumer: '#ExpertAdvice #AskAnExpert #CareerGuidance #ProfessionalGuidance #FindAnExpert',
@@ -47,7 +47,7 @@ function slideText(s) {
   if (s.t === 'cover') return [s.headline];
   if (s.t === 'statement') return [s.text, s.sub];
   if (s.t === 'step') return [`Step ${pad(s.n)}: ${s.text}`, s.sub];
-  if (s.t === 'closing') return [s.headline, s.sub, s.ctas ? 'QR cards: Join the waitlist | Join as an expert' : null];
+  if (s.t === 'closing') return [s.headline, s.sub, s.cta ? 'QR label: ' + s.cta : null];
   return [];
 }
 const slideLine = (s) => slideText(s).filter(Boolean).map(plain).join(' / ');
@@ -63,12 +63,11 @@ const posters = c.days.filter((d) => d.slides.length === 1).length;
 const slideCount = c.days.reduce((n, d) => n + d.slides.length, 0);
 
 const tiles = [
-  ['Poster', 'Green · Blue · Paper', 'Single post. Big word behind an arched photo, white band with line, status and QR. Day 14 shows two QR cards in the band, one per CTA.', 'Days ' + daysOf((s) => s.t === 'poster'), [1, 1], [2, 1], [14, 1]],
+  ['Poster', 'Green · Blue · Paper', 'Single post. Big word behind an arched photo, white band with line, status and QR. Day 14 uses one QR labelled "Scan and try Wi".', 'Days ' + daysOf((s) => s.t === 'poster'), [1, 1], [2, 1], [14, 1]],
   ['Cover', 'Green · Blue · Paper', 'Carousel slide 1. Hook title, big word, arched photo, Swipe pill. Logo in a white corner tab on Green and Blue.', 'Days ' + daysOf((s) => s.t === 'cover'), [3, 1], [5, 1], [7, 1]],
   ['Statement', 'Paper', 'One idea per slide, optional sub line, progress bars and pager. Two-sided days put need and expertise on two lines.', 'Days ' + daysOf((s) => s.t === 'statement'), [3, 2], [7, 2]],
   ['Step', 'Paper', 'Big numeral plus one action, for how-it-works sequences.', 'Days ' + daysOf((s) => s.t === 'step'), [12, 4], [11, 5]],
-  ['Closing (QR)', 'Paper', 'Last slide of a single-side carousel. Headline, QR card, CTA, green pill.', 'Days ' + daysOf((s) => s.t === 'closing' && !s.ctas), [3, 7], [12, 9]],
-  ['Closing + both CTAs', 'Paper', 'Last slide of two-sided carousels. Two QR cards side by side, one per CTA.', 'Days ' + daysOf((s) => s.t === 'closing' && s.ctas), [7, 7], [13, 9]],
+  ['Closing (QR)', 'Paper', 'Last slide of a carousel. Headline, one QR card, CTA, green pill. Two-sided days say "Scan and try Wi".', 'Days ' + daysOf((s) => s.t === 'closing'), [3, 7], [12, 9]],
 ];
 
 const dayCards = c.days.map((d) => {
@@ -206,9 +205,9 @@ footer{padding:40px 0 64px;color:var(--slate);font-size:14px}
 <div class="card"><h4>CTAs</h4><table><thead><tr><th>Audience</th><th>CTA</th><th>Where</th></tr></thead><tbody>
 <tr><td>Seeker</td><td>Join the waitlist</td><td>Seeker posters and carousels</td></tr>
 <tr><td>Expert</td><td>Join as an expert</td><td>Expert posters and carousels</td></tr>
-<tr><td>Both</td><td>Both, as two QR cards</td><td>Last slide of Days 7, 10, 13; Day 14 band</td></tr></tbody></table></div>
+<tr><td>Both</td><td>Scan and try Wi</td><td>One QR, no separate waitlist or expert CTA. Last slide of Days 7, 10, 13 and the Day 14 poster</td></tr></tbody></table></div>
 <div class="card"><h4>Caption format</h4><ol><li>Caption exactly as in the day card, line breaks kept.</li><li>Blank line, then the CTA line.</li><li>Blank line, then the hashtags for that audience.</li><li>First two lines must carry the hook: the feed cuts after about two lines.</li></ol><p class="meta">The Copy button on each day does all three.</p></div>
-<div class="card"><h4>Links</h4><ul><li>The live link goes in the profile bio. Every image says "or tap the link in bio".</li><li>QR codes point to <code>https://getwi.app</code> for both audiences. On two-sided slides each CTA has its own QR, so the expert QR will differ once its URL is set. Set <code>links.expert.url</code> in <code>campaign.json</code> once the expert page exists, then rebuild.</li><li>Never publish a placeholder link as a live registration link.</li></ul></div>
+<div class="card"><h4>Links</h4><ul><li>The live link goes in the profile bio. Every image says "or tap the link in bio".</li><li>QR codes point to <code>https://getwi.app</code> for both audiences. Set <code>links.expert.url</code> in <code>campaign.json</code> once the expert page exists, then rebuild.</li><li>Never publish a placeholder link as a live registration link.</li></ul></div>
 <div class="card"><h4>Hashtags (suggested)</h4><p class="meta"><b>Seeker:</b> ${HASH.consumer}</p><p class="meta"><b>Expert:</b> ${HASH.expert}</p><p class="meta"><b>Both:</b> ${HASH.both}</p><p class="meta">Edit before use. Add the brand tag once the handle is final.</p></div>
 <div class="card"><h4>Alt text</h4><p>One line per slide is generated under each day ("Slide text and alt text"). Paste it into Instagram's Advanced settings, Alt text, for every slide.</p></div>
 <div class="card"><h4>Rhythm</h4><ul><li>Same time every day. Pick the slot once.</li><li>Reply to every comment within 30 minutes of posting.</li><li>Share each post to Stories with the link sticker if available.</li><li>Do not reuse friend-circle messaging from the Better You series in Wi Experts posts.</li></ul></div>

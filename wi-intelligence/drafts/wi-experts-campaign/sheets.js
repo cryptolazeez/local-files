@@ -19,9 +19,8 @@ const tiles = [
   ['Cover · Blue', 5, 1, 'Logo in a white corner tab on Green and Blue. Days 5, 11.'],
   ['Statement', 3, 2, 'Paper. One idea per slide, optional sub line.'],
   ['Step', 12, 4, 'Paper. Big numeral plus one action. Days 11, 12, 13.'],
-  ['Closing · seeker', 3, 7, 'Paper. Headline, QR card, Join the waitlist, green pill.'],
+  ['Closing · seeker', 3, 7, 'Paper. Headline, QR card, Join the waitlist, green pill. Two-sided days say Scan and try Wi.'],
   ['Closing · expert', 12, 9, 'Same, with Join as an expert.'],
-  ['Closing · both CTAs', 7, 7, 'Last slide of two-sided posts. One QR per CTA, side by side. Days 7, 10, 13.'],
 ];
 (async () => {
   const b = await chromium.launch();
