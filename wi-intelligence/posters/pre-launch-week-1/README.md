@@ -12,3 +12,8 @@ Simple pain hooks, Week 1 (Experts). Spec: `gtm/pre-launch-week-1-who-do-you-ask
 
 The Day 3 photo (`../../assets/w1d3-photo-raw.png`) is AI-generated from the doc's w1d3 prompt;
 `w1d3-photo-cutout.png` is the same image with the background removed.
+
+**Day 3, strike-line version** (Wi single poster template v1.3, Share & Earn · 03, Paper):
+~~The loudest.~~ The one who knows. Source `w1d3-strike.dc.html`, export
+`../../exports/wi-poster-share-and-earn-03-strike.png`. Carries the Wi logo, QR and "Wi … Just ask in
+WhatsApp", which the pre-launch rules hold back until Day 7.
