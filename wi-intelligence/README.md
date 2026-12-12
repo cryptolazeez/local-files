@@ -73,8 +73,6 @@ Source ID = first 8 characters of the Claude artifact or doc ID.
 | `gtm/project-summary.md` |
 | `gtm/30-day-gtm-plan.md` |
 | `gtm/gtm-social-media-strategy-30-days.md` |
-| `gtm/two-sided-pre-launch-campaign.md` |
-| `gtm/two-sided-pre-launch-campaign-original-draft.md` |
 | `gtm/pre-launch-week-1-who-do-you-ask.md` |
 
 ## Opening the files
