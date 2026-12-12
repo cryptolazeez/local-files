@@ -12,7 +12,7 @@ const css = `body{margin:0;background:#E9E7E0;font-family:system-ui,sans-serif;c
 .c b{font-size:22px}.c span{font-size:17px;color:#5B6B7C;line-height:1.35}
 h1{margin:0;padding:40px 40px 0;font-size:34px}p.s{margin:6px 40px 0;color:#5B6B7C;font-size:18px}`;
 const tiles = [
-  ['Poster · Green ground', 1, 1, 'Big word behind an arched photo, white band with line, status and QR. Days 1, 4.'],
+  ['Poster · Green ground', 1, 1, 'Big word behind an arched photo, white band with line, status and QR. Days 1, 4, 14.'],
   ['Poster · Blue ground', 2, 1, 'Same layout on Blue. Days 2, 8.'],
   ['Poster · Paper ground', 6, 1, 'Same layout on Paper. Days 6, 9.'],
   ['Cover · Paper', 3, 1, 'Carousel slide 1. Hook title, big word, arched photo, Swipe pill. Days 3, 12.'],
@@ -21,8 +21,7 @@ const tiles = [
   ['Step', 12, 4, 'Paper. Big numeral plus one action. Days 11, 12, 13.'],
   ['Closing · seeker', 3, 7, 'Paper. Headline, QR card, Join the waitlist, green pill.'],
   ['Closing · expert', 12, 9, 'Same, with Join as an expert.'],
-  ['Split · Green', 7, 2, 'Need on Paper above, expertise on the day ground below. Days 7, 10, 13.'],
-  ['Split + CTAs · Blue', 14, 1, 'Last slide of two-sided posts. Two buttons. Days 7, 10, 13, 14.'],
+  ['Closing · both CTAs', 7, 7, 'Last slide of two-sided posts. Two buttons. Days 7, 10, 13.'],
 ];
 (async () => {
   const b = await chromium.launch();

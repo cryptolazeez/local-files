@@ -100,27 +100,16 @@ em{font-style:normal}
 .closing .pill{margin-top:22px;background:${T.green};color:${T.ink};border-radius:999px;padding:14px 34px;font-size:30px;font-weight:700}
 .closing .scan{margin-top:22px;font-size:26px;color:${T.slate}}
 
-/* split: need on Paper, expertise on the day's ground */
-.split{background:${T.paper}}
-.split .half-top{position:absolute;left:0;right:0;top:0;height:${H / 2}px;background:${T.paper};color:${T.ink}}
-.split .half-bottom{position:absolute;left:0;right:0;bottom:0;height:${H / 2}px}
-.split .eyebrow{position:absolute;left:72px;top:72px}
-.split .hl-top{position:absolute;left:72px;right:72px;top:150px;height:${H / 2 - 150 - 84}px;color:${T.ink}}
-.split .hl-top em{box-shadow:none;color:${T.blue}}
-.split .hl-top .dot{color:${T.green}}
-.split .hl-bottom{position:absolute;left:72px;right:72px;top:${H / 2 + 84}px;height:${H / 2 - 84 - 150}px}
-.split.has-ctas .hl-bottom{height:200px}
-.split .seam{position:absolute;left:50%;top:50%;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:34px;background:#fff;box-shadow:0 14px 34px -14px rgba(11,24,40,.5);display:flex;align-items:center;justify-content:center}
-.split .seam img{width:88px;height:auto}
-.split .pager{position:absolute;right:72px;bottom:56px;color:var(--soft)}
-.split .support{position:absolute;left:72px;right:72px;top:${H / 2 + 84 + 200 + 4}px;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--soft)}
-.split .ctas{position:absolute;left:72px;right:72px;bottom:104px;display:flex;gap:28px}
-.split .ctas .c{flex:1}
-.split .ctas .q{font-size:24px;font-weight:600;color:var(--soft);margin-bottom:12px}
-.split .ctas .b{height:88px;border-radius:44px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;letter-spacing:-.02em}
-.g-Green .b.consumer{background:#fff;color:${T.ink}}.g-Green .b.expert{background:${T.ink};color:#fff}
-.g-Blue .b.consumer{background:#fff;color:${T.blue}}.g-Blue .b.expert{background:${T.green};color:${T.ink}}
-.split .ctafoot{position:absolute;left:72px;right:72px;bottom:48px;text-align:center;font-size:24px;font-weight:600;color:var(--soft)}
+/* closing with both CTAs */
+.closing.has-ctas .hl-box{height:250px}
+.closing.has-ctas .qr{left:370px;top:450px;width:340px;height:340px;padding:40px}
+.closing.has-ctas .qr svg{width:260px;height:260px}
+.closing .ctas{position:absolute;left:80px;right:80px;top:830px;display:flex;gap:28px}
+.closing .ctas .c{flex:1;text-align:left}
+.closing .ctas .q{font-size:24px;font-weight:600;color:${T.slate};margin-bottom:12px}
+.closing .ctas .b{height:88px;border-radius:44px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;letter-spacing:-.02em}
+.closing .ctas .b.consumer{background:${T.ink};color:#fff}.closing .ctas .b.expert{background:${T.green};color:${T.ink}}
+.closing.has-ctas .after{top:1050px}
 `;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -153,7 +142,7 @@ const archHtml = (day, brief, style) => {
 
 async function slideHtml(day, slide, idx, total) {
   const a = day.audience;
-  const th = slide.th || (slide.t === 'split' ? 'both' : a);
+  const th = slide.th || a;
   const ground = groundOf(day.day);
   const look = LOOK[ground];
   const vars = `--dash:${look.dash};--tint:${look.tint};--soft:${look.soft}`;
@@ -181,7 +170,7 @@ async function slideHtml(day, slide, idx, total) {
       ${slide.word ? word(330, 280) : ''}
       ${archHtml(day.day, slide.photo, `left:260px;width:560px;top:420px;height:${H - 290 - 420}px;border-radius:280px 280px 0 0`)}
       <div class="band"><div class="col"><div class="eyebrow">${eyebrow}</div><div class="line">${fitBox(`<div class="hl">${rich(slide.support, { dot: false })}</div>`, { max: 38, min: 24 })}</div><div class="status"><i></i>Coming soon. Stay tuned.</div></div>
-      <div class="qrcard">${qr}<div>${link.label}</div></div></div></div>`;
+      <div class="qrcard">${qr}<div>${th === 'both' ? 'Scan to join' : link.label}</div></div></div></div>`;
   }
 
   if (slide.t === 'statement') {
@@ -202,28 +191,16 @@ async function slideHtml(day, slide, idx, total) {
   if (slide.t === 'closing') {
     const qr = await qrSvg(link.url);
     const sub = slide.sub ? `<div class="sub">${rich(slide.sub, { dot: false })}</div>` : '';
-    return `<div class="slide inner closing g-Paper th-${th}">${innerTop}
+    const both = slide.ctas;
+    const ctas = both ? `<div class="ctas">
+        <div class="c"><div class="q">Looking for professional guidance?</div><div class="b consumer">${campaign.links.consumer.label}</div></div>
+        <div class="c"><div class="q">Have professional expertise?</div><div class="b expert">${campaign.links.expert.label}</div></div></div>` : '';
+    return `<div class="slide inner closing g-Paper th-${th} ${both ? 'has-ctas' : ''}">${innerTop}
       <div class="hl-box">${fitBox(`<div class="hl">${rich(slide.headline)}</div>${sub}`, { max: 96, min: 52, align: 'mid' })}</div>
-      <div class="qr">${qr}</div>
-      <div class="after"><div class="cta">${link.label}</div><div class="pill">Coming soon. Stay tuned.</div><div class="scan">Scan, or tap the link in bio · getwi.app</div></div></div>`;
+      <div class="qr">${qr}</div>${ctas}
+      <div class="after">${both ? '' : `<div class="cta">${link.label}</div>`}<div class="pill">Coming soon. Stay tuned.</div><div class="scan">Scan, or tap the link in bio · getwi.app</div></div></div>`;
   }
 
-  if (slide.t === 'split') {
-    const ctas = slide.ctas ? `
-      <div class="ctas">
-        <div class="c"><div class="q">Looking for professional guidance?</div><div class="b consumer">${campaign.links.consumer.label}</div></div>
-        <div class="c"><div class="q">Have professional expertise?</div><div class="b expert">${campaign.links.expert.label}</div></div>
-      </div>
-      <div class="ctafoot">Coming soon. Stay tuned. · getwi.app · link in bio</div>` : '';
-    const support = slide.support ? `<div class="support">${rich(slide.support, { dot: false })}</div>` : '';
-    return `<div class="slide split g-${ground} ${slide.ctas ? 'has-ctas' : ''}" style="${vars};background:${T.paper}">
-      <div class="half-top"></div><div class="half-bottom g-${ground}"></div>
-      <div class="eyebrow">${eyebrow}</div>
-      <div class="hl-top">${fitBox(`<div class="hl">${rich(slide.top)}</div>`, { max: 112, min: 52, align: 'end', group: 'sp' })}</div>
-      <div class="hl-bottom">${fitBox(`<div class="hl">${rich(slide.bottom)}</div>`, { max: 112, min: 52, align: 'start', group: 'sp' })}</div>
-      <div class="seam"><img src="${LOGO}" alt="Wi"></div>
-      ${support}${ctas}${!slide.ctas && pager ? `<div class="pager">${pager}</div>` : ''}</div>`;
-  }
   throw new Error('unknown slide type ' + slide.t);
 }
 

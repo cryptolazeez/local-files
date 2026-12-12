@@ -17,8 +17,9 @@ const groundOf = (d) => GROUNDS[(d - 1) % 3];
 const HEX = { Green: '#7CD256', Blue: '#2778E1', Paper: '#F6F4EF' };
 const AUD = { consumer: 'Seeker', expert: 'Expert', both: 'Both sides' };
 const CTA = { consumer: 'Join the waitlist', expert: 'Join as an expert', both: 'Both CTAs' };
-const TPL = { poster: 'Poster', cover: 'Cover', statement: 'Statement', step: 'Step', closing: 'Closing (QR)', split: 'Split', splitc: 'Split + CTAs' };
-const tplName = (s) => (s.t === 'split' && s.ctas ? TPL.splitc : TPL[s.t]);
+const TPL = { poster: 'Poster', cover: 'Cover', statement: 'Statement', step: 'Step', closing: 'Closing (QR)', closingc: 'Closing + both CTAs' };
+const tplName = (s) => (s.t === 'closing' && s.ctas ? TPL.closingc : TPL[s.t]);
+const daysOf = (fn) => c.days.filter((d) => d.slides.some(fn)).map((d) => d.day).join(', ');
 const HASH = {
   consumer: '#ExpertAdvice #AskAnExpert #CareerGuidance #ProfessionalGuidance #FindAnExpert',
   expert: '#BecomeAnExpert #ShareYourExpertise #ExpertConsulting #ProfessionalServices #Consultants',
@@ -46,8 +47,7 @@ function slideText(s) {
   if (s.t === 'cover') return [s.headline];
   if (s.t === 'statement') return [s.text, s.sub];
   if (s.t === 'step') return [`Step ${pad(s.n)}: ${s.text}`, s.sub];
-  if (s.t === 'closing') return [s.headline, s.sub];
-  if (s.t === 'split') return [s.top, s.bottom, s.support, s.ctas ? 'Buttons: Join the waitlist | Join as an expert' : null];
+  if (s.t === 'closing') return [s.headline, s.sub, s.ctas ? 'Buttons: Join the waitlist | Join as an expert' : null];
   return [];
 }
 const slideLine = (s) => slideText(s).filter(Boolean).map(plain).join(' / ');
@@ -55,8 +55,7 @@ function alt(s, d) {
   const g = groundOf(d.day);
   const look = s.t === 'poster' || s.t === 'cover'
     ? `${g.toLowerCase()} background, giant word "${s.word || ''}" behind an arched photo of a person`
-    : s.t === 'split' ? `split design, light top half and ${g.toLowerCase()} bottom half with the Wi logo on the seam`
-      : 'light paper background, dark navy text';
+    : 'light paper background, dark navy text';
   return `Wi Instagram ${tplName(s).toLowerCase()} slide, ${look}. Text: ${slideLine(s)}`;
 }
 
@@ -64,13 +63,12 @@ const posters = c.days.filter((d) => d.slides.length === 1).length;
 const slideCount = c.days.reduce((n, d) => n + d.slides.length, 0);
 
 const tiles = [
-  ['Poster', 'Green · Blue · Paper', 'Single post. Big word behind an arched photo, white band with line, status and QR.', 'Days 1, 2, 4, 6, 8, 9', [1, 1], [2, 1], [6, 1]],
-  ['Cover', 'Green · Blue · Paper', 'Carousel slide 1. Hook title, big word, arched photo, Swipe pill. Logo in a white corner tab on Green and Blue.', 'Days 3, 5, 11, 12', [3, 1], [5, 1]],
-  ['Statement', 'Paper', 'One idea per slide, optional sub line, progress bars and pager.', 'Days 3, 5, 11, 12, 13', [3, 2], [3, 6]],
-  ['Step', 'Paper', 'Big numeral plus one action, for how-it-works sequences.', 'Days 11, 12, 13', [12, 4], [11, 5]],
-  ['Closing (QR)', 'Paper', 'Last slide of a single-side carousel. Headline, QR card, CTA, green pill.', 'Days 3, 5, 11, 12', [3, 7], [12, 9]],
-  ['Split', 'Paper above, day ground below', 'Two-sided slides. Need on top, expertise below, Wi chip on the seam.', 'Days 7, 10, 13', [7, 2], [10, 2]],
-  ['Split + CTAs', 'Paper above, day ground below', 'Last slide of two-sided posts and the Day 14 launch poster. Two buttons.', 'Days 7, 10, 13, 14', [7, 7], [14, 1]],
+  ['Poster', 'Green · Blue · Paper', 'Single post. Big word behind an arched photo, white band with line, status and QR. Day 14 uses the band line for both CTAs.', 'Days ' + daysOf((s) => s.t === 'poster'), [1, 1], [2, 1], [14, 1]],
+  ['Cover', 'Green · Blue · Paper', 'Carousel slide 1. Hook title, big word, arched photo, Swipe pill. Logo in a white corner tab on Green and Blue.', 'Days ' + daysOf((s) => s.t === 'cover'), [3, 1], [5, 1], [7, 1]],
+  ['Statement', 'Paper', 'One idea per slide, optional sub line, progress bars and pager. Two-sided days put need and expertise on two lines.', 'Days ' + daysOf((s) => s.t === 'statement'), [3, 2], [7, 2]],
+  ['Step', 'Paper', 'Big numeral plus one action, for how-it-works sequences.', 'Days ' + daysOf((s) => s.t === 'step'), [12, 4], [11, 5]],
+  ['Closing (QR)', 'Paper', 'Last slide of a single-side carousel. Headline, QR card, CTA, green pill.', 'Days ' + daysOf((s) => s.t === 'closing' && !s.ctas), [3, 7], [12, 9]],
+  ['Closing + both CTAs', 'Paper', 'Last slide of two-sided carousels. Smaller QR card and two buttons.', 'Days ' + daysOf((s) => s.t === 'closing' && s.ctas), [7, 7], [13, 9]],
 ];
 
 const dayCards = c.days.map((d) => {
@@ -86,7 +84,7 @@ const dayCards = c.days.map((d) => {
   <article class="day" id="day-${pad(d.day)}" data-day="${d.day}">
     <header class="dayhead">
       <div class="num">${pad(d.day)}</div>
-      <div><h3>${esc(plain(hero.headline || hero.text || `${hero.top} ${hero.bottom}`))}</h3>
+      <div><h3>${esc(plain(hero.headline || hero.text))}</h3>
       <p class="tags"><span class="tag g-${g}">${g} ground</span><span class="tag">${AUD[d.audience]}</span><span class="tag">${esc(d.format)}</span><span class="tag">${c.phases[d.phase]}</span><span class="tag">${CTA[d.audience]}</span></p></div>
       <select class="status" aria-label="Status for day ${d.day}"><option>Draft</option><option>Ready</option><option>Scheduled</option><option>Posted</option></select>
     </header>
@@ -106,7 +104,7 @@ const dayCards = c.days.map((d) => {
 
 const calendar = c.days.map((d) => {
   const f = d.slides[0];
-  const hook = f.t === 'split' ? `${plain(f.top)} ${plain(f.bottom)}` : plain(f.headline || f.text);
+  const hook = plain(f.headline || f.text);
   const g = groundOf(d.day);
   return `<tr><td><a href="#day-${pad(d.day)}">${pad(d.day)}</a></td><td><input type="date" aria-label="Date day ${d.day}"></td><td><input type="time" aria-label="Time day ${d.day}"></td><td>${c.phases[d.phase]}</td><td>${AUD[d.audience]}</td><td><span class="dotg" style="background:${HEX[g]}"></span>${g}</td><td>${esc(d.format)}</td><td>${esc(hook)}</td><td>${CTA[d.audience]}</td></tr>`;
 }).join('');
@@ -208,7 +206,7 @@ footer{padding:40px 0 64px;color:var(--slate);font-size:14px}
 <div class="card"><h4>CTAs</h4><table><thead><tr><th>Audience</th><th>CTA</th><th>Where</th></tr></thead><tbody>
 <tr><td>Seeker</td><td>Join the waitlist</td><td>Seeker posters and carousels</td></tr>
 <tr><td>Expert</td><td>Join as an expert</td><td>Expert posters and carousels</td></tr>
-<tr><td>Both</td><td>Both, as two buttons</td><td>Last slide of Days 7, 10, 13 and Day 14</td></tr></tbody></table></div>
+<tr><td>Both</td><td>Both, as two buttons</td><td>Last slide of Days 7, 10, 13; Day 14 band line</td></tr></tbody></table></div>
 <div class="card"><h4>Caption format</h4><ol><li>Caption exactly as in the day card, line breaks kept.</li><li>Blank line, then the CTA line.</li><li>Blank line, then the hashtags for that audience.</li><li>First two lines must carry the hook: the feed cuts after about two lines.</li></ol><p class="meta">The Copy button on each day does all three.</p></div>
 <div class="card"><h4>Links</h4><ul><li>The live link goes in the profile bio. Every image says "or tap the link in bio".</li><li>QR codes point to <code>https://getwi.app</code> for both audiences. Set <code>links.expert.url</code> in <code>campaign.json</code> once the expert page exists, then rebuild.</li><li>Never publish a placeholder link as a live registration link.</li></ul></div>
 <div class="card"><h4>Hashtags (suggested)</h4><p class="meta"><b>Seeker:</b> ${HASH.consumer}</p><p class="meta"><b>Expert:</b> ${HASH.expert}</p><p class="meta"><b>Both:</b> ${HASH.both}</p><p class="meta">Edit before use. Add the brand tag once the handle is final.</p></div>
@@ -248,7 +246,7 @@ ${['Images are 1080 wide PNGs, in slide order, cover first.', 'Photo placeholder
 
 <section id="open"><h2>Open items for review</h2><div class="card"><ol class="open">
 <li><b>Big words.</b> Posters and covers use a giant word as in the v1.3 hero. I proposed them from each headline: ${c.days.filter((d) => d.slides[0].word).map((d) => `Day ${d.day} ${esc(d.slides[0].word)}`).join(', ')}. Approve or replace in <code>campaign.json</code> (<code>word</code>).</li>
-<li><b>Photos.</b> No photography yet. Ten posters and covers show a dashed arch with a suggested brief. They are layout proofs until real cut-outs are dropped in. The briefs are suggestions.</li>
+<li><b>Photos.</b> No photography yet. Every day opens with a poster or cover that shows a dashed arch and a suggested brief. They are layout proofs until real cut-outs are dropped in. The briefs are suggestions.</li>
 <li><b>Colours.</b> The campaign brief lists Blue #195CB3. Templates use Wi Blue #2778E1 from Brand Book v1.3.</li>
 <li><b>Expert link.</b> Both QR codes point to getwi.app. The expert page URL is not set.</li>
 <li><b>Copy versus Brand Book v1.3.</b> Several lines say "platform" and "discover professionals" and use financial examples (Days 3, 7, 10). The brand book says Wi lives in WhatsApp and limits examples to the launch categories. Copy is used as written.</li>

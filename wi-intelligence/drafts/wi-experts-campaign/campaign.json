@@ -193,40 +193,42 @@
       "format": "Carousel · 7 slides",
       "slides": [
         {
-          "t": "split",
-          "top": "One person has *a question.*",
-          "bottom": "Another person has *the experience.*"
+          "t": "cover",
+          "th": "both",
+          "headline": "One person has *a question.*\nAnother person has *the experience.*",
+          "word": "FIND?",
+          "photo": "A seeker and a professional, each with a phone, looking toward each other. Waist up, cut out."
         },
         {
-          "t": "split",
-          "top": "Someone needs *career guidance.*",
-          "bottom": "Someone has years of *career experience.*"
+          "t": "statement",
+          "th": "both",
+          "text": "Someone needs *career guidance.*\nSomeone has years of *career experience.*"
         },
         {
-          "t": "split",
-          "top": "Someone needs *financial guidance.*",
-          "bottom": "Someone has professional *financial expertise.*"
+          "t": "statement",
+          "th": "both",
+          "text": "Someone needs *financial guidance.*\nSomeone has professional *financial expertise.*"
         },
         {
-          "t": "split",
-          "top": "Someone needs *business advice.*",
-          "bottom": "Someone has built and managed *businesses.*"
+          "t": "statement",
+          "th": "both",
+          "text": "Someone needs *business advice.*\nSomeone has built and managed *businesses.*"
         },
         {
-          "t": "split",
-          "top": "The *need* exists.",
-          "bottom": "The *expertise* exists."
+          "t": "statement",
+          "th": "both",
+          "text": "The *need* exists.\nThe *expertise* exists."
         },
         {
-          "t": "split",
-          "top": "What if the right people",
-          "bottom": "could *find each other?*"
+          "t": "statement",
+          "th": "both",
+          "text": "What if the right people could *find each other?*"
         },
         {
-          "t": "split",
-          "top": "That's the connection",
-          "bottom": "*we're building.*",
-          "ctas": true
+          "t": "closing",
+          "th": "both",
+          "ctas": true,
+          "headline": "That's the connection *we're building.*"
         }
       ],
       "caption": "Every day, people look for guidance.\n\nAnd every day, professionals have the knowledge and experience to help.\n\nThe challenge is bringing the right people together.\n\nWi is being built to connect people seeking expertise with professionals who provide it.",
@@ -275,40 +277,42 @@
       "format": "Carousel · 7 slides",
       "slides": [
         {
-          "t": "split",
-          "top": "The world doesn't need *more noise.*",
-          "bottom": "It needs *the right connections.*"
+          "t": "cover",
+          "th": "both",
+          "headline": "The world doesn't need *more noise.*\nIt needs *the right connections.*",
+          "word": "NOISE?",
+          "photo": "A professional and a client in conversation, calm and focused. Waist up, cut out."
         },
         {
-          "t": "split",
-          "top": "A person needs *career guidance.*",
-          "bottom": "A professional has the *experience to guide them.*"
+          "t": "statement",
+          "th": "both",
+          "text": "A person needs *career guidance.*\nA professional has the *experience to guide them.*"
         },
         {
-          "t": "split",
-          "top": "A person needs *financial guidance.*",
-          "bottom": "A financial professional has *relevant expertise.*"
+          "t": "statement",
+          "th": "both",
+          "text": "A person needs *financial guidance.*\nA financial professional has *relevant expertise.*"
         },
         {
-          "t": "split",
-          "top": "A business owner needs *direction.*",
-          "bottom": "A business consultant has *practical experience.*"
+          "t": "statement",
+          "th": "both",
+          "text": "A business owner needs *direction.*\nA business consultant has *practical experience.*"
         },
         {
-          "t": "split",
-          "top": "Different questions. Different professionals.",
-          "bottom": "One *meaningful connection.*"
+          "t": "statement",
+          "th": "both",
+          "text": "Different questions. Different professionals.\nOne *meaningful connection.*"
         },
         {
-          "t": "split",
-          "top": "The right people",
-          "bottom": "should be *easier to find.*"
+          "t": "statement",
+          "th": "both",
+          "text": "The right people should be *easier to find.*"
         },
         {
-          "t": "split",
-          "top": "{Wi} is bringing",
-          "bottom": "*expertise and need* together.",
-          "ctas": true
+          "t": "closing",
+          "th": "both",
+          "ctas": true,
+          "headline": "{Wi} is bringing *expertise and need* together."
         }
       ],
       "caption": "People have questions.\n\nProfessionals have knowledge.\n\nThe opportunity is to connect them in a meaningful way.\n\nWi is designed to help people discover professionals and book consultations, while giving experts a way to make their knowledge accessible.",
@@ -436,9 +440,11 @@
       "format": "Carousel · 9 slides",
       "slides": [
         {
-          "t": "split",
-          "top": "One platform. *Two sides.*",
-          "bottom": "One *meaningful connection.*"
+          "t": "cover",
+          "th": "both",
+          "headline": "One platform. *Two sides.*\nOne *meaningful connection.*",
+          "word": "SIDES?",
+          "photo": "A seeker and an expert, each smiling at their phone. Waist up, cut out."
         },
         {
           "t": "statement",
@@ -476,15 +482,15 @@
           "text": "The expert receives payment for the consultation."
         },
         {
-          "t": "split",
-          "top": "A meaningful connection",
-          "bottom": "begins with *the right expertise.*"
+          "t": "statement",
+          "th": "both",
+          "text": "A meaningful connection begins with *the right expertise.*"
         },
         {
-          "t": "split",
-          "top": "{Wi} — connecting",
-          "bottom": "*expertise with need.*",
-          "ctas": true
+          "t": "closing",
+          "th": "both",
+          "ctas": true,
+          "headline": "{Wi} — connecting *expertise with need.*"
         }
       ],
       "caption": "Wi brings two sides together.\n\nFor people: discover professionals and book consultations when you need expertise.\n\nFor professionals: create your profile, set your consultation fees, and receive paid consultation bookings.\n\nOne platform. A shared purpose.",
@@ -497,12 +503,12 @@
       "format": "Launch poster",
       "slides": [
         {
-          "t": "split",
-          "top": "The right people.",
-          "bottom": "*For the right task.*",
-          "ctas": true,
-          "launch": true,
-          "support": "Meet Wi — connecting people with professional expertise."
+          "t": "poster",
+          "th": "both",
+          "headline": "The right people.\n*For the right task.*",
+          "word": "TASK?",
+          "photo": "A seeker and an expert side by side, both smiling. Waist up, cut out.",
+          "support": "Meet Wi — connecting people with professional expertise. Looking for professional guidance? Join the waitlist. Have professional expertise? Join as an expert."
         }
       ],
       "caption": "The questions are real.\n\nThe need for professional guidance is real.\n\nAnd the expertise already exists.\n\nWi is bringing these two sides together.\n\nA platform where people can discover professionals and book consultations — and where experts can showcase their knowledge and receive paid consultation bookings.\n\nWhether you're looking for expertise or ready to share yours, there's a place for you on Wi.\n\nFor consumers: Join the Waitlist.\nFor professionals: Join as an Expert.\n\nWI\nThe right people. For the right task.",

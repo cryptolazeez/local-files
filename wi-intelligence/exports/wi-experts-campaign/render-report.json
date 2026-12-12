@@ -158,8 +158,8 @@
   "slide": 1,
   "file": "day-07/slide-01.png",
   "sizes": [
-   112,
-   112
+   68,
+   300
   ]
  },
  {
@@ -167,7 +167,6 @@
   "slide": 2,
   "file": "day-07/slide-02.png",
   "sizes": [
-   112,
    112
   ]
  },
@@ -176,7 +175,6 @@
   "slide": 3,
   "file": "day-07/slide-03.png",
   "sizes": [
-   112,
    112
   ]
  },
@@ -185,7 +183,6 @@
   "slide": 4,
   "file": "day-07/slide-04.png",
   "sizes": [
-   112,
    112
   ]
  },
@@ -194,7 +191,6 @@
   "slide": 5,
   "file": "day-07/slide-05.png",
   "sizes": [
-   112,
    112
   ]
  },
@@ -203,7 +199,6 @@
   "slide": 6,
   "file": "day-07/slide-06.png",
   "sizes": [
-   112,
    112
   ]
  },
@@ -212,8 +207,7 @@
   "slide": 7,
   "file": "day-07/slide-07.png",
   "sizes": [
-   112,
-   112
+   96
   ]
  },
  {
@@ -241,8 +235,8 @@
   "slide": 1,
   "file": "day-10/slide-01.png",
   "sizes": [
-   112,
-   112
+   64,
+   300
   ]
  },
  {
@@ -250,7 +244,6 @@
   "slide": 2,
   "file": "day-10/slide-02.png",
   "sizes": [
-   112,
    112
   ]
  },
@@ -259,7 +252,6 @@
   "slide": 3,
   "file": "day-10/slide-03.png",
   "sizes": [
-   112,
    112
   ]
  },
@@ -268,7 +260,6 @@
   "slide": 4,
   "file": "day-10/slide-04.png",
   "sizes": [
-   112,
    112
   ]
  },
@@ -277,7 +268,6 @@
   "slide": 5,
   "file": "day-10/slide-05.png",
   "sizes": [
-   112,
    112
   ]
  },
@@ -286,7 +276,6 @@
   "slide": 6,
   "file": "day-10/slide-06.png",
   "sizes": [
-   112,
    112
   ]
  },
@@ -295,8 +284,7 @@
   "slide": 7,
   "file": "day-10/slide-07.png",
   "sizes": [
-   102,
-   102
+   94
   ]
  },
  {
@@ -434,8 +422,8 @@
   "slide": 1,
   "file": "day-13/slide-01.png",
   "sizes": [
-   112,
-   112
+   76,
+   300
   ]
  },
  {
@@ -491,7 +479,6 @@
   "slide": 8,
   "file": "day-13/slide-08.png",
   "sizes": [
-   112,
    112
   ]
  },
@@ -500,8 +487,7 @@
   "slide": 9,
   "file": "day-13/slide-09.png",
   "sizes": [
-   112,
-   112
+   96
   ]
  },
  {
@@ -509,8 +495,9 @@
   "slide": 1,
   "file": "day-14/slide-01.png",
   "sizes": [
-   112,
-   112
+   84,
+   280,
+   28
   ]
  }
 ]
