@@ -21,7 +21,7 @@ const tiles = [
   ['Step', 12, 4, 'Paper. Big numeral plus one action. Days 11, 12, 13.'],
   ['Closing · seeker', 3, 7, 'Paper. Headline, QR card, Join the waitlist, green pill.'],
   ['Closing · expert', 12, 9, 'Same, with Join as an expert.'],
-  ['Closing · both CTAs', 7, 7, 'Last slide of two-sided posts. Two buttons. Days 7, 10, 13.'],
+  ['Closing · both CTAs', 7, 7, 'Last slide of two-sided posts. One QR per CTA, side by side. Days 7, 10, 13.'],
 ];
 (async () => {
   const b = await chromium.launch();

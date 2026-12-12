@@ -100,16 +100,17 @@ em{font-style:normal}
 .closing .pill{margin-top:22px;background:${T.green};color:${T.ink};border-radius:999px;padding:14px 34px;font-size:30px;font-weight:700}
 .closing .scan{margin-top:22px;font-size:26px;color:${T.slate}}
 
-/* closing with both CTAs */
-.closing.has-ctas .hl-box{height:250px}
-.closing.has-ctas .qr{left:370px;top:450px;width:340px;height:340px;padding:40px}
-.closing.has-ctas .qr svg{width:260px;height:260px}
-.closing .ctas{position:absolute;left:80px;right:80px;top:830px;display:flex;gap:28px}
-.closing .ctas .c{flex:1;text-align:left}
-.closing .ctas .q{font-size:24px;font-weight:600;color:${T.slate};margin-bottom:12px}
-.closing .ctas .b{height:88px;border-radius:44px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;letter-spacing:-.02em}
-.closing .ctas .b.consumer{background:${T.ink};color:#fff}.closing .ctas .b.expert{background:${T.green};color:${T.ink}}
-.closing.has-ctas .after{top:1050px}
+/* closing with both CTAs: two QR cards, one per CTA */
+.closing.has-ctas .hl-box{top:210px;height:240px}
+.closing .qrpair{position:absolute;left:80px;right:80px;top:490px;display:flex;gap:40px}
+.closing .qrpair .qc{flex:1;display:flex;flex-direction:column;align-items:center}
+.closing .qrpair .q{font-size:24px;font-weight:600;color:${T.slate};margin-bottom:14px;text-align:center;height:30px}
+.closing .qrpair .qcard{width:400px;height:400px;padding:48px;background:#fff;border-radius:56px;box-shadow:0 30px 60px -30px rgba(11,24,40,.3)}
+.closing .qrpair .qcard svg{width:304px;height:304px;display:block}
+.closing .qrpair .lab{margin-top:22px;font-size:40px;font-weight:800;letter-spacing:-.03em;text-align:center}
+.closing.has-ctas .after{top:1070px}
+/* poster band with two QR cards (both-sided day) */
+.band .qrs{flex:none;display:flex;gap:18px}
 `;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -163,14 +164,17 @@ async function slideHtml(day, slide, idx, total) {
   }
 
   if (slide.t === 'poster') {
-    const qr = await qrSvg(link.url);
+    const bothSides = th === 'both';
+    const qrBlock = bothSides
+      ? `<div class="qrs"><div class="qrcard">${await qrSvg(campaign.links.consumer.url)}<div>${campaign.links.consumer.label}</div></div><div class="qrcard">${await qrSvg(campaign.links.expert.url)}<div>${campaign.links.expert.label}</div></div></div>`
+      : `<div class="qrcard">${await qrSvg(link.url)}<div>${link.label}</div></div>`;
     return `<div class="slide g-${ground}" style="${vars}">
       <div class="chip"><img src="${LOGO}" alt="Wi"></div>
       <div class="hook-box" style="right:200px;height:250px">${fitBox(`<div class="hl">${rich(slide.headline)}</div>`, { max: 84, min: 44 })}</div>
       ${slide.word ? word(330, 280) : ''}
       ${archHtml(day.day, slide.photo, `left:260px;width:560px;top:420px;height:${H - 290 - 420}px;border-radius:280px 280px 0 0`)}
       <div class="band"><div class="col"><div class="eyebrow">${eyebrow}</div><div class="line">${fitBox(`<div class="hl">${rich(slide.support, { dot: false })}</div>`, { max: 38, min: 24 })}</div><div class="status"><i></i>Coming soon. Stay tuned.</div></div>
-      <div class="qrcard">${qr}<div>${th === 'both' ? 'Scan to join' : link.label}</div></div></div></div>`;
+      ${qrBlock}</div></div>`;
   }
 
   if (slide.t === 'statement') {
@@ -189,16 +193,22 @@ async function slideHtml(day, slide, idx, total) {
   }
 
   if (slide.t === 'closing') {
-    const qr = await qrSvg(link.url);
     const sub = slide.sub ? `<div class="sub">${rich(slide.sub, { dot: false })}</div>` : '';
     const both = slide.ctas;
-    const ctas = both ? `<div class="ctas">
-        <div class="c"><div class="q">Looking for professional guidance?</div><div class="b consumer">${campaign.links.consumer.label}</div></div>
-        <div class="c"><div class="q">Have professional expertise?</div><div class="b expert">${campaign.links.expert.label}</div></div></div>` : '';
-    return `<div class="slide inner closing g-Paper th-${th} ${both ? 'has-ctas' : ''}">${innerTop}
-      <div class="hl-box">${fitBox(`<div class="hl">${rich(slide.headline)}</div>${sub}`, { max: 96, min: 52, align: 'mid' })}</div>
-      <div class="qr">${qr}</div>${ctas}
-      <div class="after">${both ? '' : `<div class="cta">${link.label}</div>`}<div class="pill">Coming soon. Stay tuned.</div><div class="scan">Scan, or tap the link in bio · getwi.app</div></div></div>`;
+    const hl = `<div class="hl-box">${fitBox(`<div class="hl">${rich(slide.headline)}</div>${sub}`, { max: 96, min: 52, align: 'mid' })}</div>`;
+    if (both) {
+      const qc = await qrSvg(campaign.links.consumer.url), qe = await qrSvg(campaign.links.expert.url);
+      return `<div class="slide inner closing has-ctas g-Paper th-${th}">${innerTop}${hl}
+      <div class="qrpair">
+        <div class="qc"><div class="q">Looking for professional guidance?</div><div class="qcard">${qc}</div><div class="lab">${campaign.links.consumer.label}</div></div>
+        <div class="qc"><div class="q">Have professional expertise?</div><div class="qcard">${qe}</div><div class="lab">${campaign.links.expert.label}</div></div>
+      </div>
+      <div class="after"><div class="pill">Coming soon. Stay tuned.</div><div class="scan">Scan, or tap the link in bio · getwi.app</div></div></div>`;
+    }
+    const qr = await qrSvg(link.url);
+    return `<div class="slide inner closing g-Paper th-${th}">${innerTop}${hl}
+      <div class="qr">${qr}</div>
+      <div class="after"><div class="cta">${link.label}</div><div class="pill">Coming soon. Stay tuned.</div><div class="scan">Scan, or tap the link in bio · getwi.app</div></div></div>`;
   }
 
   throw new Error('unknown slide type ' + slide.t);
