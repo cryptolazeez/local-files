@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const QRCode = require('qrcode');
 const { chromium } = require('playwright');
+const ART = require('./illustrations');
 
 const W = 1080;
 const H = parseInt(process.env.H || '1350', 10);
@@ -83,6 +84,13 @@ em{font-style:normal}
 .inner .top .eyebrow{margin-top:14px}
 .inner .top img{width:84px;height:auto;display:block}
 .inner .hl-box{position:absolute;left:80px;right:80px;top:200px;bottom:170px}
+.inner .artbox{position:absolute;left:80px;right:80px;top:650px;height:560px}
+.artbox svg{width:100%;height:100%;display:block}
+.inner.withart .hl-box{top:180px;bottom:auto;height:440px}
+.step.withart .num{font-size:150px;top:170px}
+.step.withart .hl-box{top:330px;height:290px}
+.arch.art{background:var(--tint);border:none}
+.arch.art svg{width:100%;height:100%;display:block}
 .foot{position:absolute;left:80px;right:80px;bottom:60px;display:flex;align-items:center;justify-content:space-between}
 .pager{font-size:24px;font-weight:700;letter-spacing:.14em;color:${T.slate}}
 .bars{display:flex;gap:8px;color:${T.ink}}.bars b{display:block;height:8px;border-radius:4px;background:currentColor;opacity:.2;width:34px}.bars b.on{opacity:1;width:64px;background:${T.blue}}
@@ -124,9 +132,10 @@ const photoFile = (day) => {
   const f = path.join(ROOT, 'assets', 'photos', 'day-' + pad2(day) + '.png');
   return fs.existsSync(f) ? 'data:image/png;base64,' + fs.readFileSync(f).toString('base64') : null;
 };
-const archHtml = (day, brief, style) => {
+const archHtml = (day, brief, style, art, ground) => {
   const ph = photoFile(day);
   if (ph) return `<div class="arch" style="${style}"><img src="${ph}" alt=""></div>`;
+  if (art) return `<div class="arch art" style="${style}">${ART.cover(art, { ground })}</div>`;
   return `<div class="arch ph" style="${style}"><div class="l1">[Photo]</div><div class="l2">${esc(brief || 'One real person, waist up, cut out.')}</div></div>`;
 };
 
@@ -148,7 +157,7 @@ async function slideHtml(day, slide, idx, total) {
     return `<div class="slide g-${ground}" style="${vars}">${chip}
       <div class="hook-box">${fitBox(`<div class="hl">${rich(slide.headline)}</div>`, { max: 100, min: 52 })}</div>
       ${slide.word ? word(350, 300) : ''}
-      ${archHtml(day.day, slide.photo, 'left:220px;width:640px;height:860px;bottom:0;border-radius:320px 320px 0 0')}
+      ${archHtml(day.day, slide.photo, 'left:220px;width:640px;height:860px;bottom:0;border-radius:320px 320px 0 0', slide.art, ground)}
       <div class="swipe">Swipe <span>→</span></div></div>`;
   }
 
@@ -158,23 +167,25 @@ async function slideHtml(day, slide, idx, total) {
       <div class="chip"><img src="${LOGO}" alt="Wi"></div>
       <div class="hook-box" style="right:200px;height:250px">${fitBox(`<div class="hl">${rich(slide.headline)}</div>`, { max: 84, min: 44 })}</div>
       ${slide.word ? word(330, 280) : ''}
-      ${archHtml(day.day, slide.photo, `left:260px;width:560px;top:420px;height:${H - 290 - 420}px;border-radius:280px 280px 0 0`)}
+      ${archHtml(day.day, slide.photo, `left:260px;width:560px;top:420px;height:${H - 290 - 420}px;border-radius:280px 280px 0 0`, slide.art, ground)}
       <div class="band"><div class="col"><div class="eyebrow">${eyebrow}</div><div class="line">${fitBox(`<div class="hl">${rich(slide.support, { dot: false })}</div>`, { max: 38, min: 24 })}</div><div class="status"><i></i>Coming soon. Stay tuned.</div></div>
       ${qrBlock}</div></div>`;
   }
 
   if (slide.t === 'statement') {
     const sub = slide.sub ? `<div class="sub">${rich(slide.sub, { dot: false })}</div>` : '';
-    return `<div class="slide inner g-Paper th-${th}">${innerTop}
-      <div class="hl-box">${fitBox(`<div class="hl">${rich(slide.text)}</div>${sub}`, { max: 112, min: 56, align: 'mid' })}</div>
+    const art = slide.art ? `<div class="artbox">${ART.scene(slide.art)}</div>` : '';
+    return `<div class="slide inner${art ? ' withart' : ''} g-Paper th-${th}">${innerTop}
+      <div class="hl-box">${fitBox(`<div class="hl">${rich(slide.text)}</div>${sub}`, { max: art ? 104 : 112, min: 52, align: 'mid' })}</div>${art}
       <div class="foot">${bars}<div class="pager">${pager}</div></div></div>`;
   }
 
   if (slide.t === 'step') {
     const sub = slide.sub ? `<div class="sub">${rich(slide.sub, { dot: false })}</div>` : '';
-    return `<div class="slide inner step g-Paper th-${th}">${innerTop}
+    const art = slide.art ? `<div class="artbox">${ART.scene(slide.art)}</div>` : '';
+    return `<div class="slide inner step${art ? ' withart' : ''} g-Paper th-${th}">${innerTop}
       <div class="num">${pad2(slide.n)}</div>
-      <div class="hl-box">${fitBox(`<div class="hl">${rich(slide.text)}</div>${sub}`, { max: 92, min: 48, align: 'start' })}</div>
+      <div class="hl-box">${fitBox(`<div class="hl">${rich(slide.text)}</div>${sub}`, { max: art ? 84 : 92, min: 44, align: 'start' })}</div>${art}
       <div class="foot">${bars}<div class="pager">${pager}</div></div></div>`;
   }
 

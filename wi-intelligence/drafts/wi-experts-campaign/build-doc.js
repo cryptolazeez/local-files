@@ -229,7 +229,7 @@ npm install
 node build.js        # all PNGs   (ONLY=3,12 for some days, H=1440 for 3:4)
 node sheets.js       # template-sheet.png and overview.png
 node build-doc.js    # this page</pre>
-<p class="meta">Headlines in <code>campaign.json</code> use <code>*accent*</code>, <code>{Wi}</code> for the inline logo and <code>\\n</code> for line breaks. Text shrinks to fit; the build prints OVERFLOW if anything still does not fit. Photos: save a transparent cut-out as <code>assets/photos/day-NN.png</code> and rebuild; without one the arch shows a dashed placeholder.</p></div>
+<p class="meta">Headlines in <code>campaign.json</code> use <code>*accent*</code>, <code>{Wi}</code> for the inline logo and <code>\\n</code> for line breaks. Text shrinks to fit; the build prints OVERFLOW if anything still does not fit. Photos: save a transparent cut-out as <code>assets/photos/day-NN.png</code> and rebuild; without one, carousel covers show a doodle illustration (<code>illustrations.js</code>) and posters show a dashed placeholder. Every carousel slide except the CTA slide carries a matching doodle (<code>art</code> key per slide in <code>campaign.json</code>; <code>node art-sheet.js</code> previews them all).</p></div>
 </section>
 
 <section id="calendar"><h2>Calendar</h2><p class="lead">Dates and times are blank until the start date is fixed. Entries stay in this browser.</p>
@@ -245,7 +245,7 @@ ${['Images are 1080 wide PNGs, in slide order, cover first.', 'Photo placeholder
 
 <section id="open"><h2>Open items for review</h2><div class="card"><ol class="open">
 <li><b>Big words.</b> Posters and covers use a giant word as in the v1.3 hero. I proposed them from each headline: ${c.days.filter((d) => d.slides[0].word).map((d) => `Day ${d.day} ${esc(d.slides[0].word)}`).join(', ')}. Approve or replace in <code>campaign.json</code> (<code>word</code>).</li>
-<li><b>Photos.</b> No photography yet. Every day opens with a poster or cover that shows a dashed arch and a suggested brief. They are layout proofs until real cut-outs are dropped in. The briefs are suggestions.</li>
+<li><b>Photos and illustrations.</b> Carousel covers and inner slides use flat doodle illustrations matched to each slide, so carousels are ready to post. Single posters still show a dashed arch and a suggested brief until a cut-out photo is dropped in. Real photos override the doodle on covers. Illustrations are drawn in code and can be redrawn or swapped.</li>
 <li><b>Colours.</b> The campaign brief lists Blue #195CB3. Templates use Wi Blue #2778E1 from Brand Book v1.3.</li>
 <li><b>Expert link.</b> Both QR codes point to getwi.app. The expert page URL is not set.</li>
 <li><b>Copy versus Brand Book v1.3.</b> Several lines say "platform" and "discover professionals" and use financial examples (Days 3, 7, 10). The brand book says Wi lives in WhatsApp and limits examples to the launch categories. Copy is used as written.</li>

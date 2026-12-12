@@ -65,33 +65,39 @@
           "th": "consumer",
           "headline": "Everyone has an opinion.\n*But who has the right expertise?*",
           "word": "WHO?",
-          "photo": "Thoughtful person looking away, hand near chin. Waist up, cut out."
+          "photo": "Thoughtful person looking away, hand near chin. Waist up, cut out.",
+          "art": "who"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "Thinking about *changing your career?*"
+          "text": "Thinking about *changing your career?*",
+          "art": "career-think"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "Searching online for *financial guidance?*"
+          "text": "Searching online for *financial guidance?*",
+          "art": "finance-search"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "Getting *different answers* from different people?"
+          "text": "Getting *different answers* from different people?",
+          "art": "diff-answers"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "Not sure *whose advice* you can trust?"
+          "text": "Not sure *whose advice* you can trust?",
+          "art": "trust"
         },
         {
           "t": "statement",
           "th": "consumer",
           "text": "Sometimes, you don't need another opinion.",
-          "sub": "You need someone with *relevant professional experience.*"
+          "sub": "You need someone with *relevant professional experience.*",
+          "art": "no-opinion"
         },
         {
           "t": "closing",
@@ -131,32 +137,38 @@
           "th": "consumer",
           "headline": "The real problem isn't always *the question.*",
           "word": "ASK?",
-          "photo": "Person with a laptop, unsure and a little overwhelmed. Waist up, cut out."
+          "photo": "Person with a laptop, unsure and a little overwhelmed. Waist up, cut out.",
+          "art": "ask"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "You have an important *decision to make.*"
+          "text": "You have an important *decision to make.*",
+          "art": "fork"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "You *search online* for answers."
+          "text": "You *search online* for answers.",
+          "art": "search-answers"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "Too much information. *Too many opinions.*"
+          "text": "Too much information. *Too many opinions.*",
+          "art": "overload"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "Different people. *Different advice.*"
+          "text": "Different people. *Different advice.*",
+          "art": "diff-advice"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "But who *understands your situation?*"
+          "text": "But who *understands your situation?*",
+          "art": "who-understands"
         },
         {
           "t": "closing",
@@ -197,32 +209,38 @@
           "th": "both",
           "headline": "One person has *a question.*\nAnother person has *the experience.*",
           "word": "FIND?",
-          "photo": "A seeker and a professional, each with a phone, looking toward each other. Waist up, cut out."
+          "photo": "A seeker and a professional, each with a phone, looking toward each other. Waist up, cut out.",
+          "art": "find"
         },
         {
           "t": "statement",
           "th": "both",
-          "text": "Someone needs *career guidance.*\nSomeone has years of *career experience.*"
+          "text": "Someone needs *career guidance.*\nSomeone has years of *career experience.*",
+          "art": "pair-career"
         },
         {
           "t": "statement",
           "th": "both",
-          "text": "Someone needs *financial guidance.*\nSomeone has professional *financial expertise.*"
+          "text": "Someone needs *financial guidance.*\nSomeone has professional *financial expertise.*",
+          "art": "pair-finance"
         },
         {
           "t": "statement",
           "th": "both",
-          "text": "Someone needs *business advice.*\nSomeone has built and managed *businesses.*"
+          "text": "Someone needs *business advice.*\nSomeone has built and managed *businesses.*",
+          "art": "pair-business"
         },
         {
           "t": "statement",
           "th": "both",
-          "text": "The *need* exists.\nThe *expertise* exists."
+          "text": "The *need* exists.\nThe *expertise* exists.",
+          "art": "puzzle"
         },
         {
           "t": "statement",
           "th": "both",
-          "text": "What if the right people could *find each other?*"
+          "text": "What if the right people could *find each other?*",
+          "art": "pair-found"
         },
         {
           "t": "closing",
@@ -281,32 +299,38 @@
           "th": "both",
           "headline": "The world doesn't need *more noise.*\nIt needs *the right connections.*",
           "word": "NOISE?",
-          "photo": "A professional and a client in conversation, calm and focused. Waist up, cut out."
+          "photo": "A professional and a client in conversation, calm and focused. Waist up, cut out.",
+          "art": "noise"
         },
         {
           "t": "statement",
           "th": "both",
-          "text": "A person needs *career guidance.*\nA professional has the *experience to guide them.*"
+          "text": "A person needs *career guidance.*\nA professional has the *experience to guide them.*",
+          "art": "pair-career-2"
         },
         {
           "t": "statement",
           "th": "both",
-          "text": "A person needs *financial guidance.*\nA financial professional has *relevant expertise.*"
+          "text": "A person needs *financial guidance.*\nA financial professional has *relevant expertise.*",
+          "art": "pair-finance-2"
         },
         {
           "t": "statement",
           "th": "both",
-          "text": "A business owner needs *direction.*\nA business consultant has *practical experience.*"
+          "text": "A business owner needs *direction.*\nA business consultant has *practical experience.*",
+          "art": "pair-business-2"
         },
         {
           "t": "statement",
           "th": "both",
-          "text": "Different questions. Different professionals.\nOne *meaningful connection.*"
+          "text": "Different questions. Different professionals.\nOne *meaningful connection.*",
+          "art": "cards3"
         },
         {
           "t": "statement",
           "th": "both",
-          "text": "The right people should be *easier to find.*"
+          "text": "The right people should be *easier to find.*",
+          "art": "crowd-find"
         },
         {
           "t": "closing",
@@ -329,36 +353,42 @@
           "th": "consumer",
           "headline": "What if you could connect with *people who know?*",
           "word": "WHAT IF?",
-          "photo": "Relaxed person, phone in hand, curious smile. Waist up, cut out."
+          "photo": "Relaxed person, phone in hand, curious smile. Waist up, cut out.",
+          "art": "whatif"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "Some questions need *more than a search result.*"
+          "text": "Some questions need *more than a search result.*",
+          "art": "browser-q"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "Sometimes, you need someone with *real professional experience.*"
+          "text": "Sometimes, you need someone with *real professional experience.*",
+          "art": "expert-cert"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "Someone whose expertise *matches your needs.*"
+          "text": "Someone whose expertise *matches your needs.*",
+          "art": "target"
         },
         {
           "t": "step",
           "th": "consumer",
           "n": 1,
           "text": "Discover professionals.",
-          "sub": "Explore their profiles."
+          "sub": "Explore their profiles.",
+          "art": "discover"
         },
         {
           "t": "step",
           "th": "consumer",
           "n": 2,
           "text": "Book a consultation.",
-          "sub": "Get guidance directly from the right professional."
+          "sub": "Get guidance directly from the right professional.",
+          "art": "calendar"
         },
         {
           "t": "closing",
@@ -381,47 +411,55 @@
           "th": "expert",
           "headline": "Your knowledge *has value.*",
           "word": "VALUE",
-          "photo": "Confident expert, arms folded, warm smile. Waist up, cut out."
+          "photo": "Confident expert, arms folded, warm smile. Waist up, cut out.",
+          "art": "value"
         },
         {
           "t": "statement",
           "th": "expert",
-          "text": "Years of learning.\nYears of *professional experience.*"
+          "text": "Years of learning.\nYears of *professional experience.*",
+          "art": "books"
         },
         {
           "t": "statement",
           "th": "expert",
-          "text": "Make your expertise *discoverable.*"
+          "text": "Make your expertise *discoverable.*",
+          "art": "discoverable"
         },
         {
           "t": "step",
           "th": "expert",
           "n": 1,
-          "text": "Create your professional profile on {Wi}."
+          "text": "Create your professional profile on {Wi}.",
+          "art": "create-profile"
         },
         {
           "t": "step",
           "th": "expert",
           "n": 2,
-          "text": "Complete identity verification."
+          "text": "Complete identity verification.",
+          "art": "verify"
         },
         {
           "t": "step",
           "th": "expert",
           "n": 3,
-          "text": "Set your consultation fee."
+          "text": "Set your consultation fee.",
+          "art": "fee"
         },
         {
           "t": "step",
           "th": "expert",
           "n": 4,
-          "text": "Receive paid consultation bookings."
+          "text": "Receive paid consultation bookings.",
+          "art": "bookings"
         },
         {
           "t": "step",
           "th": "expert",
           "n": 5,
-          "text": "Manage your client interactions through Wi Expert Desk."
+          "text": "Manage your client interactions through Wi Expert Desk.",
+          "art": "dashboard"
         },
         {
           "t": "closing",
@@ -444,47 +482,55 @@
           "th": "both",
           "headline": "One platform. *Two sides.*\nOne *meaningful connection.*",
           "word": "SIDES?",
-          "photo": "A seeker and an expert, each smiling at their phone. Waist up, cut out."
+          "photo": "A seeker and an expert, each smiling at their phone. Waist up, cut out.",
+          "art": "sides"
         },
         {
           "t": "statement",
           "th": "consumer",
-          "text": "Someone needs *professional guidance.*"
+          "text": "Someone needs *professional guidance.*",
+          "art": "need-guidance"
         },
         {
           "t": "step",
           "th": "consumer",
           "n": 1,
-          "text": "They discover a relevant expert on {Wi}."
+          "text": "They discover a relevant expert on {Wi}.",
+          "art": "discover-2"
         },
         {
           "t": "step",
           "th": "consumer",
           "n": 2,
-          "text": "They explore the expert's professional profile."
+          "text": "They explore the expert's professional profile.",
+          "art": "profile-explore"
         },
         {
           "t": "step",
           "th": "consumer",
           "n": 3,
-          "text": "They book a consultation."
+          "text": "They book a consultation.",
+          "art": "calendar-2"
         },
         {
           "t": "step",
           "th": "expert",
           "n": 4,
-          "text": "The expert shares their knowledge and experience."
+          "text": "The expert shares their knowledge and experience.",
+          "art": "video-share"
         },
         {
           "t": "step",
           "th": "expert",
           "n": 5,
-          "text": "The expert receives payment for the consultation."
+          "text": "The expert receives payment for the consultation.",
+          "art": "payment"
         },
         {
           "t": "statement",
           "th": "both",
-          "text": "A meaningful connection begins with *the right expertise.*"
+          "text": "A meaningful connection begins with *the right expertise.*",
+          "art": "pair-heart"
         },
         {
           "t": "closing",
