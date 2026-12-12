@@ -1,0 +1,10 @@
+{
+  "name": "wi-experts-campaign",
+  "private": true,
+  "description": "Template renderer for the Wi Experts 14-day Instagram campaign",
+  "scripts": { "build": "node build.js" },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.1.0",
+    "qrcode": "^1.5.4"
+  }
+}

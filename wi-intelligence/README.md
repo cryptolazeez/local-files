@@ -75,6 +75,14 @@ Source ID = first 8 characters of the Claude artifact or doc ID.
 | `gtm/gtm-social-media-strategy-30-days.md` |
 | `gtm/pre-launch-week-1-who-do-you-ask.md` |
 
+### Wi Experts 14-day campaign
+
+| Path | Notes |
+|---|---|
+| `gtm/wi-experts-instagram-posting-plan.md` | Posting plan: rules, calendar, per-day captions, alt text, checklist |
+| `drafts/wi-experts-campaign/` | Template renderer: `campaign.json` (copy), `build.js` (PNGs), `sheets.js`, `build-doc.js` |
+| `exports/wi-experts-campaign/` | 60 PNGs (1080×1440) by day, `template-sheet.png`, `overview.png` |
+
 ## Opening the files
 
 - **`*.html` and `* (standalone).html`** open directly in a browser.

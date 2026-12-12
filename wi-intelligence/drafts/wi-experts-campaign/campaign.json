@@ -1,0 +1,201 @@
+{
+  "name": "Wi Experts — 14-Day Pre-Launch Content Campaign",
+  "theme": "The right people. For the right task.",
+  "links": {
+    "consumer": { "url": "https://getwi.app", "label": "Join the waitlist" },
+    "expert": { "url": "https://getwi.app", "label": "Join as an expert" }
+  },
+  "phases": {
+    "1": "Curiosity",
+    "2": "Pain points",
+    "3": "Possibility",
+    "4": "Wi reveal"
+  },
+  "days": [
+    {
+      "day": 1, "phase": 1, "audience": "consumer", "format": "Static poster",
+      "slides": [
+        {
+          "t": "poster", "th": "consumer",
+          "headline": "Every question has an answer.\nBut do you know *whom to ask?*",
+          "support": "Sometimes, finding the right person matters more than finding another answer."
+        }
+      ],
+      "caption": "We search Google. We watch videos. We read opinions.\n\nBut when a question really matters, information alone may not be enough.\n\nYou need someone who understands the subject, has real experience, and can guide you in the right direction.\n\nWhat if finding that person became easier?\n\nSomething meaningful is coming.",
+      "cta": "Join the Waitlist."
+    },
+    {
+      "day": 2, "phase": 1, "audience": "expert", "format": "Static poster",
+      "slides": [
+        {
+          "t": "poster", "th": "expert",
+          "headline": "How many people know\n*what you really know?*",
+          "support": "Years of knowledge. Real experience. Expertise worth sharing."
+        }
+      ],
+      "caption": "Your expertise wasn't built overnight.\n\nIt took years of learning, professional experience, difficult decisions, and problems solved.\n\nBut how many people outside your existing network know what you can actually help them with?\n\nYour knowledge could reach people who are actively looking for it.\n\nA new opportunity for professionals is coming.",
+      "cta": "Join as an Expert."
+    },
+    {
+      "day": 3, "phase": 1, "audience": "consumer", "format": "Carousel · 7 slides",
+      "slides": [
+        { "t": "cover", "th": "consumer", "headline": "Everyone has an opinion.\n*But who has the right expertise?*" },
+        { "t": "statement", "th": "consumer", "text": "Thinking about *changing your career?*" },
+        { "t": "statement", "th": "consumer", "text": "Searching online for *financial guidance?*" },
+        { "t": "statement", "th": "consumer", "text": "Getting *different answers* from different people?" },
+        { "t": "statement", "th": "consumer", "text": "Not sure *whose advice* you can trust?" },
+        { "t": "statement", "th": "consumer", "text": "Sometimes, you don't need another opinion.", "sub": "You need someone with *relevant professional experience.*" },
+        { "t": "closing", "th": "consumer", "headline": "The right guidance can start with *the right person.*" }
+      ],
+      "caption": "There is no shortage of opinions online.\n\nBut when it comes to important decisions, the person guiding you matters.\n\nWhether it's your career, finances, business, or another important area of life, finding someone with relevant expertise can make a difference.\n\nWe're working on a better way to discover the right professionals.",
+      "cta": "Join the Waitlist."
+    },
+    {
+      "day": 4, "phase": 1, "audience": "expert", "format": "Static poster",
+      "slides": [
+        {
+          "t": "poster", "th": "expert",
+          "headline": "People already seek your expertise.\n*Why should it stop there?*",
+          "support": "Your professional knowledge deserves a wider reach."
+        }
+      ],
+      "caption": "People come to you because of what you know.\n\nYour experience, your skills, and the perspective you've developed over the years have value.\n\nBut your reach shouldn't be limited to the people who already know you.\n\nImagine making your expertise discoverable to people who are actively looking for professional guidance.\n\nThat's the opportunity we're building towards.",
+      "cta": "Join as an Expert."
+    },
+    {
+      "day": 5, "phase": 2, "audience": "consumer", "format": "Carousel · 7 slides",
+      "slides": [
+        { "t": "cover", "th": "consumer", "headline": "The real problem isn't always *the question.*" },
+        { "t": "statement", "th": "consumer", "text": "You have an important *decision to make.*" },
+        { "t": "statement", "th": "consumer", "text": "You *search online* for answers." },
+        { "t": "statement", "th": "consumer", "text": "Too much information. *Too many opinions.*" },
+        { "t": "statement", "th": "consumer", "text": "Different people. *Different advice.*" },
+        { "t": "statement", "th": "consumer", "text": "But who *understands your situation?*" },
+        { "t": "closing", "th": "consumer", "headline": "Sometimes, you need more than information.", "sub": "You need *the right professional.*" }
+      ],
+      "caption": "Finding information is easy.\n\nFinding someone with the right expertise for your situation can be much harder.\n\nA search result cannot always understand your circumstances or provide the personal context you need.\n\nThat's why access to the right professional matters.\n\nWe're building something to make that connection easier.",
+      "cta": "Join the Waitlist."
+    },
+    {
+      "day": 6, "phase": 2, "audience": "expert", "format": "Static poster",
+      "slides": [
+        {
+          "t": "poster", "th": "expert",
+          "headline": "Being good at what you do is one thing.\n*Reaching the right people is another.*",
+          "support": "Let people looking for your expertise discover you."
+        }
+      ],
+      "caption": "You're experienced in your field.\n\nYou have knowledge to share and the ability to help people make better-informed decisions.\n\nBut reaching the right audience often depends on referrals, existing clients, and personal connections.\n\nWhat if people looking for your professional expertise could discover you through one platform?\n\nWi is creating a new way for professionals to connect with people who need their knowledge.",
+      "cta": "Join as an Expert."
+    },
+    {
+      "day": 7, "phase": 2, "audience": "both", "format": "Carousel · 7 slides",
+      "slides": [
+        { "t": "split", "top": "One person has *a question.*", "bottom": "Another person has *the experience.*" },
+        { "t": "split", "top": "Someone needs *career guidance.*", "bottom": "Someone has years of *career experience.*" },
+        { "t": "split", "top": "Someone needs *financial guidance.*", "bottom": "Someone has professional *financial expertise.*" },
+        { "t": "split", "top": "Someone needs *business advice.*", "bottom": "Someone has built and managed *businesses.*" },
+        { "t": "split", "top": "The *need* exists.", "bottom": "The *expertise* exists." },
+        { "t": "split", "top": "What if the right people", "bottom": "could *find each other?*" },
+        { "t": "split", "top": "That's the connection", "bottom": "*we're building.*", "ctas": true }
+      ],
+      "caption": "Every day, people look for guidance.\n\nAnd every day, professionals have the knowledge and experience to help.\n\nThe challenge is bringing the right people together.\n\nWi is being built to connect people seeking expertise with professionals who provide it.",
+      "cta": "Consumers: Join the Waitlist. Professionals: Join as an Expert."
+    },
+    {
+      "day": 8, "phase": 3, "audience": "consumer", "format": "Static poster",
+      "slides": [
+        {
+          "t": "poster", "th": "consumer",
+          "headline": "Imagine finding the right person\n*for the question that matters.*",
+          "support": "Not another random opinion. A professional with relevant expertise."
+        }
+      ],
+      "caption": "Imagine having a place where you can discover professionals based on the expertise you need.\n\nExplore their professional profiles.\n\nUnderstand their experience.\n\nFind someone relevant to your question and book a consultation.\n\nBecause sometimes, the most valuable next step is speaking to the right person.\n\nThat possibility is coming with Wi.",
+      "cta": "Join the Waitlist."
+    },
+    {
+      "day": 9, "phase": 3, "audience": "expert", "format": "Static poster",
+      "slides": [
+        {
+          "t": "poster", "th": "expert",
+          "headline": "Your expertise shouldn't be\n*limited to your contact list.*",
+          "support": "Make your professional knowledge discoverable."
+        }
+      ],
+      "caption": "Your knowledge has been built through education, experience, and real professional work.\n\nThere are people who may need exactly what you know.\n\nWi is creating a platform where professionals can build their profiles, showcase their expertise, set consultation fees, and receive paid consultation bookings.\n\nMake your expertise easier to discover.",
+      "cta": "Join as an Expert."
+    },
+    {
+      "day": 10, "phase": 3, "audience": "both", "format": "Carousel · 7 slides",
+      "slides": [
+        { "t": "split", "top": "The world doesn't need *more noise.*", "bottom": "It needs *the right connections.*" },
+        { "t": "split", "top": "A person needs *career guidance.*", "bottom": "A professional has the *experience to guide them.*" },
+        { "t": "split", "top": "A person needs *financial guidance.*", "bottom": "A financial professional has *relevant expertise.*" },
+        { "t": "split", "top": "A business owner needs *direction.*", "bottom": "A business consultant has *practical experience.*" },
+        { "t": "split", "top": "Different questions. Different professionals.", "bottom": "One *meaningful connection.*" },
+        { "t": "split", "top": "The right people", "bottom": "should be *easier to find.*" },
+        { "t": "split", "top": "{Wi} is bringing", "bottom": "*expertise and need* together.", "ctas": true }
+      ],
+      "caption": "People have questions.\n\nProfessionals have knowledge.\n\nThe opportunity is to connect them in a meaningful way.\n\nWi is designed to help people discover professionals and book consultations, while giving experts a way to make their knowledge accessible.",
+      "cta": "Consumers: Join the Waitlist. Professionals: Join as an Expert."
+    },
+    {
+      "day": 11, "phase": 4, "audience": "consumer", "format": "Carousel · 7 slides",
+      "slides": [
+        { "t": "cover", "th": "consumer", "headline": "What if you could connect with *people who know?*" },
+        { "t": "statement", "th": "consumer", "text": "Some questions need *more than a search result.*" },
+        { "t": "statement", "th": "consumer", "text": "Sometimes, you need someone with *real professional experience.*" },
+        { "t": "statement", "th": "consumer", "text": "Someone whose expertise *matches your needs.*" },
+        { "t": "step", "th": "consumer", "n": 1, "text": "Discover professionals.", "sub": "Explore their profiles." },
+        { "t": "step", "th": "consumer", "n": 2, "text": "Book a consultation.", "sub": "Get guidance directly from the right professional." },
+        { "t": "closing", "th": "consumer", "headline": "Meet {Wi}.", "sub": "The right people. *For the right task.*" }
+      ],
+      "caption": "Introducing Wi — a platform designed to connect you with professionals who have the expertise you're looking for.\n\nDiscover professionals, explore their profiles, and book paid consultations when you need professional guidance.\n\nBecause the right question deserves the right person.",
+      "cta": "Join the Waitlist."
+    },
+    {
+      "day": 12, "phase": 4, "audience": "expert", "format": "Carousel · 9 slides",
+      "slides": [
+        { "t": "cover", "th": "expert", "headline": "Your knowledge *has value.*" },
+        { "t": "statement", "th": "expert", "text": "Years of learning.\nYears of *professional experience.*" },
+        { "t": "statement", "th": "expert", "text": "Make your expertise *discoverable.*" },
+        { "t": "step", "th": "expert", "n": 1, "text": "Create your professional profile on {Wi}." },
+        { "t": "step", "th": "expert", "n": 2, "text": "Complete identity verification." },
+        { "t": "step", "th": "expert", "n": 3, "text": "Set your consultation fee." },
+        { "t": "step", "th": "expert", "n": 4, "text": "Receive paid consultation bookings." },
+        { "t": "step", "th": "expert", "n": 5, "text": "Manage your client interactions through Wi Expert Desk." },
+        { "t": "closing", "th": "expert", "headline": "Your expertise. Your professional profile. *Your opportunity.*", "sub": "Become a Wi Expert." }
+      ],
+      "caption": "Your professional experience can help someone make a more informed decision.\n\nWi gives professionals a platform to:\n\n- Create a professional profile.\n- Complete identity verification.\n- Showcase their expertise.\n- Set their consultation fees.\n- Receive paid consultation bookings.\n- Manage client interactions through Wi Expert Desk.\n\nMake your knowledge accessible to people looking for it.",
+      "cta": "Join as an Expert."
+    },
+    {
+      "day": 13, "phase": 4, "audience": "both", "format": "Carousel · 9 slides",
+      "slides": [
+        { "t": "split", "top": "One platform. *Two sides.*", "bottom": "One *meaningful connection.*" },
+        { "t": "statement", "th": "consumer", "text": "Someone needs *professional guidance.*" },
+        { "t": "step", "th": "consumer", "n": 1, "text": "They discover a relevant expert on {Wi}." },
+        { "t": "step", "th": "consumer", "n": 2, "text": "They explore the expert's professional profile." },
+        { "t": "step", "th": "consumer", "n": 3, "text": "They book a consultation." },
+        { "t": "step", "th": "expert", "n": 4, "text": "The expert shares their knowledge and experience." },
+        { "t": "step", "th": "expert", "n": 5, "text": "The expert receives payment for the consultation." },
+        { "t": "split", "top": "A meaningful connection", "bottom": "begins with *the right expertise.*" },
+        { "t": "split", "top": "{Wi} — connecting", "bottom": "*expertise with need.*", "ctas": true }
+      ],
+      "caption": "Wi brings two sides together.\n\nFor people: discover professionals and book consultations when you need expertise.\n\nFor professionals: create your profile, set your consultation fees, and receive paid consultation bookings.\n\nOne platform. A shared purpose.",
+      "cta": "Consumers: Join the Waitlist. Professionals: Join as an Expert."
+    },
+    {
+      "day": 14, "phase": 4, "audience": "both", "format": "Launch poster",
+      "slides": [
+        {
+          "t": "split", "top": "The right people.", "bottom": "*For the right task.*", "ctas": true, "launch": true,
+          "support": "Meet {Wi} — connecting people with professional expertise."
+        }
+      ],
+      "caption": "The questions are real.\n\nThe need for professional guidance is real.\n\nAnd the expertise already exists.\n\nWi is bringing these two sides together.\n\nA platform where people can discover professionals and book consultations — and where experts can showcase their knowledge and receive paid consultation bookings.\n\nWhether you're looking for expertise or ready to share yours, there's a place for you on Wi.\n\nFor consumers: Join the Waitlist.\nFor professionals: Join as an Expert.\n\nWI\nThe right people. For the right task.",
+      "cta": "Consumers: Join the Waitlist. Professionals: Join as an Expert."
+    }
+  ]
+}
