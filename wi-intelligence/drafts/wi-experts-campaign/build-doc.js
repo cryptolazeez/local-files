@@ -1,20 +1,45 @@
-// Generates the Instagram posting plan (markdown) from campaign.json.
+// Generates the Instagram posting plan as one self-contained HTML file from campaign.json
+// and the rendered slides in exports/wi-experts-campaign/.
 //   node build-doc.js
 const fs = require('fs');
 const path = require('path');
-const c = JSON.parse(fs.readFileSync(path.join(__dirname, 'campaign.json'), 'utf8'));
-const OUT = path.resolve(__dirname, '../../gtm/wi-experts-instagram-posting-plan.md');
+const { execFileSync } = require('child_process');
+
+const ROOT = __dirname;
+const c = JSON.parse(fs.readFileSync(path.join(ROOT, 'campaign.json'), 'utf8'));
+const EXPORTS = path.resolve(ROOT, '../../exports/wi-experts-campaign');
+const OUT = path.resolve(ROOT, '../../gtm/wi-experts-instagram-posting-plan.html');
 const pad = (n) => String(n).padStart(2, '0');
-const plain = (s) => s.replace(/\{Wi\}/g, 'Wi').replace(/\*/g, '').replace(/\n/g, ' / ');
-const AUD = { consumer: 'Seeker', expert: 'Expert', both: 'Both' };
-const CTA_SHORT = { consumer: 'Join the waitlist', expert: 'Join as an expert', both: 'Both CTAs' };
-const TPL = { poster: 'Poster', cover: 'Cover', statement: 'Statement', step: 'Step', closing: 'Closing (QR)', split: 'Split', 'split+': 'Split + CTAs' };
-const tplName = (s) => (s.t === 'split' && s.ctas ? TPL['split+'] : TPL[s.t]);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const plain = (s) => s.replace(/\{Wi\}/g, 'Wi').replace(/\*/g, '').replace(/\n/g, ' ');
+const GROUNDS = ['Green', 'Blue', 'Paper'];
+const groundOf = (d) => GROUNDS[(d - 1) % 3];
+const HEX = { Green: '#7CD256', Blue: '#2778E1', Paper: '#F6F4EF' };
+const AUD = { consumer: 'Seeker', expert: 'Expert', both: 'Both sides' };
+const CTA = { consumer: 'Join the waitlist', expert: 'Join as an expert', both: 'Both CTAs' };
+const TPL = { poster: 'Poster', cover: 'Cover', statement: 'Statement', step: 'Step', closing: 'Closing (QR)', split: 'Split', splitc: 'Split + CTAs' };
+const tplName = (s) => (s.t === 'split' && s.ctas ? TPL.splitc : TPL[s.t]);
 const HASH = {
   consumer: '#ExpertAdvice #AskAnExpert #CareerGuidance #ProfessionalGuidance #FindAnExpert',
   expert: '#BecomeAnExpert #ShareYourExpertise #ExpertConsulting #ProfessionalServices #Consultants',
   both: '#ExpertAdvice #BecomeAnExpert #ProfessionalGuidance #ShareYourExpertise #Consulting',
 };
+
+// thumbnails (JPEG, 540 wide) so the page is one portable file
+const thumbDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'wi-thumbs-'));
+execFileSync('python3', ['-I', '-c', `
+import sys,glob,os
+from PIL import Image
+src,dst=sys.argv[1],sys.argv[2]
+for f in glob.glob(src+'/day-*/slide-*.png'):
+    im=Image.open(f).convert('RGB'); w=540; h=round(im.height*w/im.width)
+    name=os.path.basename(os.path.dirname(f))+'_'+os.path.basename(f)[:-4]+'.jpg'
+    im.resize((w,h),Image.LANCZOS).save(os.path.join(dst,name),quality=82)
+lg=Image.open(sys.argv[3]).convert('RGBA'); lg.thumbnail((200,200)); lg.save(os.path.join(dst,'logo.png'))
+`, EXPORTS, thumbDir, path.join(ROOT, 'assets/wi-logo-3d.png')]);
+const jpg = (day, n) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(thumbDir, `day-${pad(day)}_slide-${pad(n)}.jpg`)).toString('base64');
+const LOGO = 'data:image/png;base64,' + fs.readFileSync(path.join(thumbDir, 'logo.png')).toString('base64');
+const FONT = 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'assets/bricolage-grotesque-opsz.woff2')).toString('base64');
 
 function slideText(s) {
   if (s.t === 'poster') return [s.headline, s.support];
@@ -26,184 +51,226 @@ function slideText(s) {
   return [];
 }
 const slideLine = (s) => slideText(s).filter(Boolean).map(plain).join(' / ');
-const sideOf = (s, d) => (s.t === 'split' ? 'both' : s.th || d.audience);
 function alt(s, d) {
-  const side = sideOf(s, d);
-  const look = side === 'consumer' ? 'light paper background, dark navy text' : side === 'expert' ? 'dark navy background, white text' : 'split design, light top half and dark navy bottom half with the Wi logo on the seam';
+  const g = groundOf(d.day);
+  const look = s.t === 'poster' || s.t === 'cover'
+    ? `${g.toLowerCase()} background, giant word "${s.word || ''}" behind an arched photo of a person`
+    : s.t === 'split' ? `split design, light top half and ${g.toLowerCase()} bottom half with the Wi logo on the seam`
+      : 'light paper background, dark navy text';
   return `Wi Instagram ${tplName(s).toLowerCase()} slide, ${look}. Text: ${slideLine(s)}`;
 }
 
-const L = [];
-const w = (s = '') => L.push(s);
-
-w(`# ${c.name}: Instagram posting plan`);
-w();
-w('Dec 12, 2026 · Draft for review');
-w();
-w(`Theme: **${c.theme}** Flow: Curiosity → Pain points → Possibility → Wi reveal. Format: static posters and carousels only.`);
-w();
-w('This plan is generated from `drafts/wi-experts-campaign/campaign.json`, the same file that renders the images. Edit the copy there, then re-run the two build scripts (see section 3) so the doc and the PNGs stay in step.');
-w();
-w('Finished artwork is in `exports/wi-experts-campaign/`: one folder per day (`day-03/slide-01.png` …), plus `template-sheet.png` and `overview.png`.');
-w();
-
-// ---- 1 at a glance
-w('## 1. Campaign at a glance');
-w();
 const posters = c.days.filter((d) => d.slides.length === 1).length;
-const slides = c.days.reduce((n, d) => n + d.slides.length, 0);
-w(`- 14 days, 1 post a day: ${posters} single posters and ${14 - posters} carousels, ${slides} images in total.`);
-w('- Seeker posts (Days 1, 3, 5, 8, 11) use the **Paper** look. Expert posts (Days 2, 4, 6, 9, 12) use the **Navy** look. Two-sided posts (Days 7, 10, 13, 14) use the **Split** look: need on Paper above, expertise on Navy below.');
-w('- Seekers and experts alternate through Phases 1 to 3. Phase 4 opens with the seeker reveal (Day 11), then the expert reveal (Day 12), then both sides together (Days 13 and 14).');
-w();
-w('| Phase | Days | Goal |');
-w('| --- | --- | --- |');
-w('| 1 · Curiosity | 1 to 4 | Make each side notice the gap. No product yet. |');
-w('| 2 · Pain points | 5 to 7 | Name the problem on each side, then show it is one problem. |');
-w('| 3 · Possibility | 8 to 10 | Picture the fix. First hints of profiles, fees and bookings. |');
-w('| 4 · Wi reveal | 11 to 14 | Name Wi, show how it works, ask for the sign-up. |');
-w();
+const slideCount = c.days.reduce((n, d) => n + d.slides.length, 0);
 
-// ---- 2 posting rules
-w('## 2. Posting rules');
-w();
-w('**CTAs**');
-w();
-w('| Audience | CTA on image and in caption | Use on |');
-w('| --- | --- | --- |');
-w('| Seeker | Join the waitlist | Seeker posters and carousels |');
-w('| Expert | Join as an expert | Expert posters and carousels |');
-w('| Both | Both CTAs, shown as two separate buttons | Days 7, 10, 13 (last slide) and 14 |');
-w();
-w('**Caption format**');
-w();
-w('1. Caption text exactly as in each day card below (line breaks kept).');
-w('2. Blank line, then the CTA line for that day.');
-w('3. Blank line, then the hashtags for that audience (section 2, "Hashtags").');
-w('4. Keep the first two lines strong: Instagram cuts the caption after about two lines in the feed.');
-w();
-w('**Links**');
-w();
-w('- Put the live link in the profile bio. Every image says "or tap the link in bio".');
-w('- The QR codes on closing slides and posters point to `https://getwi.app` for both audiences. Set the expert URL in `campaign.json` (`links.expert.url`) once the expert registration page exists, then re-render. Do not publish placeholder links as live registration links.');
-w();
-w('**Hashtags** (suggested, edit before use; add the brand tag once the handle is final)');
-w();
-w(`- Seeker: ${HASH.consumer}`);
-w(`- Expert: ${HASH.expert}`);
-w(`- Both: ${HASH.both}`);
-w();
-w('**Alt text.** One line per slide is generated in each day card. Paste it into Instagram\'s "Alt text" field (Advanced settings) for every slide.');
-w();
-w('**Rhythm**');
-w();
-w('- Same time every day. Pick the slot once and keep it, so the grid and the audience learn it.');
-w('- Within 30 minutes of posting: reply to every comment, share the post to Stories with the "Add link" sticker if available.');
-w('- Do not reuse the friend-circle messaging from the Better You series in Wi Experts content.');
-w();
+const tiles = [
+  ['Poster', 'Green · Blue · Paper', 'Single post. Big word behind an arched photo, white band with line, status and QR.', 'Days 1, 2, 4, 6, 8, 9', [1, 1], [2, 1], [6, 1]],
+  ['Cover', 'Green · Blue · Paper', 'Carousel slide 1. Hook title, big word, arched photo, Swipe pill. Logo in a white corner tab on Green and Blue.', 'Days 3, 5, 11, 12', [3, 1], [5, 1]],
+  ['Statement', 'Paper', 'One idea per slide, optional sub line, progress bars and pager.', 'Days 3, 5, 11, 12, 13', [3, 2], [3, 6]],
+  ['Step', 'Paper', 'Big numeral plus one action, for how-it-works sequences.', 'Days 11, 12, 13', [12, 4], [11, 5]],
+  ['Closing (QR)', 'Paper', 'Last slide of a single-side carousel. Headline, QR card, CTA, green pill.', 'Days 3, 5, 11, 12', [3, 7], [12, 9]],
+  ['Split', 'Paper above, day ground below', 'Two-sided slides. Need on top, expertise below, Wi chip on the seam.', 'Days 7, 10, 13', [7, 2], [10, 2]],
+  ['Split + CTAs', 'Paper above, day ground below', 'Last slide of two-sided posts and the Day 14 launch poster. Two buttons.', 'Days 7, 10, 13, 14', [7, 7], [14, 1]],
+];
 
-// ---- 3 design system
-w('## 3. Design system and templates');
-w();
-w('Matches the two live QR posters (Share & Earn on Navy, Better You on Paper) and Instagram Brand Book v1.3.');
-w();
-w('| Token | Value | Use |');
-w('| --- | --- | --- |');
-w('| Navy | #13304E | Expert ground, seeker text |');
-w('| Paper | #F7F8F3 | Seeker ground |');
-w('| Wi Blue | #2778E1 | Accent on Paper, the W of the logo |');
-w('| Lime | #8DC41E | Accent on Navy, final full stops, CTA buttons |');
-w('| Slate | #5B6B7C (Paper) / #9FB0C3 (Navy) | Eyebrows, support lines, pagers |');
-w('| White | #FFFFFF | CTA band, QR cards |');
-w();
-w('- Font: **Bricolage Grotesque**. Headlines 800 weight, tracking −0.045em, line height 1.0. Support lines 600 weight.');
-w('- Size: **1080 × 1440 px (3:4)**, the same as the two reference posters. Re-render at 1080 × 1350 (4:5) with `H=1350`.');
-w('- Logo: the 3D Wi mark, top-right on single-side slides. On split slides it sits in a white circle on the seam.');
-w('- Accent: one accent phrase per headline (Blue on Paper, Lime on Navy). The final full stop is always Lime.');
-w('- Every post carries an eyebrow `DAY NN · FIND AN EXPERT / FOR EXPERTS / TWO SIDES` and the line "Coming soon. Stay tuned."');
-w();
-w('| Template | Used for | Days |');
-w('| --- | --- | --- |');
-w('| Poster | Single post. Headline, support line, white CTA band with QR. | 1, 2, 4, 6, 8, 9 |');
-w('| Cover | Carousel slide 1. Big headline, progress bars, Swipe pill. | 3, 5, 11, 12 |');
-w('| Statement | One idea per slide, optional sub line. | 3, 5, 11, 12, 13 |');
-w('| Step | Big numeral plus one action, for how-it-works sequences. | 11, 12, 13 |');
-w('| Closing (QR) | Last slide of a single-side carousel. Headline, QR card, CTA. | 3, 5, 11, 12 |');
-w('| Split | Two-sided slides. Need on Paper, expertise on Navy. | 7, 10, 13, 14 |');
-w('| Split + CTAs | Last slide of two-sided posts. Two buttons. | 7, 10, 13, 14 |');
-w();
-w('See `exports/wi-experts-campaign/template-sheet.png` for one sample of each.');
-w();
-w('**Rebuild**');
-w();
-w('```bash');
-w('cd wi-intelligence/drafts/wi-experts-campaign');
-w('npm install');
-w('node build.js        # all PNGs   (ONLY=3,12 for some days, H=1350 for 4:5)');
-w('node sheets.js       # template-sheet.png and overview.png');
-w('node build-doc.js    # this document');
-w('```');
-w();
-w('Headlines in `campaign.json` use `*accent*`, `{Wi}` for the inline logo, and `\\n` for line breaks. Text auto-shrinks to fit; the build prints `OVERFLOW` if anything still does not fit.');
-w();
+const dayCards = c.days.map((d) => {
+  const g = groundOf(d.day);
+  const hero = d.slides[0];
+  const full = `${d.caption}\n\n${d.cta}\n\n${HASH[d.audience]}`;
+  const slides = d.slides.map((s, i) => `
+      <figure><a href="../exports/wi-experts-campaign/day-${pad(d.day)}/slide-${pad(i + 1)}.png" target="_blank" rel="noopener"><img loading="lazy" src="${jpg(d.day, i + 1)}" alt="${esc(alt(s, d))}"></a>
+      <figcaption><b>${pad(i + 1)}</b> ${tplName(s)}</figcaption></figure>`).join('');
+  const rows = d.slides.map((s, i) => `<tr><td>${pad(i + 1)}</td><td>${tplName(s)}</td><td>${esc(slideLine(s))}</td><td class="alt">${esc(alt(s, d))}</td></tr>`).join('');
+  const heroNote = hero.word ? `<p class="meta"><b>Big word:</b> ${esc(hero.word)} <span class="sep">·</span> <b>Photo brief (suggested):</b> ${esc(hero.photo)} <span class="sep">·</span> drop a cut-out PNG at <code>drafts/wi-experts-campaign/assets/photos/day-${pad(d.day)}.png</code> and rebuild.</p>` : '';
+  return `
+  <article class="day" id="day-${pad(d.day)}" data-day="${d.day}">
+    <header class="dayhead">
+      <div class="num">${pad(d.day)}</div>
+      <div><h3>${esc(plain(hero.headline || hero.text || `${hero.top} ${hero.bottom}`))}</h3>
+      <p class="tags"><span class="tag g-${g}">${g} ground</span><span class="tag">${AUD[d.audience]}</span><span class="tag">${esc(d.format)}</span><span class="tag">${c.phases[d.phase]}</span><span class="tag">${CTA[d.audience]}</span></p></div>
+      <select class="status" aria-label="Status for day ${d.day}"><option>Draft</option><option>Ready</option><option>Scheduled</option><option>Posted</option></select>
+    </header>
+    <div class="strip">${slides}</div>
+    ${heroNote}
+    <div class="cap">
+      <div class="caphead"><h4>Caption</h4><button class="copy" data-copy="${esc(full)}">Copy caption + CTA + hashtags</button></div>
+      <pre>${esc(d.caption)}</pre>
+      <p class="meta"><b>CTA line:</b> ${esc(d.cta)}</p>
+      <p class="meta"><b>Hashtags:</b> ${HASH[d.audience]}</p>
+    </div>
+    <details><summary>Slide text and alt text (${d.slides.length})</summary>
+      <table class="slides"><thead><tr><th>#</th><th>Template</th><th>On the image</th><th>Alt text</th></tr></thead><tbody>${rows}</tbody></table>
+    </details>
+  </article>`;
+}).join('\n');
 
-// ---- 4 calendar
-w('## 4. Calendar');
-w();
-w('| Day | Date | Time | Phase | Side | Format | Hook | CTA | Status |');
-w('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
-for (const d of c.days) {
-  const first = d.slides[0];
-  const hook = first.t === 'split' ? `${plain(first.top)} ${plain(first.bottom)}` : plain(first.headline || first.text);
-  w(`| ${pad(d.day)} | | | ${c.phases[d.phase]} | ${AUD[d.audience]} | ${d.format} | ${hook.replace(/ \/ /g, ' ')} | ${CTA_SHORT[d.audience]} | ☐ |`);
-}
-w();
+const calendar = c.days.map((d) => {
+  const f = d.slides[0];
+  const hook = f.t === 'split' ? `${plain(f.top)} ${plain(f.bottom)}` : plain(f.headline || f.text);
+  const g = groundOf(d.day);
+  return `<tr><td><a href="#day-${pad(d.day)}">${pad(d.day)}</a></td><td><input type="date" aria-label="Date day ${d.day}"></td><td><input type="time" aria-label="Time day ${d.day}"></td><td>${c.phases[d.phase]}</td><td>${AUD[d.audience]}</td><td><span class="dotg" style="background:${HEX[g]}"></span>${g}</td><td>${esc(d.format)}</td><td>${esc(hook)}</td><td>${CTA[d.audience]}</td></tr>`;
+}).join('');
 
-// ---- 5 day cards
-w('## 5. Day-by-day');
-w();
-for (const d of c.days) {
-  w(`### Day ${pad(d.day)} · ${AUD[d.audience]} · ${d.format}`);
-  w();
-  w(`Phase ${d.phase}, ${c.phases[d.phase]}. Files: \`exports/wi-experts-campaign/day-${pad(d.day)}/\``);
-  w();
-  w('| Slide | Template | On the image | Alt text |');
-  w('| --- | --- | --- | --- |');
-  d.slides.forEach((s, i) => w(`| ${pad(i + 1)} | ${tplName(s)} | ${slideLine(s).replace(/\|/g, '/')} | ${alt(s, d).replace(/\|/g, '/')} |`));
-  w();
-  w('**Caption**');
-  w();
-  w(d.caption.split('\n').map((l) => (l ? '> ' + l : '>')).join('\n'));
-  w();
-  w(`**CTA line:** ${d.cta}`);
-  w();
-  w(`**Hashtags:** ${HASH[d.audience]}`);
-  w();
-}
+const rotation = c.days.map((d) => `<a href="#day-${pad(d.day)}" class="rot" style="background:${HEX[groundOf(d.day)]};color:${groundOf(d.day) === 'Blue' ? '#fff' : '#0B1828'}">${pad(d.day)}</a>`).join('');
 
-// ---- 6 checklist
-w('## 6. Pre-publish checklist');
-w();
-w('- ☐ Images exported at 1080 wide, PNG, in slide order. Cover first.');
-w('- ☐ Text on every slide readable on a phone at arm\'s length.');
-w('- ☐ Caption pasted with CTA line and hashtags. First two lines checked.');
-w('- ☐ Alt text added to every slide.');
-w('- ☐ Bio link is live and opens the right page (waitlist for seekers, expert page for experts).');
-w('- ☐ QR code scanned from the final image on a phone.');
-w('- ☐ Right side tagged correctly: Paper for seekers, Navy for experts, Split for both.');
-w('- ☐ Status in the calendar updated.');
-w();
+const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(c.name)}: Instagram posting plan</title>
+<style>
+@font-face{font-family:'Bricolage';src:url(${FONT}) format('woff2');font-weight:200 800}
+:root{--ink:#0B1828;--paper:#F6F4EF;--blue:#2778E1;--green:#7CD256;--slate:#4A5562;--stone:#E6E3DB}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 'Bricolage',system-ui,sans-serif}
+a{color:var(--blue)}
+header.site{background:var(--blue);color:#fff;padding:56px 24px 48px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.site .wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+header.site img{width:96px;height:auto;background:#fff;border-radius:28px;padding:14px}
+header.site h1{margin:0;font-size:clamp(32px,5vw,56px);line-height:1;letter-spacing:-.035em;font-weight:800}
+header.site p{margin:10px 0 0;font-size:19px;opacity:.9}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--stone)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 24px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px}
+nav a:hover{background:var(--paper)}
+section{padding:56px 0 8px}
+h2{font-size:34px;letter-spacing:-.03em;line-height:1.05;margin:0 0 8px;font-weight:800}
+h2+p.lead{margin:0 0 24px;color:var(--slate);max-width:760px}
+h3{font-size:24px;letter-spacing:-.02em;line-height:1.15;margin:0;font-weight:800}
+h4{margin:0;font-size:18px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 24px}
+.stat{background:#fff;border:1px solid var(--stone);border-radius:22px;padding:16px 22px}
+.stat b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1}
+.stat span{color:var(--slate);font-size:14px}
+.card{background:#fff;border:1px solid var(--stone);border-radius:28px;padding:24px 28px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--stone);vertical-align:top}
+th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--stone);border-radius:24px}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw div{width:150px;border-radius:20px;overflow:hidden;border:1px solid var(--stone);background:#fff;font-size:14px}
+.sw i{display:block;height:64px}.sw span{display:block;padding:8px 12px}.sw b{display:block}
+.rotrow{display:flex;gap:6px;flex-wrap:wrap}.rot{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;text-decoration:none;border:1px solid rgba(11,24,40,.12)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.tile{background:#fff;border:1px solid var(--stone);border-radius:28px;padding:18px}
+.tile .imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+.tile img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 10px 24px -14px rgba(11,24,40,.5)}
+.tile h3{font-size:20px}.tile p{margin:6px 0 0;color:var(--slate);font-size:15px}.tile .days{font-weight:700;color:var(--ink)!important}
+.dotg{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;border:1px solid rgba(11,24,40,.2)}
+input[type=date],input[type=time]{font:inherit;font-size:14px;border:1px solid var(--stone);border-radius:10px;padding:4px 8px;background:#fff}
+.day{background:#fff;border:1px solid var(--stone);border-radius:32px;padding:26px 28px;margin:0 0 22px}
+.dayhead{display:flex;gap:18px;align-items:flex-start}
+.dayhead>div:nth-child(2){flex:1;min-width:0}
+.num{font-size:64px;font-weight:800;letter-spacing:-.06em;line-height:.85;color:var(--blue)}
+.tags{margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--stone)}
+.tag.g-Green{background:var(--green);border-color:transparent}.tag.g-Blue{background:var(--blue);color:#fff;border-color:transparent}
+.status{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--stone);border-radius:999px;padding:6px 12px;background:#fff}
+.strip{display:flex;gap:14px;overflow-x:auto;padding:20px 2px 14px}
+.strip figure{margin:0;flex:none;width:210px}
+.strip img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 12px 26px -14px rgba(11,24,40,.55)}
+.strip figcaption{font-size:13px;color:var(--slate);margin-top:8px}.strip figcaption b{color:var(--ink);margin-right:4px}
+.cap{background:var(--paper);border-radius:22px;padding:18px 22px;margin-top:6px}
+.caphead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+pre{white-space:pre-wrap;font:inherit;margin:10px 0 0}
+.meta{margin:10px 0 0;color:var(--slate);font-size:15px}.meta b{color:var(--ink)}.sep{opacity:.4}
+code{background:var(--paper);padding:1px 6px;border-radius:6px;font-size:14px}
+button.copy{font:inherit;font-weight:700;font-size:14px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
+button.copy.ok{background:var(--green);color:var(--ink)}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700}
+table.slides td.alt{color:var(--slate);font-size:14px}
+ul.check{list-style:none;padding:0;margin:0}ul.check li{padding:8px 0;border-bottom:1px solid var(--stone)}ul.check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+ul.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--blue)}
+ol.open{padding-left:22px}ol.open li{margin:0 0 10px}
+pre.code{background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
+footer{padding:40px 0 64px;color:var(--slate);font-size:14px}
+@media (max-width:700px){.dayhead{flex-wrap:wrap}.num{font-size:48px}}
+</style></head>
+<body>
+<header class="site"><div class="wrap"><img src="${LOGO}" alt="Wi"><div><h1>${esc(c.name)}</h1><p>Instagram posting plan · ${esc(c.theme)} · Dec 12, 2026 · Draft for review</p></div></div></header>
+<nav><div class="wrap"><a href="#overview">Overview</a><a href="#rules">Posting rules</a><a href="#templates">Templates</a><a href="#calendar">Calendar</a><a href="#days">Days 01–14</a><a href="#checklist">Checklist</a><a href="#open">Open items</a></div></nav>
+<main class="wrap">
 
-// ---- 7 open items
-w('## 7. Open items for review');
-w();
-w('1. **Colours.** The campaign brief lists Blue #195CB3. Brand Book v1.3 and the live posters use Wi Blue #2778E1, so the templates use #2778E1. Say if #195CB3 is intended.');
-w('2. **Size.** The brief says 1080 × 1350. The two reference posters are 1080 × 1440, so that is the default. One flag re-renders at 1350.');
-w('3. **Expert link.** Both QR codes point to getwi.app. The expert page URL is not set yet.');
-w('4. **Photos.** The brief asks for real-looking people and professional settings. This pass is type-led with no photography. A photo slot (arch crop, as in the single-poster templates) can be added to the Poster and Cover templates once photos exist.');
-w('5. **Copy versus Brand Book v1.3.** Several lines say "platform", "discover professionals" and use financial examples (Days 3, 7, 10). The brand book says Wi lives in WhatsApp and limits examples to the launch categories. Copy is used as written here.');
-w('6. **Dates and times.** Left blank in the calendar until the start date is fixed.');
-w();
+<section id="overview"><h2>Overview</h2>
+<p class="lead">Theme: <b>${esc(c.theme)}</b> Flow: Curiosity → Pain points → Possibility → Wi reveal. Static posters and carousels only. Copy lives in <code>drafts/wi-experts-campaign/campaign.json</code>; this page and every image are generated from it.</p>
+<div class="stats"><div class="stat"><b>14</b><span>days, one post a day</span></div><div class="stat"><b>${posters}</b><span>single posters</span></div><div class="stat"><b>${14 - posters}</b><span>carousels</span></div><div class="stat"><b>${slideCount}</b><span>images, 1080 × 1350</span></div></div>
+<div class="tablewrap"><table><thead><tr><th>Phase</th><th>Days</th><th>Goal</th></tr></thead><tbody>
+<tr><td>1 · Curiosity</td><td>1 to 4</td><td>Make each side notice the gap. No product yet.</td></tr>
+<tr><td>2 · Pain points</td><td>5 to 7</td><td>Name the problem on each side, then show it is one problem.</td></tr>
+<tr><td>3 · Possibility</td><td>8 to 10</td><td>Picture the fix. First hints of profiles, fees and bookings.</td></tr>
+<tr><td>4 · Wi reveal</td><td>11 to 14</td><td>Name Wi, show how it works, ask for the sign-up.</td></tr></tbody></table></div>
+<p class="meta">Seeker days: 1, 3, 5, 8, 11. Expert days: 2, 4, 6, 9, 12. Two-sided days: 7, 10, 13, 14. Finished PNGs are in <code>exports/wi-experts-campaign/day-NN/</code>. Click any slide below to open it full size.</p>
+</section>
 
-fs.writeFileSync(OUT, L.join('\n'));
-console.log('wrote', OUT, L.length, 'lines');
+<section id="rules"><h2>Posting rules</h2>
+<div class="grid2">
+<div class="card"><h4>CTAs</h4><table><thead><tr><th>Audience</th><th>CTA</th><th>Where</th></tr></thead><tbody>
+<tr><td>Seeker</td><td>Join the waitlist</td><td>Seeker posters and carousels</td></tr>
+<tr><td>Expert</td><td>Join as an expert</td><td>Expert posters and carousels</td></tr>
+<tr><td>Both</td><td>Both, as two buttons</td><td>Last slide of Days 7, 10, 13 and Day 14</td></tr></tbody></table></div>
+<div class="card"><h4>Caption format</h4><ol><li>Caption exactly as in the day card, line breaks kept.</li><li>Blank line, then the CTA line.</li><li>Blank line, then the hashtags for that audience.</li><li>First two lines must carry the hook: the feed cuts after about two lines.</li></ol><p class="meta">The Copy button on each day does all three.</p></div>
+<div class="card"><h4>Links</h4><ul><li>The live link goes in the profile bio. Every image says "or tap the link in bio".</li><li>QR codes point to <code>https://getwi.app</code> for both audiences. Set <code>links.expert.url</code> in <code>campaign.json</code> once the expert page exists, then rebuild.</li><li>Never publish a placeholder link as a live registration link.</li></ul></div>
+<div class="card"><h4>Hashtags (suggested)</h4><p class="meta"><b>Seeker:</b> ${HASH.consumer}</p><p class="meta"><b>Expert:</b> ${HASH.expert}</p><p class="meta"><b>Both:</b> ${HASH.both}</p><p class="meta">Edit before use. Add the brand tag once the handle is final.</p></div>
+<div class="card"><h4>Alt text</h4><p>One line per slide is generated under each day ("Slide text and alt text"). Paste it into Instagram's Advanced settings, Alt text, for every slide.</p></div>
+<div class="card"><h4>Rhythm</h4><ul><li>Same time every day. Pick the slot once.</li><li>Reply to every comment within 30 minutes of posting.</li><li>Share each post to Stories with the link sticker if available.</li><li>Do not reuse friend-circle messaging from the Better You series in Wi Experts posts.</li></ul></div>
+</div></section>
+
+<section id="templates"><h2>Templates</h2>
+<p class="lead">Built from the Brand Book v1.3 canvas ("Wi Poster — The right people, for the right task"). 1080 × 1350, Bricolage Grotesque, grounds rotate Green, Blue, Paper by day. Covers and posters carry the day's ground. Inner slides are always Paper, as in the v1.3 carousel template.</p>
+<div class="card"><h4>Grid rotation</h4><p class="meta">Day 1, 4, 7, 10, 13 Green · Day 2, 5, 8, 11, 14 Blue · Day 3, 6, 9, 12 Paper. Newest post sits top-left in the grid. Seeker vs expert is shown by the eyebrow and the CTA, not by colour.</p><div class="rotrow">${rotation}</div></div>
+<div class="card"><h4>Tokens</h4><div class="sw">
+<div><i style="background:#7CD256"></i><span><b>Wi Green</b>#7CD256 · payoff: full stops, status dot, pill</span></div>
+<div><i style="background:#2778E1"></i><span><b>Wi Blue</b>#2778E1 · accent words, W of the logo</span></div>
+<div><i style="background:#F6F4EF;border-bottom:1px solid #E6E3DB"></i><span><b>Paper</b>#F6F4EF · inner slides</span></div>
+<div><i style="background:#0B1828"></i><span><b>Ink</b>#0B1828 · text</span></div>
+<div><i style="background:#4A5562"></i><span><b>Slate</b>#4A5562 · eyebrows</span></div>
+<div><i style="background:#E6E3DB"></i><span><b>Stone</b>#E6E3DB · QR card border</span></div></div></div>
+<div class="tiles">${tiles.map(([name, grounds, desc, days, ...ex]) => `<div class="tile"><div class="imgs">${ex.map(([d, n]) => `<a href="../exports/wi-experts-campaign/day-${pad(d)}/slide-${pad(n)}.png" target="_blank" rel="noopener"><img loading="lazy" src="${jpg(d, n)}" alt="${name} template, day ${d} slide ${n}"></a>`).join('')}</div><h3>${name}</h3><p><b>Ground:</b> ${grounds}</p><p>${desc}</p><p class="days">${days}</p></div>`).join('')}</div>
+<div class="card" style="margin-top:18px"><h4>Rebuild</h4><pre class="code">cd wi-intelligence/drafts/wi-experts-campaign
+npm install
+node build.js        # all PNGs   (ONLY=3,12 for some days, H=1440 for 3:4)
+node sheets.js       # template-sheet.png and overview.png
+node build-doc.js    # this page</pre>
+<p class="meta">Headlines in <code>campaign.json</code> use <code>*accent*</code>, <code>{Wi}</code> for the inline logo and <code>\\n</code> for line breaks. Text shrinks to fit; the build prints OVERFLOW if anything still does not fit. Photos: save a transparent cut-out as <code>assets/photos/day-NN.png</code> and rebuild; without one the arch shows a dashed placeholder.</p></div>
+</section>
+
+<section id="calendar"><h2>Calendar</h2><p class="lead">Dates and times are blank until the start date is fixed. Entries stay in this browser.</p>
+<div class="tablewrap"><table id="cal"><thead><tr><th>Day</th><th>Date</th><th>Time</th><th>Phase</th><th>Side</th><th>Ground</th><th>Format</th><th>Hook</th><th>CTA</th></tr></thead><tbody>${calendar}</tbody></table></div></section>
+
+<section id="days"><h2>Day by day</h2><p class="lead">Each day: the slides, the caption, the CTA and the alt text. Click a slide for the full-size PNG.</p>
+${dayCards}
+</section>
+
+<section id="checklist"><h2>Pre-publish checklist</h2><div class="card"><ul class="check">
+${['Images are 1080 wide PNGs, in slide order, cover first.', 'Photo placeholders replaced on every poster and cover (or the post held).', 'Text readable on a phone at arm\'s length.', 'Caption pasted with CTA line and hashtags. First two lines checked.', 'Alt text added to every slide.', 'Bio link is live and opens the right page: waitlist for seekers, expert page for experts.', 'QR code scanned from the final image on a phone.', 'Status updated in the day card.'].map((t, i) => `<li><label><input type="checkbox" data-k="chk${i}"> ${esc(t)}</label></li>`).join('')}
+</ul></div></section>
+
+<section id="open"><h2>Open items for review</h2><div class="card"><ol class="open">
+<li><b>Big words.</b> Posters and covers use a giant word as in the v1.3 hero. I proposed them from each headline: ${c.days.filter((d) => d.slides[0].word).map((d) => `Day ${d.day} ${esc(d.slides[0].word)}`).join(', ')}. Approve or replace in <code>campaign.json</code> (<code>word</code>).</li>
+<li><b>Photos.</b> No photography yet. Ten posters and covers show a dashed arch with a suggested brief. They are layout proofs until real cut-outs are dropped in. The briefs are suggestions.</li>
+<li><b>Colours.</b> The campaign brief lists Blue #195CB3. Templates use Wi Blue #2778E1 from Brand Book v1.3.</li>
+<li><b>Expert link.</b> Both QR codes point to getwi.app. The expert page URL is not set.</li>
+<li><b>Copy versus Brand Book v1.3.</b> Several lines say "platform" and "discover professionals" and use financial examples (Days 3, 7, 10). The brand book says Wi lives in WhatsApp and limits examples to the launch categories. Copy is used as written.</li>
+<li><b>Colour no longer separates the audiences.</b> Following the v1.3 rotation, seeker and expert days share the same three grounds. The eyebrow ("Find an expert" / "For experts") and the CTA label carry the difference.</li>
+<li><b>Dates and times.</b> Blank until the start date is fixed.</li>
+</ol></div></section>
+</main>
+<footer><div class="wrap">Generated from campaign.json by drafts/wi-experts-campaign/build-doc.js. Image links open the PNGs in exports/wi-experts-campaign/ when this file is opened from the repo.</div></footer>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.getAttribute('data-copy');
+  var done=function(){b.classList.add('ok');var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.classList.remove('ok');b.textContent=o;},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t,done);});}else{fallback(t,done);}
+});});
+function fallback(t,done){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(a);}
+var store={get:function(k){try{return localStorage.getItem('wiexp:'+k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem('wiexp:'+k,v);}catch(e){}}};
+document.querySelectorAll('select.status').forEach(function(s){var k='st'+s.closest('.day').dataset.day;var v=store.get(k);if(v)s.value=v;s.addEventListener('change',function(){store.set(k,s.value);});});
+document.querySelectorAll('input[data-k]').forEach(function(i){var v=store.get(i.dataset.k);if(v==='1')i.checked=true;i.addEventListener('change',function(){store.set(i.dataset.k,i.checked?'1':'0');});});
+document.querySelectorAll('#cal input').forEach(function(i,n){var k='cal'+n;var v=store.get(k);if(v)i.value=v;i.addEventListener('change',function(){store.set(k,i.value);});});
+</script>
+</body></html>`;
+
+fs.writeFileSync(OUT, html);
+fs.rmSync(thumbDir, { recursive: true, force: true });
+console.log('wrote', OUT, (fs.statSync(OUT).size / 1e6).toFixed(2) + ' MB');

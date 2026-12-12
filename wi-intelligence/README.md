@@ -79,9 +79,9 @@ Source ID = first 8 characters of the Claude artifact or doc ID.
 
 | Path | Notes |
 |---|---|
-| `gtm/wi-experts-instagram-posting-plan.md` | Posting plan: rules, calendar, per-day captions, alt text, checklist |
-| `drafts/wi-experts-campaign/` | Template renderer: `campaign.json` (copy), `build.js` (PNGs), `sheets.js`, `build-doc.js` |
-| `exports/wi-experts-campaign/` | 60 PNGs (1080×1440) by day, `template-sheet.png`, `overview.png` |
+| `gtm/wi-experts-instagram-posting-plan.html` | Posting plan (one HTML page): rules, templates, calendar, per-day slides, captions with copy buttons, alt text, checklist |
+| `drafts/wi-experts-campaign/` | Template renderer: `campaign.json` (copy), `build.js` (PNGs), `sheets.js`, `build-doc.js` (HTML plan) |
+| `exports/wi-experts-campaign/` | 60 PNGs (1080×1350) by day, `template-sheet.png`, `overview.png` |
 
 ## Opening the files
 

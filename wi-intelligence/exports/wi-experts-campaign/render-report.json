@@ -4,8 +4,9 @@
   "slide": 1,
   "file": "day-01/slide-01.png",
   "sizes": [
-   132,
-   48
+   64,
+   280,
+   36
   ]
  },
  {
@@ -13,8 +14,9 @@
   "slide": 1,
   "file": "day-02/slide-01.png",
   "sizes": [
-   132,
-   48
+   84,
+   280,
+   38
   ]
  },
  {
@@ -22,7 +24,8 @@
   "slide": 1,
   "file": "day-03/slide-01.png",
   "sizes": [
-   140
+   76,
+   300
   ]
  },
  {
@@ -30,7 +33,7 @@
   "slide": 2,
   "file": "day-03/slide-02.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -38,7 +41,7 @@
   "slide": 3,
   "file": "day-03/slide-03.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -46,7 +49,7 @@
   "slide": 4,
   "file": "day-03/slide-04.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -54,7 +57,7 @@
   "slide": 5,
   "file": "day-03/slide-05.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -62,7 +65,7 @@
   "slide": 6,
   "file": "day-03/slide-06.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -70,7 +73,7 @@
   "slide": 7,
   "file": "day-03/slide-07.png",
   "sizes": [
-   100
+   96
   ]
  },
  {
@@ -78,8 +81,9 @@
   "slide": 1,
   "file": "day-04/slide-01.png",
   "sizes": [
-   114,
-   48
+   76,
+   280,
+   38
   ]
  },
  {
@@ -87,7 +91,8 @@
   "slide": 1,
   "file": "day-05/slide-01.png",
   "sizes": [
-   140
+   90,
+   300
   ]
  },
  {
@@ -95,7 +100,7 @@
   "slide": 2,
   "file": "day-05/slide-02.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -103,7 +108,7 @@
   "slide": 3,
   "file": "day-05/slide-03.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -111,7 +116,7 @@
   "slide": 4,
   "file": "day-05/slide-04.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -119,7 +124,7 @@
   "slide": 5,
   "file": "day-05/slide-05.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -127,7 +132,7 @@
   "slide": 6,
   "file": "day-05/slide-06.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -135,7 +140,7 @@
   "slide": 7,
   "file": "day-05/slide-07.png",
   "sizes": [
-   100
+   96
   ]
  },
  {
@@ -143,8 +148,9 @@
   "slide": 1,
   "file": "day-06/slide-01.png",
   "sizes": [
-   120,
-   48
+   64,
+   280,
+   38
   ]
  },
  {
@@ -152,8 +158,8 @@
   "slide": 1,
   "file": "day-07/slide-01.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -161,8 +167,8 @@
   "slide": 2,
   "file": "day-07/slide-02.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -170,8 +176,8 @@
   "slide": 3,
   "file": "day-07/slide-03.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -179,8 +185,8 @@
   "slide": 4,
   "file": "day-07/slide-04.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -188,8 +194,8 @@
   "slide": 5,
   "file": "day-07/slide-05.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -197,8 +203,8 @@
   "slide": 6,
   "file": "day-07/slide-06.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -206,8 +212,8 @@
   "slide": 7,
   "file": "day-07/slide-07.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -215,8 +221,9 @@
   "slide": 1,
   "file": "day-08/slide-01.png",
   "sizes": [
-   132,
-   48
+   64,
+   280,
+   38
   ]
  },
  {
@@ -224,8 +231,9 @@
   "slide": 1,
   "file": "day-09/slide-01.png",
   "sizes": [
-   132,
-   48
+   72,
+   280,
+   38
   ]
  },
  {
@@ -233,8 +241,8 @@
   "slide": 1,
   "file": "day-10/slide-01.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -242,8 +250,8 @@
   "slide": 2,
   "file": "day-10/slide-02.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -251,8 +259,8 @@
   "slide": 3,
   "file": "day-10/slide-03.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -260,8 +268,8 @@
   "slide": 4,
   "file": "day-10/slide-04.png",
   "sizes": [
-   108,
-   108
+   112,
+   112
   ]
  },
  {
@@ -269,8 +277,8 @@
   "slide": 5,
   "file": "day-10/slide-05.png",
   "sizes": [
-   116,
-   116
+   112,
+   112
   ]
  },
  {
@@ -278,8 +286,8 @@
   "slide": 6,
   "file": "day-10/slide-06.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -287,8 +295,8 @@
   "slide": 7,
   "file": "day-10/slide-07.png",
   "sizes": [
-   118,
-   118
+   102,
+   102
   ]
  },
  {
@@ -296,7 +304,8 @@
   "slide": 1,
   "file": "day-11/slide-01.png",
   "sizes": [
-   140
+   86,
+   286
   ]
  },
  {
@@ -304,7 +313,7 @@
   "slide": 2,
   "file": "day-11/slide-02.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -312,7 +321,7 @@
   "slide": 3,
   "file": "day-11/slide-03.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -320,7 +329,7 @@
   "slide": 4,
   "file": "day-11/slide-04.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -328,7 +337,7 @@
   "slide": 5,
   "file": "day-11/slide-05.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -336,7 +345,7 @@
   "slide": 6,
   "file": "day-11/slide-06.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -344,7 +353,7 @@
   "slide": 7,
   "file": "day-11/slide-07.png",
   "sizes": [
-   100
+   96
   ]
  },
  {
@@ -352,7 +361,8 @@
   "slide": 1,
   "file": "day-12/slide-01.png",
   "sizes": [
-   140
+   100,
+   300
   ]
  },
  {
@@ -360,7 +370,7 @@
   "slide": 2,
   "file": "day-12/slide-02.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -368,7 +378,7 @@
   "slide": 3,
   "file": "day-12/slide-03.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -376,7 +386,7 @@
   "slide": 4,
   "file": "day-12/slide-04.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -384,7 +394,7 @@
   "slide": 5,
   "file": "day-12/slide-05.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -392,7 +402,7 @@
   "slide": 6,
   "file": "day-12/slide-06.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -400,7 +410,7 @@
   "slide": 7,
   "file": "day-12/slide-07.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -408,7 +418,7 @@
   "slide": 8,
   "file": "day-12/slide-08.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -416,7 +426,7 @@
   "slide": 9,
   "file": "day-12/slide-09.png",
   "sizes": [
-   100
+   76
   ]
  },
  {
@@ -424,8 +434,8 @@
   "slide": 1,
   "file": "day-13/slide-01.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -433,7 +443,7 @@
   "slide": 2,
   "file": "day-13/slide-02.png",
   "sizes": [
-   124
+   112
   ]
  },
  {
@@ -441,7 +451,7 @@
   "slide": 3,
   "file": "day-13/slide-03.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -449,7 +459,7 @@
   "slide": 4,
   "file": "day-13/slide-04.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -457,7 +467,7 @@
   "slide": 5,
   "file": "day-13/slide-05.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -465,7 +475,7 @@
   "slide": 6,
   "file": "day-13/slide-06.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -473,7 +483,7 @@
   "slide": 7,
   "file": "day-13/slide-07.png",
   "sizes": [
-   104
+   92
   ]
  },
  {
@@ -481,8 +491,8 @@
   "slide": 8,
   "file": "day-13/slide-08.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -490,8 +500,8 @@
   "slide": 9,
   "file": "day-13/slide-09.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  },
  {
@@ -499,8 +509,8 @@
   "slide": 1,
   "file": "day-14/slide-01.png",
   "sizes": [
-   118,
-   118
+   112,
+   112
   ]
  }
 ]
