@@ -17,3 +17,8 @@ The Day 3 photo (`../../assets/w1d3-photo-raw.png`) is AI-generated from the doc
 ~~The loudest.~~ The one who knows. Source `w1d3-strike.dc.html`, export
 `../../exports/wi-poster-share-and-earn-03-strike.png`. Carries the Wi logo, QR and "Wi … Just ask in
 WhatsApp", which the pre-launch rules hold back until Day 7.
+
+**Day 3, alt hook:** ~~Shouting.~~ Knowing. Band: "Done shouting? Wi finds who needs you. Just ask in WhatsApp."
+Caption: Being loud gets you noticed. Knowing gets people helped. You shouldn't have to shout to be found. Ever felt that?
+Story poll: Ever had to shout just to be noticed? (Yes / Every time)
+Source `w1d3-strike-shouting.dc.html`, export `../../exports/wi-poster-share-and-earn-03-strike-shouting.png`.
